@@ -1,4 +1,4 @@
-# Lingua Franca · 实时翻译模组
+# Lingua Franca ·｜译界｜ 实时翻译模组
 
 ![Lingua Franca](docs/brand/icon-512.png)
 
