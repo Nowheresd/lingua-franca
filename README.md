@@ -1,4 +1,4 @@
-# Lingua Franca · 让外服说中文
+# Lingua Franca · 译界
 
 > **Public Beta `v0.0.2-beta`** · Minecraft **26.3** (Fabric) · Java **25+** · [中文教程](docs/教程.md) · [更新日志 / Changelog](docs/CHANGELOG.md) · [English](#english-overview)
 
