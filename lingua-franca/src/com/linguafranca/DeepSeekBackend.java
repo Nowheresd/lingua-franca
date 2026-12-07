@@ -18,10 +18,10 @@ public final class DeepSeekBackend implements Backend {
             "你是 Minecraft 游戏文本翻译器。把用户给出的英文翻译成简体中文。",
             "规则：",
             "1. 只输出译文，不要解释、不要引号、不要加原文；",
-            "2. 保留数字、百分号、颜色代码（§a 之类）、占位符（%s、{0}）原样；",
-            "3. 游戏术语用大陆玩家通用译名（例如 Enchant 附魔、Crate 补给箱）；",
+            "2. 保留数字、百分号、颜色代码（§a 之类）、占位符（%s、{0}、{{0}}）原样，绝不要删除或改动 {{0}}；",
+            "3. 游戏术语用大陆玩家通用译名（例如 Enchant 附魔、Crate 宝箱/补给箱、Aether 天境、Rank 等级；饰品/商店语境中 Finish/Finishes 译为炫彩、Finish Chance 译为炫彩几率）；",
             "4. 名词短语保持简洁，适合直接显示在物品提示框里；",
-            "5. 玩家名、公会名、服务器专有名词保持原文，不要意译。");
+            "5. 玩家名、公会名、服务器专有名词、会员等级名（VIP/PRO/MVP/ELITE/ULTRA/MYTHIC 保留大写英文，勿译成精英/神话/超级/专业）、网址/域名、@提及以及 / 开头的游戏命令及子命令（如 /realm invite、/ah、/msg）保持英文原文，不要意译（命令后的 [name]/[price] 参数说明可译为 [名称]/[价格]）。");
 
     private final LinguaConfig config;
     private final HttpClient http = HttpClient.newBuilder()
@@ -157,7 +157,7 @@ public final class DeepSeekBackend implements Backend {
                 "你是一个 Minecraft 游戏文本翻译 API。",
                 "输入是一个 JSON 字符串数组，请把每个元素翻译成简体中文。",
                 "输出必须是同样长度、同样顺序的 JSON 字符串数组，不要输出任何解释或 Markdown 代码块。",
-                "保留数字、颜色代码（§a）、占位符（%s、{0}）。游戏术语用大陆通用译名。");
+                "保留数字、颜色代码（§a）、占位符（%s、{0}、{{0}}）、玩家名、会员等级名（VIP/PRO/MVP/ELITE/ULTRA/MYTHIC 保留大写英文，勿译成精英/神话/超级/专业）、网址/域名与 / 开头的游戏命令及子命令（如 /realm invite、/ah、/msg）原样，绝不要改动或删除 {{0}}。命令后的 [name]/[price] 参数提示可译为 [名称]/[价格]。游戏术语用大陆通用译名（Aether→天境、Rank→等级，饰品/商店语境 Finish/Finishes→炫彩、Finish Chance→炫彩几率）。");
         java.util.Map<String, Object> payload = basePayload(2400, java.util.List.of(
                 java.util.Map.of("role", "system", "content", system),
                 java.util.Map.of("role", "user", "content", user)));

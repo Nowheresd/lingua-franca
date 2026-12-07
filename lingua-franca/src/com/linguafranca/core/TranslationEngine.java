@@ -75,7 +75,7 @@ public final class TranslationEngine implements Closeable {
         this.backend = backend;
         this.glossaryThreshold = glossaryThreshold;
         this.pool = Executors.newFixedThreadPool(3, r -> {
-            Thread t = new Thread(r, "yijie-worker");
+            Thread t = new Thread(r, "lingua-main-worker");
             t.setDaemon(true);
             return t;
         });
@@ -116,38 +116,50 @@ public final class TranslationEngine implements Closeable {
         }
         String key = Normalizer.cacheKey(clean);
 
-        // 词表优先于缓存：改了词表就能立刻纠正旧译文
+        // 1. 用户手动导入或本地自定义覆盖（import/user/custom/manual）优先级最高，零 token
+        TranslationCache.Entry hit = cache.get(key);
+        if (hit != null && TranslationCache.isUserOverride(hit.source())) {
+            cacheHits.incrementAndGet();
+            return new Result(clean, TermFix.apply(hit.text()), Source.CACHE, millis(t0), false);
+        }
+
+        // 2. 内置与分服词表优先于旧机翻缓存，更新词表即可纠正历史机翻
+        String templateKey = Normalizer.templateKey(clean);
+        Glossary scoped = serverGlossary;
+        if (scoped != null) {
+            String serverWhole = scoped.exact(clean);
+            if (serverWhole != null) {
+                glossaryHits.incrementAndGet();
+                return new Result(clean, serverWhole, Source.GLOSSARY, millis(t0), false);
+            }
+            if (!templateKey.equals(key)) {
+                String serverTpl = scoped.exact(templateKey);
+                if (serverTpl != null) {
+                    String filled = fill(serverTpl, clean);
+                    glossaryHits.incrementAndGet();
+                    return new Result(clean, filled, Source.GLOSSARY, millis(t0), false);
+                }
+            }
+            Glossary.Composition serverComposed = scoped.compose(clean);
+            if (serverComposed.coverage() >= glossaryThreshold) {
+                glossaryHits.incrementAndGet();
+                return new Result(clean, serverComposed.text(), Source.GLOSSARY, millis(t0), false);
+            }
+        }
+
         String whole = glossary.exact(clean);
         if (whole != null) {
-            cache.put(key, whole, "glossary");
             glossaryHits.incrementAndGet();
             return new Result(clean, whole, Source.GLOSSARY, millis(t0), false);
         }
 
         Glossary.Composition composed = glossary.compose(clean);
         if (composed.coverage() >= glossaryThreshold) {
-            cache.put(key, composed.text(), "glossary");
             glossaryHits.incrementAndGet();
             return new Result(clean, composed.text(), Source.GLOSSARY, millis(t0), false);
         }
 
-        Glossary scoped = serverGlossary;
-        if (scoped != null) {
-            String serverWhole = scoped.exact(clean);
-            if (serverWhole != null) {
-                cache.put(key, serverWhole, "server");
-                glossaryHits.incrementAndGet();
-                return new Result(clean, serverWhole, Source.GLOSSARY, millis(t0), false);
-            }
-            Glossary.Composition serverComposed = scoped.compose(clean);
-            if (serverComposed.coverage() >= glossaryThreshold) {
-                cache.put(key, serverComposed.text(), "server");
-                glossaryHits.incrementAndGet();
-                return new Result(clean, serverComposed.text(), Source.GLOSSARY, millis(t0), false);
-            }
-        }
-
-        TranslationCache.Entry hit = cache.get(key);
+        // 3. 本地持久缓存（含历史机翻与导入的社区词库），命中即零 token
         if (hit != null) {
             cacheHits.incrementAndGet();
             return new Result(clean, TermFix.apply(hit.text()), Source.CACHE, millis(t0), false);
@@ -161,11 +173,11 @@ public final class TranslationEngine implements Closeable {
             failedUntil.remove(key);
         }
 
-        String templateKey = Normalizer.templateKey(clean);
+        // 4. 数字模板复用（如 "You earned 250 Coins" 复用 "You earned # Coins"），零 token
         if (!templateKey.equals(key)) {
             TranslationCache.Entry tpl = cache.get(templateKey);
             if (tpl != null) {
-                String filled = fill(tpl.text(), clean);
+                String filled = TermFix.apply(fill(tpl.text(), clean));
                 cache.put(key, filled, "template");
                 cacheHits.incrementAndGet();
                 return new Result(clean, filled, Source.CACHE, millis(t0), false);
@@ -229,10 +241,7 @@ public final class TranslationEngine implements Closeable {
                 }
                 failedUntil.remove(key);
                 cache.put(key, machine, backend.id());
-                String tplKey = Normalizer.templateKey(key);
-                if (!tplKey.equals(key)) {
-                    cache.put(tplKey, asTemplate(machine), backend.id());
-                }
+                saveTemplateIfAligned(key, machine, backend.id());
                 machineHits.incrementAndGet();
                 created.complete(new Result(quick.original(), machine, Source.MACHINE, millis(t0), false));
             } catch (Exception e) {
@@ -245,52 +254,78 @@ public final class TranslationEngine implements Closeable {
 
     /**
      * 预取：打开容器时把一屏物品的文本一次性排队。
-     * 能本地命中的直接进缓存，剩下的合并成一次批量请求。
+     * 能本地命中的直接跳过，剩下的去重并合并成一次批量请求（不重复消耗 token）。
      */
     public void prefetch(Collection<String> raws) {
-        if (raws == null || raws.isEmpty() || backend == null) {
+        submitBatchUnique(raws);
+    }
+
+    /** 悬停整块提示：合并成一次批量请求（去重、限流，避免在途泄漏与重复请求）。 */
+    public void translateAll(Collection<String> raws) {
+        submitBatchUnique(raws);
+    }
+
+    private void submitBatchUnique(Collection<String> raws) {
+        if (backend == null || raws == null || raws.isEmpty()) {
             return;
         }
-        LinkedHashSet<String> misses = new LinkedHashSet<>();
+        long now = System.currentTimeMillis();
+        List<String> batch = new ArrayList<>();
+        List<String> claimedKeys = new ArrayList<>();
         for (String raw : raws) {
+            if (batch.size() >= 300) {
+                break;
+            }
             String clean = Normalizer.clean(raw);
             if (clean.isEmpty() || !Normalizer.hasLatinLetter(clean) || Normalizer.isMostlyCjk(clean)) {
                 continue;
             }
             Result quick = lookupOnly(clean);
-            if (quick.text() == null && quick.pending()) {
-                misses.add(clean);
+            if (quick.text() != null || !quick.pending()) {
+                continue;
+            }
+            String key = Normalizer.cacheKey(clean);
+            Long until = failedUntil.get(key);
+            if (until != null && now < until) {
+                continue;
+            }
+            if (inflight.containsKey(key)) {
+                continue;
+            }
+            if (batchInflight.add(key)) {
+                claimedKeys.add(key);
+                batch.add(clean);
             }
         }
-        if (misses.isEmpty()) {
+        if (batch.isEmpty()) {
             return;
         }
-        final List<String> all = new ArrayList<>(misses);
-        final List<String> batch = all.size() > 300
-                ? new ArrayList<>(all.subList(0, 300))
-                : all;
         contentPool.submit(() -> {
             try {
                 Map<String, String> done = backend.translateBatch(batch);
-                if (done == null) {
-                    return;
-                }
-                for (Map.Entry<String, String> e : done.entrySet()) {
-                    if (e.getValue() != null && !e.getValue().isBlank()) {
-                        cache.put(Normalizer.cacheKey(e.getKey()), e.getValue(), backend.id());
+                if (done != null) {
+                    for (Map.Entry<String, String> e : done.entrySet()) {
+                        String val = e.getValue();
+                        if (val != null && !val.isBlank()) {
+                            String k = Normalizer.cacheKey(e.getKey());
+                            cache.put(k, val, backend.id());
+                            saveTemplateIfAligned(k, val, backend.id());
+                            machineHits.incrementAndGet();
+                        }
                     }
                 }
             } catch (Exception ignored) {
+            } finally {
+                batchInflight.removeAll(claimedKeys);
             }
         });
     }
 
-    /** 悬停整块提示：合并成一次批量请求。 */
-    public void translateAll(Collection<String> raws) {
-        if (backend == null || raws == null || raws.isEmpty()) {
-            return;
-        }
-        LinkedHashSet<String> misses = new LinkedHashSet<>();
+    /** 一批文本一起翻（如聊天批量）：先走本地词表/缓存/模板，仅把真正未命中的合并成一次请求。 */
+    public CompletableFuture<java.util.Map<String, String>> translateMany(java.util.List<String> raws) {
+        java.util.Map<String, String> done = new java.util.LinkedHashMap<>();
+        java.util.Map<String, String> missesByKey = new java.util.LinkedHashMap<>();
+        long now = System.currentTimeMillis();
         for (String raw : raws) {
             String clean = Normalizer.clean(raw);
             if (clean.isEmpty() || !Normalizer.hasLatinLetter(clean) || Normalizer.isMostlyCjk(clean)) {
@@ -298,74 +333,31 @@ public final class TranslationEngine implements Closeable {
             }
             Result quick = lookupOnly(clean);
             if (quick.text() != null) {
+                done.put(raw, quick.text());
                 continue;
             }
             String key = Normalizer.cacheKey(clean);
             Long until = failedUntil.get(key);
-            if (until != null && System.currentTimeMillis() < until) {
+            if (until != null && now < until) {
                 continue;
             }
-            if (batchInflight.add(clean)) {
-                misses.add(clean);
-            }
+            missesByKey.putIfAbsent(key, clean);
         }
-        if (misses.isEmpty()) {
-            return;
-        }
-        final List<String> all = new ArrayList<>(misses);
-        final List<String> batch = all.size() > 300
-                ? new ArrayList<>(all.subList(0, 300))
-                : all;
-        contentPool.submit(() -> {
-            try {
-                Map<String, String> done = backend.translateBatch(batch);
-                if (done != null) {
-                    for (Map.Entry<String, String> e : done.entrySet()) {
-                        if (e.getValue() != null && !e.getValue().isBlank()) {
-                            cache.put(Normalizer.cacheKey(e.getKey()), e.getValue(), backend.id());
-                        }
-                    }
-                }
-            } catch (Exception ignored) {
-            } finally {
-                batchInflight.removeAll(batch);
-            }
-        });
-    }
-
-    /** 一批文本一起翻：命中缓存的直接返回，剩下的合并成一次请求。 */
-    public CompletableFuture<java.util.Map<String, String>> translateMany(java.util.List<String> raws) {
-        java.util.Map<String, String> done = new java.util.LinkedHashMap<>();
-        java.util.List<String> misses = new java.util.ArrayList<>();
-        for (String raw : raws) {
-            String clean = Normalizer.clean(raw);
-            if (clean.isEmpty() || !Normalizer.hasLatinLetter(clean) || Normalizer.isMostlyCjk(clean)) {
-                continue;
-            }
-            String key = Normalizer.cacheKey(clean);
-            TranslationCache.Entry hit = cache.get(key);
-            if (hit != null) {
-                done.put(raw, hit.text());
-                continue;
-            }
-            Long until = failedUntil.get(key);
-            if (until != null && System.currentTimeMillis() < until) {
-                continue;
-            }
-            misses.add(clean);
-        }
-        if (misses.isEmpty() || backend == null) {
+        if (missesByKey.isEmpty() || backend == null) {
             return CompletableFuture.completedFuture(done);
         }
-        java.util.List<String> batch = new java.util.ArrayList<>(new java.util.LinkedHashSet<>(misses));
+        java.util.List<String> batch = new java.util.ArrayList<>(missesByKey.values());
         return CompletableFuture.supplyAsync(() -> {
             java.util.Map<String, String> out = new java.util.LinkedHashMap<>(done);
             try {
                 java.util.Map<String, String> translated = backend.translateBatch(batch);
                 if (translated != null) {
                     for (java.util.Map.Entry<String, String> e : translated.entrySet()) {
-                        if (e.getValue() != null && !e.getValue().isBlank()) {
-                            cache.put(Normalizer.cacheKey(e.getKey()), e.getValue(), backend.id());
+                        String val = e.getValue();
+                        if (val != null && !val.isBlank()) {
+                            String k = Normalizer.cacheKey(e.getKey());
+                            cache.put(k, val, backend.id());
+                            machineHits.incrementAndGet();
                         }
                     }
                 }
@@ -377,7 +369,7 @@ public final class TranslationEngine implements Closeable {
                 }
                 TranslationCache.Entry hit = cache.get(Normalizer.cacheKey(Normalizer.clean(raw)));
                 if (hit != null) {
-                    out.put(raw, hit.text());
+                    out.put(raw, TermFix.apply(hit.text()));
                 }
             }
             return out;
@@ -473,6 +465,27 @@ public final class TranslationEngine implements Closeable {
         public double hitRate() {
             return lookups == 0 ? 0 : (double) (cacheHits + glossaryHits) / lookups;
         }
+    }
+
+    /** 仅当原文与译文的数字个数一致（1~3 个）时写入 # 模板，避免错位污染。 */
+    private void saveTemplateIfAligned(String key, String translated, String source) {
+        String tplKey = Normalizer.templateKey(key);
+        if (tplKey.equals(key)) {
+            return;
+        }
+        int srcNums = countNumbers(key);
+        if (srcNums >= 1 && srcNums <= 3 && srcNums == countNumbers(translated)) {
+            cache.put(tplKey, asTemplate(translated), source);
+        }
+    }
+
+    private static int countNumbers(String text) {
+        int count = 0;
+        Matcher m = NUMBERS.matcher(text);
+        while (m.find()) {
+            count++;
+        }
+        return count;
     }
 
     private static String asTemplate(String text) {

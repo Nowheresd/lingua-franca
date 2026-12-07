@@ -15,59 +15,30 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  */
 @Mixin(KeyboardHandler.class)
 public abstract class KeyOpenMixin {
-    private static final int J = 106;
-    private static java.lang.reflect.Field SCREEN_FIELD;
-    private static boolean SCREEN_FAILED;
+    private static final int KEY_J_LOWER = 106;
+    private static final int KEY_J_UPPER = 74;
+    private static final int GLFW_PRESS = 1;
     private static long lastOpen;
 
     @Inject(method = "keyPress", at = @At("HEAD"), cancellable = true, require = 0)
     private void lingua$key(long window, int action, net.minecraft.client.input.KeyEvent event, CallbackInfo ci) {
-        if (event == null) {
+        if (action != GLFW_PRESS || event == null) {
             return;
         }
         int code = event.keycode();
-        if (code != J && code != 74) {
-            return;
-        }
-        long now = System.currentTimeMillis();
-        if (now - lastOpen < 400L || screenOpen()) {
+        if (code != KEY_J_LOWER && code != KEY_J_UPPER) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();
-        if (mc != null) {
-            lastOpen = now;
-            mc.setScreenAndShow(new LinguaConfigScreen());
-            ci.cancel();
+        if (mc == null || (mc.gui != null && mc.gui.screen() != null)) {
+            return;
         }
-    }
-
-    private static boolean screenOpen() {
-        if (SCREEN_FAILED) {
-            return false;
+        long now = System.currentTimeMillis();
+        if (now - lastOpen < 400L) {
+            return;
         }
-        try {
-            Minecraft mc = Minecraft.getInstance();
-            if (mc == null) {
-                return false;
-            }
-            if (SCREEN_FIELD == null) {
-                for (Class<?> c = mc.getClass(); c != null; c = c.getSuperclass()) {
-                    for (java.lang.reflect.Field f : c.getDeclaredFields()) {
-                        if (net.minecraft.client.gui.screens.Screen.class.isAssignableFrom(f.getType())) {
-                            f.setAccessible(true);
-                            SCREEN_FIELD = f;
-                            break;
-                        }
-                    }
-                    if (SCREEN_FIELD != null) {
-                        break;
-                    }
-                }
-            }
-            return SCREEN_FIELD != null && SCREEN_FIELD.get(mc) != null;
-        } catch (Throwable t) {
-            SCREEN_FAILED = true;
-            return false;
-        }
+        lastOpen = now;
+        mc.setScreenAndShow(new LinguaConfigScreen());
+        ci.cancel();
     }
 }

@@ -18,9 +18,13 @@ public final class LinguaFrancaTranslate implements ClientModInitializer {
         }
     }
 
-    public static final Logger LOG = LoggerFactory.getLogger("yijie");
+    public static final Logger LOG = LoggerFactory.getLogger("lingua-franca");
 
     private static Path CONFIG_PATH;
+    private static Path USER_GLOSSARY_PATH;
+    private static Path SERVER_GLOSSARY_DIR;
+    private static Glossary GLOBAL_GLOSSARY;
+    private static Glossary SERVER_GLOSSARY;
     private static TranslationCache CACHE;
 
     public static Path configPath() {
@@ -29,6 +33,55 @@ public final class LinguaFrancaTranslate implements ClientModInitializer {
 
     public static TranslationCache cache() {
         return CACHE;
+    }
+
+    /**
+     * 手动热重载本地词库（全局词表 + 当前服务器专属词表 + 当前服务器缓存 TSV），
+     * 让用户手改本地 .tsv 文件后点一下即可立即生效、无需重启游戏。
+     */
+    public static synchronized int reloadLocalDictionaries() {
+        Glossary g = GLOBAL_GLOSSARY;
+        if (g != null) {
+            reloadGlobalGlossary(g, USER_GLOSSARY_PATH);
+        }
+        Glossary sg = SERVER_GLOSSARY;
+        String scope = ServerScope.current();
+        if (sg != null) {
+            reloadServerGlossary(sg, SERVER_GLOSSARY_DIR, scope);
+        }
+        TranslationCache c = CACHE;
+        int cached = c != null ? c.reloadFromDisk() : 0;
+        TextTranslator.invalidateCaches();
+        LOG.info("[lingua] reloaded local dictionaries: scope={} glossary={} server={} cache={}",
+                scope, g == null ? 0 : g.size(), sg == null ? 0 : sg.size(), cached);
+        return cached;
+    }
+
+    private static void reloadGlobalGlossary(Glossary g, Path userGlossary) {
+        try {
+            g.clear();
+            g.loadResource("/assets/lingua-franca/vanilla-zh.tsv");
+            g.loadResource("/assets/lingua-franca/server-zh.tsv");
+            g.loadResource("/assets/lingua-franca/orqol-zh.tsv");
+            if (userGlossary != null) {
+                g.loadFile(userGlossary);
+            }
+        } catch (Exception e) {
+            LOG.warn("[lingua] reload global glossary failed", e);
+        }
+    }
+
+    private static void reloadServerGlossary(Glossary sg, Path serverDir, String scope) {
+        try {
+            sg.clear();
+            sg.loadResource("/assets/lingua-franca/servers/" + scope + ".tsv");
+            if (serverDir != null) {
+                java.nio.file.Files.createDirectories(serverDir);
+                sg.loadFile(serverDir.resolve(scope + ".tsv"));
+            }
+        } catch (Exception e) {
+            LOG.warn("[lingua] reload server glossary failed for {}", scope, e);
+        }
     }
 
     @Override
@@ -80,11 +133,15 @@ public final class LinguaFrancaTranslate implements ClientModInitializer {
         TranslationEngine engine = new TranslationEngine(glossary, cache, backend, 0.85);
         engine.setServerGlossary(serverGlossary);
         CACHE = cache;
+        GLOBAL_GLOSSARY = glossary;
+        SERVER_GLOSSARY = serverGlossary;
+        USER_GLOSSARY_PATH = userGlossary;
         TextTranslator.init(cfg, engine);
 
-        // 分服词表：只加载当前服务器的专有词，换服自动清空重建
+        // 分服词表：只加载当前服务器的专有词，换服或本地修改分服词表后自动热重载
         Path serverDir = configDir.resolve("lingua-franca").resolve("servers");
-        long[] lastScopeStamp = {0L};
+        SERVER_GLOSSARY_DIR = serverDir;
+        long[] lastServerStamp = {0L};
         String[] lastScope = {""};
         Thread scopeWatcher = new Thread(() -> {
             while (true) {
@@ -95,16 +152,16 @@ public final class LinguaFrancaTranslate implements ClientModInitializer {
                 }
                 try {
                     String scope = ServerScope.current();
-                    if (scope.equals(lastScope[0])) {
+                    Path scopedFile = serverDir.resolve(scope + ".tsv");
+                    long st = stamp(scopedFile);
+                    if (scope.equals(lastScope[0]) && st == lastServerStamp[0]) {
                         continue;
                     }
                     lastScope[0] = scope;
-                    serverGlossary.clear();
-                    serverGlossary.loadResource("/assets/lingua-franca/servers/" + scope + ".tsv");
-                    java.nio.file.Files.createDirectories(serverDir);
-                    serverGlossary.loadFile(serverDir.resolve(scope + ".tsv"));
+                    lastServerStamp[0] = st;
+                    reloadServerGlossary(serverGlossary, serverDir, scope);
                     TextTranslator.invalidateCaches();
-                    LOG.info("[lingua] server glossary loaded for {}", scope);
+                    LOG.info("[lingua] server glossary loaded for {} ({} entries)", scope, serverGlossary.size());
                 } catch (Throwable ignored) {
                 }
             }
@@ -131,7 +188,7 @@ public final class LinguaFrancaTranslate implements ClientModInitializer {
                         continue;
                     }
                     lastStamp[0] = now;
-                    glossary.loadFile(watchedGlossary);
+                    reloadGlobalGlossary(glossary, watchedGlossary);
                     TextTranslator.invalidateCaches();
                     LOG.info("[lingua] glossary reloaded: {} entries", glossary.size());
                 } catch (Throwable ignored) {

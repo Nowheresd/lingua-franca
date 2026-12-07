@@ -1,6 +1,7 @@
 package com.linguafranca.mixin;
 
 import com.linguafranca.TextTranslator;
+import com.linguafranca.ToastOverlay;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
@@ -8,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** 只翻成就标题（“目标已达成！”），描述保持服务器原文。 */
+/** 只翻成就标题（“目标已达成！”）；toast_1/toast_2 自定义字体由 ToastOverlay 零偏移接管。 */
 @Mixin(DisplayInfo.class)
 public abstract class AdvancementMixin {
     @Inject(method = "title", at = @At("RETURN"), cancellable = true, require = 0)
@@ -17,7 +18,12 @@ public abstract class AdvancementMixin {
             return;
         }
         Component original = cir.getReturnValue();
-        Component translated = TextTranslator.safe(original);
+        if (ToastOverlay.containsToastFont(original)) {
+            return;
+        }
+        Component translated = TextTranslator.hasPrivateGlyphs(original)
+                ? TextTranslator.safeHud(original)
+                : TextTranslator.translateToastPlain(original);
         if (translated != original) {
             cir.setReturnValue(translated);
         }

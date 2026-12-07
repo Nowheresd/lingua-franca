@@ -1,73 +1,52 @@
-# Lingua Franca · Tutorial
+# Lingua Franca User Guide (English)
 
-> Minecraft 26.3 · Fabric · Public Beta 0.0.1
+> Version: **v0.0.2-beta (Public Beta)** · Minecraft **26.3** · Fabric Loader ≥ 0.20.1 · Java **25+**
 
-## 1. Requirements
+**Lingua Franca** is a **local-first** client-side English-to-Chinese translation mod. Every translated line is saved locally per server and reused automatically with **zero extra API tokens**.
 
-| Item | Notes |
-|---|---|
-| Minecraft 26.3 | exact version |
-| Fabric Loader | 0.20.1+ |
-| Fabric API | matching 26.3 build |
-| Java | 25+ |
-| Translation API key | DeepSeek by default; any OpenAI-compatible endpoint works |
+Choose whichever mode fits you best:
+- **Mode A — Offline Dictionary (Free, 0 Tokens)**: Leave `apiKey` empty and drag-and-drop a community dictionary straight into the game window.
+- **Mode B — Dictionary + Live AI Fallback**: Add a DeepSeek (or any OpenAI-compatible) API key. Cached & imported entries still cost **0 tokens**; only brand-new untranslated text (and optional live chat) calls the API once and gets saved locally.
 
-## 2. Install
+---
 
-1. Close the game.
-2. Put `lingua-franca-0.0.1.jar` into `mods/`.
-3. Make sure only one `lingua-franca-*.jar` is present.
-4. Launch the game.
+## 1. Install
+1. Install **Minecraft 26.3**, **Fabric Loader ≥ 0.20.1**, and **Java 25+** (Fabric API recommended).
+2. Download from [GitHub Releases](https://github.com/Nowheresd/lingua-franca/releases):
+   - `lingua-franca-0.0.2-beta.jar`
+   - *(Optional)* `originrealms-zh-dict-0.0.2-beta.tsv` — 5,935 sanitized Origin Realms translations.
+3. Put `lingua-franca-0.0.2-beta.jar` in your `mods/` folder (remove any older `lingua-franca-*.jar`).
+4. Launch Minecraft.
 
-## 3. Configure
+## 2. Import a Dictionary (No Restart Needed)
+> Dictionaries are stored **per server**. Join your target server (e.g. `play.originrealms.com`) first!
 
-Press **J** in game, enter your API key, save.
+- **Drag & Drop (Easiest)**: Press **`J`** in-game (with no chat/menu open) to open settings, then drag `.tsv` / `.csv` / `.txt` files directly into the Minecraft window. Original files are **never** moved or deleted.
+- **Button Import**: Click **导入词库 (Import)**. If `config/lingua-franca/import/` is empty, the folder opens automatically. Drop your files there and click **导入词库 (N)** again (imported files are archived to `import/已导入/`).
 
-Or edit `config/lingua-franca.json`:
+Supported formats (UTF-8 incl. BOM, or Windows GBK/GB18030 auto-detected):
+- `.tsv`: `english<Tab>chinese`
+- `.csv`: `english,chinese` (RFC-4180 quoted fields supported)
+- `.txt`: `english=chinese` or `english|chinese`
+
+## 3. *(Optional)* Configure an API Key
+Edit `config/lingua-franca.json` (generated on first launch):
 
 ```json
 {
   "enabled": true,
-  "apiKey": "your-key",
+  "apiKey": "sk-your-key-here",
   "baseUrl": "https://api.deepseek.com",
-  "model": "deepseek-flash",
-  "translateChat": true,
-  "translateTooltip": true,
-  "translateItemName": true,
-  "translateItemLore": true,
-  "translateTextDisplay": true,
-  "translateAdvancements": true,
-  "translateSigns": true,
-  "translateTabList": true,
-  "translateBossBar": true,
-  "tabBossServers": "wynncraft"
+  "model": "deepseek-chat",
+  "translateChat": true
 }
 ```
 
-## 4. Modules
+Save and restart. To save even more tokens, press **`J`** and toggle **聊天 (Chat)** off.
 
-| Option | Default | Description |
-|---|---|---|
-| translateChat | on | server chat |
-| translateTooltip | on | hover tooltips |
-| translateItemName / translateItemLore | on | item names / lore |
-| translateTextDisplay | on | holograms |
-| translateAdvancements | on | advancements |
-| translateSigns | on | signs |
-| translateTabList / translateBossBar | on | tab list / boss bars (servers matching `tabBossServers`) |
-| protectedNames | empty | names never translated |
+## 4. Customize & Share
+- **Override any translation**: Drag in a 2-column `.tsv`/`.txt` (e.g. `Grand Piano=我的三角钢琴`) — user-imported entries take **highest priority** over built-in glossaries.
+- **Hot reload hand-edits**: Edit `config/cache/translations-server-<host>.tsv` (set 3rd column to `user` to override built-in terms) and click **重新加载词表 (Reload)** in-game.
+- **Export & Share**: Click **导出词库 (Export)** — creates a readable `.tsv` filename, opens the folder automatically, and skips private outbound chat entries (`out:`).
 
-## 5. Cache
-
-Translations are cached per server in `config/cache/translations-server-<scope>.tsv`. Every phrase is translated once and reused. Delete a scope's cache file (with the game closed) to force fresh translations.
-
-## 6. Troubleshooting
-
-- Nothing translated → check `mods`, API key, network; the log should show `[lingua] ready: ...`.
-- Some text stays English → it may be drawn by another mod (e.g. Wynntils) that needs raw English; those are skipped on purpose.
-- Temporary off switch → press J or set `"enabled": false`.
-
-## 7. Update / Uninstall
-
-Update: replace the jar. Config and cache are kept.
-Uninstall: delete the jar (optionally remove `config/lingua-franca*`).
+> ⚠️ Never share `config/lingua-franca.json` — it contains your private `apiKey`.

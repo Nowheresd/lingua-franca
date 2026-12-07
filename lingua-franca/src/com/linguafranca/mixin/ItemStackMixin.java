@@ -1,8 +1,11 @@
 package com.linguafranca.mixin;
 
 import com.linguafranca.TextTranslator;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ResolvableProfile;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -17,6 +20,21 @@ public abstract class ItemStackMixin {
             return;
         }
         Component original = cir.getReturnValue();
+        ItemStack self = (ItemStack) (Object) this;
+        boolean isPlayerHead = self.is(Items.PLAYER_HEAD);
+        String profileName = null;
+        if (isPlayerHead) {
+            ResolvableProfile profile = self.get(DataComponents.PROFILE);
+            if (profile != null) {
+                profileName = profile.name().orElse(null);
+                if (profileName == null && profile.partialProfile() != null) {
+                    profileName = profile.partialProfile().name();
+                }
+            }
+        }
+        if (TextTranslator.shouldSkipPlayerHeadName(isPlayerHead, profileName, original)) {
+            return;
+        }
         Component translated = TextTranslator.safeTooltip(original);
         if (translated != original) {
             cir.setReturnValue(translated);

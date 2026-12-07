@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "id": "lingua-franca",
-  "version": "0.0.1",
+  "version": "0.0.2-beta",
   "name": "Lingua Franca",
-  "description": "公开测试版｜把服务器里的英文实时翻译成中文：聊天、物品与 Lore、浮空字、成就、木牌、计分板与 NPC 对话。支持本地缓存、分服词库与多车道请求调度。",
+  "description": "Beta｜本地优先的服务器实时汉化：译文自动缓存复用，支持自定义词库导入，让外服如原生般顺滑。",
   "icon": "assets/lingua-franca/icon.png",
   "authors": ["lingua"],
   "contributors": [],

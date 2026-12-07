@@ -1,156 +1,88 @@
-# Lingua Franca ·｜译界｜ 实时翻译模组
+# Lingua Franca · 让外服说中文
 
-![Lingua Franca](docs/brand/icon-512.png)
+> **Public Beta `v0.0.2-beta`** · Minecraft **26.3** (Fabric) · Java **25+** · [中文教程](docs/教程.md) · [更新日志 / Changelog](docs/CHANGELOG.md) · [English](#english-overview)
 
-**Minecraft 26.3 · Fabric · 纯客户端翻译模组**
+<p align="center">
+  <img src="docs/brand/icon-512.png" alt="Lingua Franca" width="160" />
+</p>
 
-> **公开测试版 Beta 0.0.1** — 功能可用，仍在打磨细节，欢迎反馈问题。
-
-Lingua Franca 把服务器里的英文**实时翻译成中文**：聊天、物品与 Lore、悬停提示、浮空字、木牌、成就、计分板、Tab 列表、Boss 条，以及 Wynncraft 的 NPC 对话框。
-
-不修改资源包、不改服务器数据，只在本机把"显示出来的文字"换成中文。
+**Beta｜本地优先的服务器实时汉化：译文自动缓存复用，支持自定义词库导入，让外服如原生般顺滑。**
 
 ---
 
-## 功能
+## 核心特性
 
-| 模块 | 说明 |
-|---|---|
-| 💬 聊天 | 服务器聊天逐条翻译，保护玩家名不被误翻 |
-| 🪧 物品 / Lore | 背包、容器、悬停提示中的名称与描述 |
-| 🏷️ 浮空字 / 木牌 | 世界中的全息文字与木牌文本 |
-| 🏆 成就 | 进度页的成就名与描述 |
-| 📊 HUD | Tab 列表、计分板、Boss 条、动作栏 |
-| 🗣️ NPC 对话 | Wynncraft 对话框（名字 / 正文 / 选项） |
-| 🧠 本地缓存 | 翻过的文本立即命中，不重复消耗额度 |
-| 📚 分服词库 | 每个服务器独立词表与缓存，互不污染 |
-| ⚡ 分车道调度 | 按来源拆分队列，某一类爆发不拖慢其它翻译 |
-| 🔌 插件联动 | 提供 `translateUi` 接口，兼容解析英文的第三方界面 |
+- **本地优先，不浪费 Token**：翻译过的文本自动存入本地分服缓存；**下次直接从本地读取，零网络请求、零额度消耗**。
+- **不填 API Key 也能用**：支持直接导入社区/好友词库（`.tsv` / `.csv` / `.txt`），**纯本地离线汉化**；仅在遇到词库里没有的新文本或开启实时公屏聊天翻译时才调用 API（聊天翻译可随时一键关闭）。
+- **自定义词条即时生效**：用户导入或手动修改的本地词条优先级**高于内置词表**；改完 `.tsv` 点一下「重新加载词表」立刻生效，无需重启。
+- **全场景覆盖**：聊天（含出站中文→英文）、物品名与 Lore、悬停提示、木牌整牌排版翻译、浮空字、成就与右上角通知 Toast、Tab 页眉/页脚、Boss 条、容器侧栏与自定义 HUD、Wynncraft NPC 对话、Origin Realms 乐谱编辑器（`DialogScreen`）。
+- **拖拽导入 / 一键分享**：游戏内按 **J** 打开设置，把词库文件直接**拖进游戏窗口**即可导入；导出词库时自动打开文件夹并**自动过滤私人出站聊天记录**。
+- **智能保护**：自动保护玩家 ID（含离线好友头颅）、命令（`/collect` 等）、网址、`@提及` 与会员等级名（`VIP` / `PRO` / `MVP` / `ELITE` / `ULTRA` / `MYTHIC`），避免误翻。
 
-## 截图
+## 翻译优先级（本地优先）
 
-![NPC 对话中文翻译](docs/screenshots/dialogue-1.png)
+```text
+1. 用户导入 / 手动编辑词条（import / user / custom / manual）  ← 零 Token，最高优先级
+2. 内置 & 分服专有词表（含 # 数字模板）                         ← 零 Token
+3. 本地持久缓存（历史译文 + 社区词库）                           ← 零 Token
+4. # 数字模板复用（如 "You earned # Coins"）                    ← 零 Token
+5. 在线翻译 API（仅未命中且已填 apiKey 时触发，译后立即存本地）
+```
 
-![任务对话与 HUD](docs/screenshots/dialogue-2.png)
+> 聊天栏翻译在设置界面拥有独立开关（**聊天：开/关**）。若只想零成本玩游戏，可关闭聊天翻译并仅使用导入词库。
 
-## 安装
+## 快速上手（3 分钟）
 
-1. 安装 **Fabric Loader**（Minecraft **26.3**，Java **25+**）与 **Fabric API**；
-2. 下载发布页里的 `lingua-franca-0.0.1.jar`，放进 `.minecraft/mods/`；
-3. 启动游戏，按 **J** 打开设置，填入翻译服务 **API Key**；
-4. 进服务器即可生效。
+> 详细图文版小白指南请看 👉 **[docs/教程.md](docs/教程.md)**
 
-> 模组本身不附带 API Key。默认使用 DeepSeek（`https://api.deepseek.com`，模型 `deepseek-flash`），也可以换成任何兼容 OpenAI Chat Completions 格式的服务。
->
-> 提示：deepseek-flash 属于思考模型，模组会在翻译请求中自动关闭思考模式（thinking disabled），既保留 flash 模型又保证速度；如使用自定义服务则不会附加该参数。
+1. **安装前置**：Minecraft **26.3** + **Fabric Loader ≥ 0.20.1** + **Java 25+**（建议同时安装对应版本的 Fabric API）。
+2. **放入模组**：从 [Releases](https://github.com/Nowheresd/lingua-franca/releases) 下载 `lingua-franca-0.0.2-beta.jar`，放进 `.minecraft/mods/`（如有旧版请先删除）。
+3. **导入词库（推荐，零耗额）**：
+   - 下载 Release 附带的 `originrealms-zh-dict-0.0.2-beta.tsv`（5,935 条脱敏整理的起源领域词库）；
+   - 进入目标服务器后按 **J** 打开设置；
+   - **直接把 `.tsv` 文件拖进游戏窗口**，看到右上角提示成功即可生效！
+4. **（可选）配置 API Key 自动补翻新内容**：
+   - 仅导入词库即可离线汉化绝大多数固定界面与物品；
+   - 如需翻译新文本或实时聊天，用记事本打开 `.minecraft/config/lingua-franca.json`，将 `apiKey` 改为你的 DeepSeek Key（支持任意 OpenAI 兼容接口），保存后重启游戏。
 
-## 配置
+## 常用配置（`config/lingua-franca.json`）
 
-配置文件：`config/lingua-franca.json`（游戏内按 J 也可修改）
-
-| 字段 | 默认 | 作用 |
+| 字段 | 默认值 | 说明 |
 |---|---|---|
-| `enabled` | true | 总开关 |
-| `apiKey` | 空 | 翻译服务 Key（必填） |
-| `baseUrl` / `model` | DeepSeek / `deepseek-flash` | 服务地址与模型 |
-| `translateChat` | true | 聊天翻译 |
-| `translateTooltip` | true | 悬停提示翻译 |
-| `translateItemName` / `translateItemLore` | true | 物品名 / 描述翻译 |
-| `translateTextDisplay` | true | 浮空字翻译 |
-| `translateAdvancements` | true | 成就翻译 |
-| `translateSigns` | true | 木牌翻译 |
-| `translateTabList` / `translateBossBar` | true | Tab / Boss 条翻译（仅匹配 `tabBossServers` 的服务器） |
-| `tabBossServers` | `wynncraft` | Tab/Boss 条生效的服务器关键字 |
-| `protectedNames` | 空 | 不翻译的名字列表 |
-| `useDefaultFontForChinese` | true | 中文使用默认字体，避免缺字 |
-| `maxCache` | 200000 | 每个服务器的本地缓存上限 |
-| `debugMetrics` | false | 每 30 秒打印各翻译车道排队情况 |
-
-## 性能设计
-
-- 翻译请求按来源分成 **6 条车道**（主 / 内容预取 / 批量 / 悬停提示 / HUD / 世界），互不抢占；
-- 双层结果缓存（组件对象级 + 文本键级），同一文本不重复请求；
-- 进服时缓存**异步加载**，不阻塞渲染线程；
-- 在途请求上限 400、预取批量上限 300，避免极端情况堆爆内存；
-- 缓存定期后台落盘，切换服务器 / 退出时也会保存。
-
-## 常见问题
-
-**需要服务器安装吗？** 不需要，纯客户端模组。
-
-**需要什么前置？** Fabric Loader + Fabric API，Minecraft 26.3，Java 25+。
-
-**可以用别的翻译服务吗？** 可以，修改 `baseUrl` / `model` / `apiKey` 即可（兼容 OpenAI 格式）。
-
-**会改资源包或服务器数据吗？** 不会。
-
-**为什么有些界面还是英文？** 部分服务器或第三方模组使用特殊字体/自绘文本；Wynntils 等需要解析英文的界面会自动跳过翻译，避免破坏其功能。
-
-**第一次遇到的新文本为什么要等一下？** 未命中缓存/词表时需要一次网络翻译，之后会存入本地缓存。
+| `enabled` | `true` | 总开关 |
+| `apiKey` | `""` | 翻译 API Key（留空则纯本地词库模式，不消耗额度） |
+| `baseUrl` / `model` | DeepSeek / `deepseek-chat` | 接口地址与模型（支持 OpenAI 兼容服务） |
+| `translateChat` | `true` | 聊天栏实时翻译（关闭可进一步节省 Token） |
+| `translateOutbound` | `true` | 出站聊天辅助翻译 |
+| `translateTooltip` / `translateItemName` / `translateItemLore` | `true` | 物品名、Lore 与悬停提示 |
+| `translateSigns` / `translateTextDisplay` / `translateAdvancements` | `true` | 木牌、浮空字与成就/通知 Toast |
+| `useDefaultFontForChinese` | `true` | 中文使用默认字体（防止自定义字体缺字方块） |
+| `maxCache` | `200000` | 单服本地缓存上限 |
 
 ## 从源码构建
 
-需要 JDK 25+ 和已安装的 Minecraft 26.3：
-
 ```powershell
-# 标准安装位置可自动探测
+# Windows，需要 JDK 25+，请先在 build-mod.ps1 顶部核对 MC 26.3 与 JDK 路径
 powershell -ExecutionPolicy Bypass -File .\build-mod.ps1
-
-# 自定义 .minecraft 位置 / JDK
-powershell -ExecutionPolicy Bypass -File .\build-mod.ps1 -McDir "D:\.minecraft" -JdkBin "C:\Program Files\Java\jdk-25\bin"
+# 输出：dist\lingua-franca-0.0.2-beta.jar
 ```
-
-输出：`dist/lingua-franca-0.0.1.jar`。
-
-## 目录结构
-
-```
-lingua-franca/src/        模组源码（Mixin + 翻译引擎 + 词库）
-lingua-franca/resources/  元数据、图标、Mixin 配置
-data/                     内置词表与分服数据（构建时打包）
-tools/                    词表抓取/导出等辅助脚本
-docs/                     教程、更新日志、截图、图标
-dist/                     构建产物
-```
-
-## 致谢
-
-- 对话框渲染参考了社区 **Translate All in One** 的公开实现思路（字体回退 / 内联重建）；
-- 词表数据来自游戏内文本与社区整理。
-
-## 许可证
-
-[MIT](LICENSE)。
 
 ---
 
-# English
+## English Overview
 
-**Lingua Franca** is a **client-side Fabric mod for Minecraft 26.3** that translates English server text into Chinese in real time: chat, item names and lore, tooltips, holograms, signs, advancements, scoreboard, tab list, boss bars, and Wynncraft NPC dialogue.
+**Lingua Franca** (`v0.0.2-beta`) is a **local-first, real-time English-to-Chinese Fabric client translation mod** for **Minecraft 26.3** (Java 25+).
 
-- Does **not** modify resource packs or server data — it only replaces displayed text on your client.
-- Local cache per server: each phrase is translated once and reused, saving API tokens.
-- Modular request lanes keep one busy UI from blocking other translations.
+- **Local-First & Token-Saving**: Every translated line is saved to a per-server local cache (`config/cache/translations-<scope>.tsv`) and served locally afterwards with **zero API calls**.
+- **Works Offline with Dictionaries**: Leave `apiKey` empty and drag-and-drop any `.tsv` / `.csv` / `.txt` dictionary (such as the bundled **Origin Realms** 5,935-entry community pack in Releases) straight into the in-game settings screen (**J** key).
+- **Custom Overrides & Hot Reload**: User-imported or hand-edited entries take priority over built-in glossaries. Click **重新加载词表 (Reload)** to reload edited `.tsv` files from disk without restarting.
+- **Broad Coverage**: Chat (optional toggle), item names & lore, tooltips, full-sign layout translation, text displays, advancements & custom toasts, Tab header/footer, BossBar overlays, container notes, Wynncraft NPC dialogues, and Origin Realms' Music Sheet composer.
+- **Smart Protection**: Preserves player names (including offline friend skulls), `/commands`, URLs, `@mentions`, and uppercase rank tiers (`VIP`/`PRO`/`MVP`/`ELITE`/`ULTRA`/`MYTHIC`).
 
-## Install
+> Note: Copyrighted third-party server textures are **not** distributed in this repository or Releases.
 
-1. Install **Fabric Loader** for Minecraft **26.3** (Java 25+) and **Fabric API**;
-2. Put `lingua-franca-0.0.1.jar` into `.minecraft/mods/`;
-3. Launch the game, press **J**, and enter your **API key**;
-4. Join a server — translations start immediately.
+## 鸣谢与许可 / License
 
-> You need your own API key. The default backend is DeepSeek (`https://api.deepseek.com`, model `deepseek-flash`); any OpenAI-compatible endpoint works.
-
-## Configuration
-
-Edit `config/lingua-franca.json` or use the in-game screen (J). Main options: `apiKey`, `baseUrl`, `model`, per-module toggles (`translateChat`, `translateItemLore`, ...), `tabBossServers`, `maxCache`.
-
-## Build from source
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\build-mod.ps1 -McDir "C:\.minecraft" -JdkBin "C:\Program Files\Java\jdk-25\bin"
-```
-
-## License
-
-MIT — see [LICENSE](LICENSE). This is a **beta (0.0.1)** release; feedback and bug reports are welcome.
+- 词表与社区词库仅用于客户端本地显示翻译；
+- 对话框渲染参考了社区 **Translate All in One** 的公开思路；
+- Licensed under the **MIT License** — see [LICENSE](LICENSE).

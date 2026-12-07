@@ -12,11 +12,11 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 public abstract class TabListMixin {
     @ModifyVariable(method = "setHeader", at = @At("HEAD"), argsOnly = true, require = 0)
     private Component lingua$header(Component text) {
-        return TextTranslator.tabBossEnabled(true) ? TextTranslator.safeHud(text) : text;
+        return TextTranslator.safeTabHeaderFooter(text);
     }
 
     @ModifyVariable(method = "setFooter", at = @At("HEAD"), argsOnly = true, require = 0)
     private Component lingua$footer(Component text) {
-        return TextTranslator.tabBossEnabled(true) ? TextTranslator.safeHud(text) : text;
+        return TextTranslator.safeTabHeaderFooter(text);
     }
 }

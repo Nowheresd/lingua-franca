@@ -133,7 +133,14 @@ public final class Normalizer {
 
     /** 把数字替换成 # 的模板键，"You earned 250 Coins" 与 "You earned 9 Coins" 共用一个条目。 */
     public static String templateKey(String cleaned) {
-        return NUMBERS.matcher(cacheKey(cleaned)).replaceAll("#");
+        String key = cacheKey(cleaned);
+        for (int i = 0; i < key.length(); i++) {
+            char c = key.charAt(i);
+            if (c >= '0' && c <= '9') {
+                return NUMBERS.matcher(key).replaceAll("#");
+            }
+        }
+        return key;
     }
 
     public static boolean hasLatinLetter(String s) {

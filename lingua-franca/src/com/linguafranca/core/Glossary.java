@@ -7,17 +7,17 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
-/** 本地术语表：英文 -> 中文，最长短语优先。 */
+/** 本地术语表：英文 -> 中文，最长短语优先（线程安全，支持后台热重载）。 */
 public final class Glossary {
     public record Composition(String text, double coverage) {
     }
 
-    private final Map<String, String> map = new HashMap<>();
-    private int maxLen = 2;
+    private final Map<String, String> map = new ConcurrentHashMap<>();
+    private volatile int maxLen = 2;
 
     public static Glossary create() {
         return new Glossary();
@@ -44,10 +44,13 @@ public final class Glossary {
         try (BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
             String line;
             while ((line = r.readLine()) != null) {
-                if (line.isBlank() || line.startsWith("#")) {
+                if (line.isBlank()) {
                     continue;
                 }
                 String[] parts = line.split("\t", 3);
+                if (line.startsWith("#") && (parts.length < 2 || parts[1].indexOf('#') < 0)) {
+                    continue;
+                }
                 if (parts.length < 2 || parts[0].isBlank() || parts[1].isBlank()) {
                     continue;
                 }
@@ -80,28 +83,34 @@ public final class Glossary {
     }
 
     public Composition compose(String cleaned) {
+        if (cleaned == null || cleaned.isEmpty() || map.isEmpty()) {
+            return new Composition(cleaned == null ? "" : cleaned, 0.0);
+        }
         String s = cleaned;
         int total = Normalizer.letterCount(s);
         if (total == 0) {
             return new Composition(s, 0.0);
         }
-        StringBuilder out = new StringBuilder(s.length() + 16);
+        String lower = s.toLowerCase(Locale.ROOT);
+        int limit = this.maxLen;
+        int lenTotal = s.length();
+        StringBuilder out = new StringBuilder(lenTotal + 16);
         int i = 0;
         int matched = 0;
-        while (i < s.length()) {
+        while (i < lenTotal) {
             char start = s.charAt(i);
             boolean canStart = Character.isLetterOrDigit(start)
                     && (i == 0 || !Character.isLetterOrDigit(s.charAt(i - 1)));
             String best = null;
             int bestLen = 0;
             if (canStart) {
-                int max = Math.min(maxLen, s.length() - i);
+                int max = Math.min(limit, lenTotal - i);
                 for (int len = max; len >= 2; len--) {
                     int end = i + len;
-                    if (end < s.length() && Character.isLetterOrDigit(s.charAt(end))) {
+                    if (end < lenTotal && Character.isLetterOrDigit(s.charAt(end))) {
                         continue;
                     }
-                    String zh = map.get(s.substring(i, end).toLowerCase(Locale.ROOT));
+                    String zh = map.get(lower.substring(i, end));
                     if (zh != null) {
                         best = zh;
                         bestLen = len;

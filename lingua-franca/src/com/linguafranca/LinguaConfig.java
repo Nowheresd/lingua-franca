@@ -5,7 +5,7 @@ import com.google.gson.GsonBuilder;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-/** config/yijie.json，首次启动自动生成。 */
+/** config/lingua-franca.json，首次启动自动生成。 */
 public final class LinguaConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static volatile LinguaConfig instance;
@@ -13,7 +13,7 @@ public final class LinguaConfig {
     public boolean enabled = true;
     public String apiKey = "";
     public String baseUrl = "https://api.deepseek.com";
-    public String model = "deepseek-flash";
+    public String model = "deepseek-chat";
     public boolean translateChat = true;
     public boolean translateTooltip = true;
     public boolean translateItemName = true;
@@ -87,7 +87,12 @@ public final class LinguaConfig {
                 cfg.baseUrl = "https://api.deepseek.com";
             }
             if (cfg.model == null || cfg.model.isBlank()) {
-                cfg.model = "deepseek-flash";
+                cfg.model = "deepseek-chat";
+            } else if ("deepseek-flash".equalsIgnoreCase(cfg.model)
+                    && cfg.baseUrl != null && cfg.baseUrl.contains("deepseek.com")) {
+                // deepseek-flash 是思考模型：短文本翻译会消耗大量推理 token，甚至返回空；
+                // 官方 deepseek-chat 更适合逐条翻译，自动迁移回去。
+                cfg.model = "deepseek-chat";
             }
             if (!Files.exists(path)) {
                 Files.createDirectories(path.getParent());

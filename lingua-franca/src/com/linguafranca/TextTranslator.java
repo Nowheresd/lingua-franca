@@ -97,7 +97,7 @@ public final class TextTranslator {
         return legacy(fixed, component.getStyle());
     }
 
-    /** 批量兜底：tooltip 行列表里可能只有一行含“或币”，只替换那一行。 */
+    /** 批量兜底：tooltip 行列表术语修正 + 会员等级权益卡语境化译名。 */
     public static java.util.List<Component> guardList(java.util.List<Component> lines) {
         if (lines == null || lines.isEmpty()) {
             return lines;
@@ -112,7 +112,393 @@ public final class TextTranslator {
                 out.set(i, fixed);
             }
         }
+        java.util.List<Component> base = out == null ? lines : out;
+        learnPlayerCardFromTooltip(base);
+        LinguaConfig cfg = config;
+        if (cfg != null && cfg.enabled && !cfg.compatSafeMode && cfg.translateTooltip) {
+            return rewriteRankPerkTooltip(base);
+        }
+        return base;
+    }
+
+    private static final java.util.regex.Pattern LEADING_ASCII_RANK_TAG = java.util.regex.Pattern.compile(
+            "(?i)^\\[(?:player|vip|pro|mvp|elite|ultra|mythic|media|youtube|yt|twitch|staff|helper|mod|admin|owner|dev|builder)\\+?]\\s+");
+
+    private static final Set<String> NON_PLAYER_HEAD_WORDS = Set.of(
+            "rank", "ranks", "tier", "level", "badge", "badges",
+            "online", "offline", "friend", "friends", "blocked", "pending", "requests", "sent", "received",
+            "member", "members", "banned", "trusted", "resident", "residents", "visitor", "visitors",
+            "owner", "leader", "player", "players", "head", "skull", "profile", "social", "party",
+            "back", "next", "prev", "previous", "close", "exit", "leave", "menu", "page", "loading",
+            "info", "help", "settings", "options", "invite", "search", "filter", "sort", "refresh", "reload",
+            "none", "empty", "locked", "unlocked", "unknown", "anonymous", "all", "misc", "other",
+            "home", "homes", "warp", "warps", "realm", "realms", "spawn", "world", "aether", "nether", "end",
+            "store", "shop", "buy", "sell", "gift", "trade", "auction", "auctions", "bank", "vault", "mail", "inbox",
+            "wardrobe", "outfit", "outfits", "finish", "finishes", "cosmetics", "emotes", "gestures",
+            "balloons", "plushies", "furniture", "crate", "crates", "journal", "catalog",
+            "cancel", "confirm", "accept", "decline", "deny", "yes", "no", "save", "reset", "delete", "remove",
+            "edit", "rename", "public", "private", "enabled", "disabled", "active", "inactive",
+            "default", "custom", "random", "claim", "collect", "reward", "rewards", "daily", "weekly",
+            "events", "quests", "tasks", "skills", "stats", "leaderboard", "chat", "favorite", "favorites",
+            "tools", "weapons", "armor", "food", "blocks", "items"
+    );
+
+    private static final String[] PLAYER_CARD_LORE_CUES = {
+            "last online", "currently online", "online now",
+            "view profile", "unfriend", "remove friend",
+            "block player", "unblock player",
+            "invite to party", "party invite", "kick from party",
+            "edit member", "remove member", "unban player",
+            "\u4e0a\u6b21\u5728\u7ebf", "\u5f53\u524d\u5728\u7ebf",
+            "\u67e5\u770b\u8d44\u6599", "\u89e3\u9664\u597d\u53cb",
+            "\u79fb\u51fa\u597d\u53cb", "\u5220\u9664\u597d\u53cb",
+            "\u53d6\u6d88\u62c9\u9ed1", "\u62c9\u9ed1\u73a9\u5bb6",
+            "\u9080\u8bf7\u7ec4\u961f", "\u8e22\u51fa\u961f\u4f0d",
+            "\u7f16\u8f91\u6210\u5458", "\u79fb\u51fa\u6210\u5458",
+            "\u89e3\u9664\u5c01\u7981"
+    };
+
+    private record ExtractedHandle(String token, boolean hasBadge) {
+    }
+
+    private static boolean isServerBadgeGlyph(int cp) {
+        return (cp >= 0xE000 && cp <= 0xF8FF)
+                || cp >= 0xF0000
+                || (cp >= 0xA000 && cp <= 0xD7FF);
+    }
+
+    private static boolean isZeroWidthOrSpace(int cp) {
+        return Character.isWhitespace(cp)
+                || cp == 0x200B || cp == 0x200C || cp == 0x200D || cp == 0xFEFF;
+    }
+
+    private static boolean containsWholeWordIgnoreCase(String text, String word) {
+        if (text == null || word == null || word.isEmpty() || text.length() < word.length()) {
+            return false;
+        }
+        String h = text.toLowerCase(java.util.Locale.ROOT);
+        String n = word.toLowerCase(java.util.Locale.ROOT);
+        int from = 0;
+        while (true) {
+            int idx = h.indexOf(n, from);
+            if (idx < 0) {
+                return false;
+            }
+            int end = idx + n.length();
+            boolean leftOk = idx == 0 || !(Character.isLetterOrDigit(h.charAt(idx - 1)) || h.charAt(idx - 1) == '_');
+            boolean rightOk = end >= h.length() || !(Character.isLetterOrDigit(h.charAt(end)) || h.charAt(end) == '_');
+            if (leftOk && rightOk) {
+                return true;
+            }
+            from = idx + 1;
+        }
+    }
+
+    private static ExtractedHandle extractSingleUsernameToken(Component title) {
+        if (title == null) {
+            return null;
+        }
+        String raw = title.getString();
+        if (raw == null || raw.isEmpty()) {
+            return null;
+        }
+        if (raw.indexOf('\u00a7') >= 0) {
+            raw = net.minecraft.ChatFormatting.stripFormatting(raw);
+        }
+        if (raw == null || raw.isEmpty()) {
+            return null;
+        }
+        int start = 0;
+        int len = raw.length();
+        boolean hasBadge = false;
+        while (start < len) {
+            int cp = raw.codePointAt(start);
+            if (isZeroWidthOrSpace(cp)) {
+                start += Character.charCount(cp);
+            } else if (isServerBadgeGlyph(cp)) {
+                hasBadge = true;
+                start += Character.charCount(cp);
+            } else {
+                break;
+            }
+        }
+        int end = len;
+        while (end > start) {
+            int cp = raw.codePointBefore(end);
+            if (isZeroWidthOrSpace(cp) || isServerBadgeGlyph(cp)) {
+                end -= Character.charCount(cp);
+            } else {
+                break;
+            }
+        }
+        if (start >= end) {
+            return null;
+        }
+        String core = raw.substring(start, end);
+        java.util.regex.Matcher tagMatcher = LEADING_ASCII_RANK_TAG.matcher(core);
+        if (tagMatcher.find()) {
+            hasBadge = true;
+            core = core.substring(tagMatcher.end()).trim();
+        }
+        if (core.length() < 3 || core.length() > 16 || !NAME_TOKEN.matcher(core).matches()) {
+            return null;
+        }
+        return new ExtractedHandle(core, hasBadge);
+    }
+
+    static boolean learnPlayerName(String name) {
+        if (NameGuard.learn(name)) {
+            String t = name.trim();
+            HIT.remove(t);
+            HIT.remove(t.toLowerCase(java.util.Locale.ROOT));
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * 判断玩家头颅的悬停名是否就是玩家 ID（如社交/好友菜单里的 {@code [PLAYER] shaofish}）：
+     * 命中时自动学入 {@link NameGuard}（同步保护后续 tooltip 渲染），并跳过翻译。
+     * 多词自定义装饰头颅（如 {@code Winter Crate}）与菜单词（如 {@code [VIP] Rank}）不受影响。
+     */
+    public static boolean shouldSkipPlayerHeadName(boolean isPlayerHead, String profileName, Component hoverName) {
+        if (hoverName == null) {
+            return false;
+        }
+        String cleanProfile = null;
+        if (isPlayerHead && profileName != null) {
+            String p = profileName.trim();
+            if (p.length() >= 3 && p.length() <= 16
+                    && NAME_TOKEN.matcher(p).matches()
+                    && !p.regionMatches(true, 0, "MHF_", 0, 4)) {
+                cleanProfile = p;
+                String hoverStr = hoverName.getString();
+                if (hoverStr != null && containsWholeWordIgnoreCase(hoverStr, cleanProfile)) {
+                    learnPlayerName(cleanProfile);
+                }
+            }
+        }
+        ExtractedHandle handle = extractSingleUsernameToken(hoverName);
+        if (handle == null) {
+            return false;
+        }
+        String tok = handle.token();
+        if (cleanProfile != null && cleanProfile.equalsIgnoreCase(tok)) {
+            learnPlayerName(tok);
+            return true;
+        }
+        if (isPlayerHead && handle.hasBadge()
+                && !NON_PLAYER_HEAD_WORDS.contains(tok.toLowerCase(java.util.Locale.ROOT))) {
+            learnPlayerName(tok);
+            return true;
+        }
+        return handle.hasBadge() && NameGuard.isKnownName(tok);
+    }
+
+    /** 兜底：若整块 tooltip 具备玩家名片 Lore（上次在线/查看资料/解除好友等），学习首行玩家名。 */
+    static void learnPlayerCardFromTooltip(java.util.List<Component> lines) {
+        if (lines == null || lines.size() < 2) {
+            return;
+        }
+        ExtractedHandle handle = extractSingleUsernameToken(lines.get(0));
+        if (handle == null) {
+            return;
+        }
+        String tok = handle.token();
+        if (NON_PLAYER_HEAD_WORDS.contains(tok.toLowerCase(java.util.Locale.ROOT))) {
+            return;
+        }
+        for (int i = 1; i < lines.size(); i++) {
+            Component c = lines.get(i);
+            if (c == null) {
+                continue;
+            }
+            String lower = cleanTooltipLine(c).toLowerCase(java.util.Locale.ROOT);
+            if (lower.isEmpty()) {
+                continue;
+            }
+            for (String cue : PLAYER_CARD_LORE_CUES) {
+                if (lower.contains(cue)) {
+                    learnPlayerName(tok);
+                    return;
+                }
+            }
+        }
+    }
+
+    private static final java.util.regex.Pattern RANK_HOMES_ITEM = java.util.regex.Pattern.compile(
+            "(?i)^(.*?)(\\d+)(\\s*(?:homes?|\u4e2a?\\s*\u5bb6\u56ed))\\s*$");
+    private static final java.util.regex.Pattern RANK_AUCTIONS_ITEM = java.util.regex.Pattern.compile(
+            "(?i)^(.*?)(\\d+)(\\s*(?:auctions?|listings?|\u4e2a?\\s*\u62cd\u5356))\\s*$");
+    private static final java.util.regex.Pattern RANK_OUTFITS_ITEM = java.util.regex.Pattern.compile(
+            "(?i)^(.*?)(\\d+)(\\s*(?:outfits?|\u5957\\s*\u670d\u88c5|\u4e2a?\\s*\u5957\u88c5))\\s*$");
+
+    /**
+     * Origin Realms 会员等级权益 tooltip（VIP/PRO/MVP/ELITE/ULTRA/MYTHIC）语境修正：
+     * Homes → 传送点 / N Homes → N 个传送点、拍卖行下 N Auctions → N 个槽位、
+     * Wardrobe → 服饰预设 / N Outfits → N 个槽位（仅作用于权益卡，不影响其它菜单的“衣橱/拍卖”）。
+     */
+    static java.util.List<Component> rewriteRankPerkTooltip(java.util.List<Component> lines) {
+        if (lines == null || lines.size() < 5) {
+            return lines;
+        }
+        String title = lines.get(0) == null ? "" : net.minecraft.ChatFormatting.stripFormatting(lines.get(0).getString());
+        if (title == null) {
+            return lines;
+        }
+        String titleLower = title.toLowerCase(java.util.Locale.ROOT);
+        if (!titleLower.contains("rank") && !title.contains("\u7b49\u7ea7") && !title.contains("\u6bb5\u4f4d")) {
+            return lines;
+        }
+        int sectionHits = 0;
+        for (int i = 1; i < lines.size(); i++) {
+            Component c = lines.get(i);
+            if (c == null) {
+                continue;
+            }
+            String t = cleanTooltipLine(c);
+            if (isHomesHeader(t) || isAuctionHeader(t) || isWardrobeHeader(t) || isRealmHeader(t)) {
+                sectionHits++;
+            }
+        }
+        if (sectionHits < 2) {
+            return lines;
+        }
+
+        // 0=NONE, 1=HOMES, 2=AUCTION, 3=WARDROBE
+        int section = 0;
+        java.util.List<Component> out = null;
+        for (int i = 1; i < lines.size(); i++) {
+            Component line = lines.get(i);
+            if (line == null) {
+                section = 0;
+                continue;
+            }
+            String t = cleanTooltipLine(line);
+            if (t.isEmpty()) {
+                section = 0;
+                continue;
+            }
+            Component replacement = null;
+            if (isHomesHeader(t)) {
+                section = 1;
+                if (!"\u4f20\u9001\u70b9".equals(t)) {
+                    replacement = replacePlainTooltipLine(line, "\u4f20\u9001\u70b9");
+                }
+            } else if (isAuctionHeader(t)) {
+                section = 2;
+            } else if (isWardrobeHeader(t)) {
+                section = 3;
+                if (!"\u670d\u9970\u9884\u8bbe".equals(t)) {
+                    replacement = replacePlainTooltipLine(line, "\u670d\u9970\u9884\u8bbe");
+                }
+            } else if (isRealmHeader(t)) {
+                section = 0;
+            } else if (section == 1) {
+                replacement = replaceCountUnitSuffix(line, RANK_HOMES_ITEM, " \u4e2a\u4f20\u9001\u70b9");
+            } else if (section == 2) {
+                replacement = replaceCountUnitSuffix(line, RANK_AUCTIONS_ITEM, " \u4e2a\u69fd\u4f4d");
+            } else if (section == 3) {
+                replacement = replaceCountUnitSuffix(line, RANK_OUTFITS_ITEM, " \u4e2a\u69fd\u4f4d");
+            }
+            if (replacement != null && replacement != line) {
+                if (out == null) {
+                    out = new java.util.ArrayList<>(lines);
+                }
+                out.set(i, replacement);
+            }
+        }
         return out == null ? lines : out;
+    }
+
+    private static String cleanTooltipLine(Component c) {
+        String s = c.getString();
+        if (s == null) {
+            return "";
+        }
+        if (s.indexOf('\u00a7') >= 0) {
+            s = net.minecraft.ChatFormatting.stripFormatting(s);
+        }
+        return s == null ? "" : s.trim();
+    }
+
+    private static boolean isRealmHeader(String t) {
+        return t.equalsIgnoreCase("Realm") || "\u9886\u57df".equals(t);
+    }
+
+    private static boolean isHomesHeader(String t) {
+        return t.equalsIgnoreCase("Homes") || "\u5bb6\u56ed".equals(t) || "\u4f20\u9001\u70b9".equals(t);
+    }
+
+    private static boolean isAuctionHeader(String t) {
+        return t.equalsIgnoreCase("Auction House") || "\u62cd\u5356\u884c".equals(t);
+    }
+
+    private static boolean isWardrobeHeader(String t) {
+        return t.equalsIgnoreCase("Wardrobe") || "\u8863\u6a71".equals(t) || "\u8863\u67dc".equals(t)
+                || "\u670d\u9970\u9884\u8bbe".equals(t);
+    }
+
+    private static Component replacePlainTooltipLine(Component line, String zh) {
+        net.minecraft.network.chat.Style[] firstStyle = {null};
+        line.visit((style, part) -> {
+            if (part != null && !part.isBlank() && firstStyle[0] == null) {
+                firstStyle[0] = style;
+            }
+            return java.util.Optional.empty();
+        }, net.minecraft.network.chat.Style.EMPTY);
+        net.minecraft.network.chat.Style base = firstStyle[0] != null ? firstStyle[0] : line.getStyle();
+        return Component.literal(zh).setStyle(cjkStyle(base));
+    }
+
+    /** 保留行首项目符号/图标与数字的原始样式，仅把末尾单位片段替换为目标中文单位。 */
+    private static Component replaceCountUnitSuffix(
+            Component line,
+            java.util.regex.Pattern pattern,
+            String newSuffix
+    ) {
+        StringBuilder full = new StringBuilder();
+        java.util.List<net.minecraft.network.chat.Style> perChar = new java.util.ArrayList<>();
+        line.visit((style, part) -> {
+            if (part == null || part.isEmpty()) {
+                return java.util.Optional.empty();
+            }
+            net.minecraft.network.chat.Style st = style == null ? net.minecraft.network.chat.Style.EMPTY : style;
+            for (int i = 0; i < part.length(); i++) {
+                full.append(part.charAt(i));
+                perChar.add(st);
+            }
+            return java.util.Optional.empty();
+        }, net.minecraft.network.chat.Style.EMPTY);
+
+        String text = full.toString();
+        java.util.regex.Matcher m = pattern.matcher(text);
+        if (!m.matches()) {
+            return null;
+        }
+        int suffixStart = m.start(3);
+        int suffixEnd = m.end(3);
+        int nonSpace = suffixStart;
+        while (nonSpace < suffixEnd && Character.isWhitespace(text.charAt(nonSpace))) {
+            nonSpace++;
+        }
+        net.minecraft.network.chat.Style suffixStyle = nonSpace < perChar.size()
+                ? perChar.get(nonSpace)
+                : (suffixStart > 0 ? perChar.get(suffixStart - 1) : line.getStyle());
+
+        MutableComponent rebuilt = Component.empty();
+        int i = 0;
+        while (i < suffixStart) {
+            net.minecraft.network.chat.Style st = perChar.get(i);
+            int j = i + 1;
+            while (j < suffixStart && perChar.get(j).equals(st)) {
+                j++;
+            }
+            rebuilt.append(Component.literal(text.substring(i, j)).setStyle(st));
+            i = j;
+        }
+        rebuilt.append(Component.literal(newSuffix).setStyle(cjkStyle(suffixStyle)));
+        return rebuilt;
     }
 
     /** 任意 FormattedCharSequence 的窄范围术语兜底（跨样式段），无变化时原样返回。 */
@@ -717,6 +1103,16 @@ public final class TextTranslator {
         return c != null && c.enabled && c.translateItemLore;
     }
 
+    public static boolean worldTooltipEnabled() {
+        LinguaConfig c = config;
+        return c != null && c.enabled && !c.compatSafeMode && c.translateTooltip;
+    }
+
+    public static boolean debugMetricsEnabled() {
+        LinguaConfig c = config;
+        return c != null && c.debugMetrics;
+    }
+
     public static boolean signsEnabled() {
         LinguaConfig c = config;
         return c != null && c.enabled && c.translateSigns;
@@ -740,6 +1136,7 @@ public final class TextTranslator {
         HIT.clear();
         SKIP.clear();
         RESULTS.clear();
+        SignTranslator.clearCache();
     }
 
     /** 这一行是否已经有结论（译文或“无需翻译”），用于跳过每帧的批量预取。 */
@@ -750,34 +1147,10 @@ public final class TextTranslator {
     private static final java.util.Set<String> WARMED = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     /** 任何异常都退回原文：绝不让翻译 bug 影响别的模组或渲染。 */
-    private static final java.util.concurrent.atomic.AtomicInteger CALLER_DIAG =
-            new java.util.concurrent.atomic.AtomicInteger();
-
     public static Component safe(Component input) {
         if (autoTranslationSuppressed()) return input;
-
         try {
-            Component out = translate(input);
-            if (out != input && input != null && CALLER_DIAG.get() < 25) {
-                String raw = input.getString().toLowerCase(java.util.Locale.ROOT);
-                if (raw.contains("mayor") || raw.contains("passing through")
-                        || raw.contains("howdy") || raw.contains("wagon")) {
-                    CALLER_DIAG.incrementAndGet();
-                    StackTraceElement[] st = Thread.currentThread().getStackTrace();
-                    StringBuilder sb = new StringBuilder("[lingua] who in=["
-                            + input.getString().replace((char) 10, '|') + "]");
-                    for (int i = 1; i < Math.min(st.length, 7); i++) {
-                        sb.append(" <- ").append(st[i].getClassName().replace("net.minecraft.", ""))
-                                .append('.').append(st[i].getMethodName());
-                    }
-                    System.out.println(sb);
-                }
-            }
-            out = stripLegacy(out);
-            if (out != null) {
-                logLeak("safe", out.getString());
-            }
-            return out;
+            return translate(input);
         } catch (Throwable t) {
             return input;
         }
@@ -816,9 +1189,16 @@ public final class TextTranslator {
             }
         }
         try {
-            java.util.Set<String> protect = NameGuard.protectedTokens(input.getString());
+            String fullStr = input.getString();
+            java.util.Set<String> protect = NameGuard.protectedTokens(fullStr);
+            java.util.Set<String> rankProtect = NameGuard.contextRankTokens(fullStr);
+            if (!rankProtect.isEmpty()) {
+                protect.addAll(rankProtect);
+            }
             boolean[] changed = new boolean[1];
-            MutableComponent out = rebuild(input, protect, changed, null);
+            MutableComponent out = shouldTryPercentMerge(input, fullStr)
+                    ? rebuildWithPercentMerge(input, protect, changed, s -> lookup(s, protect))
+                    : rebuild(input, protect, changed, null);
             Component result = changed[0] ? out : input;
             // 术语可能被拆在不同子节点里（“或”和“币”分属两段样式），按字符样式重建并替换
             try {
@@ -901,10 +1281,291 @@ public final class TextTranslator {
         return e == null ? safe(input) : withLane(e.tooltipLane(), () -> safe(input));
     }
 
+    /** 悬停提示纯文本片段：走 tooltip 车道，命中缓存/词表返回译文，未命中异步排队并返回原文。 */
+    public static String translateTooltipSegment(String text, java.util.Set<String> protect) {
+        if (text == null || text.isBlank()) {
+            return text;
+        }
+        TranslationEngine e = engine;
+        return e == null
+                ? translateString(text, protect)
+                : withLane(e.tooltipLane(), () -> translateString(text, protect));
+    }
+
+    /** 仅查本地缓存与词表（绝不发起网络请求），用于给译文内的彩色高亮短语回填原色。 */
+    public static String lookupLocalOnly(String text) {
+        if (text == null || text.isBlank()) {
+            return null;
+        }
+        String clean = text.indexOf('\u00a7') >= 0
+                ? net.minecraft.ChatFormatting.stripFormatting(text).trim()
+                : text.trim();
+        if (clean.isEmpty()) {
+            return null;
+        }
+        String memo = HIT.get(clean);
+        if (memo != null) {
+            return cleanTranslated(memo);
+        }
+        TranslationEngine e = engine;
+        if (e == null || !Normalizer.hasLatinLetter(clean)) {
+            return null;
+        }
+        TranslationEngine.Result res = e.lookupOnly(clean);
+        if (res == null || res.text() == null || res.text().isBlank()) {
+            return null;
+        }
+        String out = cleanTranslated(com.linguafranca.core.TermFix.apply(Normalizer.sanitize(res.text())));
+        return (out == null || out.isBlank() || out.equals(clean)) ? null : out;
+    }
+
     /** HUD（Tab/记分板/Boss 条/动作栏）：走 hud 车道。 */
     public static Component safeHud(Component input) {
         TranslationEngine e = engine;
         return e == null ? safe(input) : withLane(e.hudLane(), () -> safe(input));
+    }
+
+    /** 顶部自定义 BossBar 零偏移覆盖开关（不依赖 tabBossServers，因仅接管 boss_bar_1/2/3 且保持 0 偏移）。 */
+    public static boolean bossBarOverlayEnabled() {
+        LinguaConfig c = config;
+        return c != null && c.enabled && !c.compatSafeMode && c.translateBossBar;
+    }
+
+    /** Tab 页眉/页脚开关：所有服务器均可安全翻译纯文本行（自动跳过 Logo 贴图与玩家名条目）。 */
+    public static boolean tabHeaderFooterEnabled() {
+        LinguaConfig c = config;
+        return c != null && c.enabled && !c.compatSafeMode && c.translateTabList;
+    }
+
+    /**
+     * 安全翻译 Tab 列表页眉/页脚：
+     * - 白名单服务器（如 Wynncraft）沿用原有 {@link #safeHud(Component)}；
+     * - 其它服务器逐行仅翻译使用默认字体且不含 PUA 图标的纯文本行，自动保留域名/命令（如 {@code play.originrealms.com}）
+     *   与顶部贴图 Logo（如 {@code ORIGIN REALMS}），同时保留单行内数字/高亮词颜色。
+     */
+    public static Component safeTabHeaderFooter(Component input) {
+        if (input == null) {
+            return null;
+        }
+        if (tabBossEnabled(true)) {
+            return safeHud(input);
+        }
+        if (!tabHeaderFooterEnabled()) {
+            return input;
+        }
+        return translateTabHeaderFooterLines(input, TextTranslator::translateHudSegment);
+    }
+
+    /** 翻译普通默认字体的成就/通知 Toast 标题（整行合并翻译并保留行内高亮色，如黄色 /collect）。 */
+    public static Component translateToastPlain(Component input) {
+        if (input == null || autoTranslationSuppressed() || !advancementsEnabled()) {
+            return input;
+        }
+        LinguaConfig cfg = config;
+        if (cfg != null && cfg.compatSafeMode) {
+            return input;
+        }
+        return translateTabHeaderFooterLines(input, TextTranslator::translateHudSegment);
+    }
+
+    private record TabPiece(String text, net.minecraft.network.chat.Style style) {
+    }
+
+    static Component translateTabHeaderFooterLines(
+            Component input,
+            java.util.function.Function<String, String> translator
+    ) {
+        if (input == null || translator == null) {
+            return input;
+        }
+        java.util.List<java.util.List<TabPiece>> lines = new java.util.ArrayList<>();
+        lines.add(new java.util.ArrayList<>());
+        input.visit((style, part) -> {
+            if (part == null || part.isEmpty()) {
+                return java.util.Optional.empty();
+            }
+            net.minecraft.network.chat.Style st = style == null ? net.minecraft.network.chat.Style.EMPTY : style;
+            int start = 0;
+            int nl;
+            while ((nl = part.indexOf('\n', start)) >= 0) {
+                if (nl > start) {
+                    lines.get(lines.size() - 1).add(new TabPiece(part.substring(start, nl), st));
+                }
+                lines.add(new java.util.ArrayList<>());
+                start = nl + 1;
+            }
+            if (start < part.length()) {
+                lines.get(lines.size() - 1).add(new TabPiece(part.substring(start), st));
+            }
+            return java.util.Optional.empty();
+        }, net.minecraft.network.chat.Style.EMPTY);
+
+        boolean changed = false;
+        MutableComponent out = Component.empty();
+        for (int li = 0; li < lines.size(); li++) {
+            if (li > 0) {
+                out.append(Component.literal("\n"));
+            }
+            java.util.List<TabPiece> pieces = lines.get(li);
+            if (pieces.isEmpty()) {
+                continue;
+            }
+            boolean safePlain = true;
+            StringBuilder lineBuf = new StringBuilder();
+            for (TabPiece p : pieces) {
+                if (!isDefaultOrUnspecifiedFont(p.style()) || hasSurrogateOrGlyph(p.text())) {
+                    safePlain = false;
+                    break;
+                }
+                lineBuf.append(p.text());
+            }
+            if (!safePlain) {
+                for (TabPiece p : pieces) {
+                    out.append(Component.literal(p.text()).setStyle(p.style()));
+                }
+                continue;
+            }
+            String fullLine = lineBuf.toString();
+            int leadEnd = 0;
+            while (leadEnd < fullLine.length() && Character.isWhitespace(fullLine.charAt(leadEnd))) {
+                leadEnd++;
+            }
+            int tailStart = fullLine.length();
+            while (tailStart > leadEnd && Character.isWhitespace(fullLine.charAt(tailStart - 1))) {
+                tailStart--;
+            }
+            String core = fullLine.substring(leadEnd, tailStart);
+            String zh = null;
+            if (shouldTranslateTabLine(core)) {
+                zh = translator.apply(core);
+            }
+            if (zh == null || zh.isBlank() || zh.equalsIgnoreCase(core)) {
+                for (TabPiece p : pieces) {
+                    out.append(Component.literal(p.text()).setStyle(p.style()));
+                }
+                continue;
+            }
+            changed = true;
+            String lead = fullLine.substring(0, leadEnd);
+            String tail = fullLine.substring(tailStart);
+            net.minecraft.network.chat.Style baseStyle = dominantTabStyle(pieces);
+            if (!lead.isEmpty()) {
+                out.append(Component.literal(lead).setStyle(baseStyle));
+            }
+            appendStyledTabLine(out, zh, baseStyle, pieces);
+            if (!tail.isEmpty()) {
+                out.append(Component.literal(tail).setStyle(baseStyle));
+            }
+        }
+        return changed ? out : input;
+    }
+
+    private static boolean isDefaultOrUnspecifiedFont(net.minecraft.network.chat.Style style) {
+        if (style == null) {
+            return true;
+        }
+        net.minecraft.network.chat.FontDescription font = style.getFont();
+        if (font == null || font.equals(net.minecraft.network.chat.FontDescription.DEFAULT)) {
+            return true;
+        }
+        if (font instanceof net.minecraft.network.chat.FontDescription.Resource res) {
+            net.minecraft.resources.Identifier id = res.id();
+            return id == null || ("minecraft".equals(id.getNamespace()) && "default".equals(id.getPath()));
+        }
+        return false;
+    }
+
+    private static boolean shouldTranslateTabLine(String core) {
+        if (core.length() < 3 || Normalizer.isMostlyCjk(core) || looksLikeCommandOrUrl(core)) {
+            return false;
+        }
+        int run = 0;
+        int longest = 0;
+        for (int i = 0; i < core.length(); i++) {
+            char c = core.charAt(i);
+            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) {
+                run++;
+                if (run > longest) {
+                    longest = run;
+                }
+            } else {
+                run = 0;
+            }
+        }
+        return longest >= 3;
+    }
+
+    private static net.minecraft.network.chat.Style dominantTabStyle(java.util.List<TabPiece> pieces) {
+        java.util.Map<net.minecraft.network.chat.Style, Integer> counts = new java.util.LinkedHashMap<>();
+        net.minecraft.network.chat.Style best = pieces.get(0).style();
+        int bestCount = -1;
+        for (TabPiece p : pieces) {
+            int n = p.text().trim().length();
+            if (n <= 0) {
+                continue;
+            }
+            int total = counts.merge(p.style(), n, Integer::sum);
+            if (total > bestCount) {
+                bestCount = total;
+                best = p.style();
+            }
+        }
+        return best;
+    }
+
+    private static void appendStyledTabLine(
+            MutableComponent out,
+            String zh,
+            net.minecraft.network.chat.Style baseStyle,
+            java.util.List<TabPiece> pieces
+    ) {
+        net.minecraft.network.chat.Style baseCjk = cjkStyle(baseStyle);
+        net.minecraft.network.chat.Style[] perChar = new net.minecraft.network.chat.Style[zh.length()];
+        java.util.Arrays.fill(perChar, baseCjk);
+        int searchFrom = 0;
+        for (TabPiece p : pieces) {
+            if (p.style().equals(baseStyle)) {
+                continue;
+            }
+            String token = p.text().trim();
+            if (token.isEmpty()) {
+                continue;
+            }
+            int at = zh.indexOf(token, searchFrom);
+            if (at < 0) {
+                at = zh.indexOf(token);
+            }
+            if (at >= 0) {
+                net.minecraft.network.chat.Style hi = cjkStyle(p.style());
+                for (int k = at; k < at + token.length() && k < perChar.length; k++) {
+                    perChar[k] = hi;
+                }
+                searchFrom = at + token.length();
+            }
+        }
+        int i = 0;
+        while (i < zh.length()) {
+            net.minecraft.network.chat.Style st = perChar[i];
+            int j = i + 1;
+            while (j < zh.length() && perChar[j].equals(st)) {
+                j++;
+            }
+            out.append(Component.literal(zh.substring(i, j)).setStyle(st));
+            i = j;
+        }
+    }
+
+    /** HUD 纯文本片段：走 hud 车道，命中缓存/词表返回译文，未命中异步排队并返回 null。 */
+    public static String translateHudSegment(String text) {
+        if (text == null || text.isBlank()) {
+            return null;
+        }
+        TranslationEngine e = engine;
+        if (e == null) {
+            return null;
+        }
+        String zh = withLane(e.hudLane(), () -> lookup(text, java.util.Set.of()));
+        return zh == null || zh.isBlank() || zh.equalsIgnoreCase(text) ? null : cleanTranslated(zh);
     }
 
     /** 世界内文本（木牌/浮空字/实体名）：走 world 车道。 */
@@ -914,18 +1575,22 @@ public final class TextTranslator {
     }
 
     public static String translateString(String text) {
-        String outText = translateString0(text);
+        return translateString(text, java.util.Set.of());
+    }
+
+    private static String translateString(String text, java.util.Set<String> protect) {
+        String outText = translateString0(text, protect);
         logLeak("translateString", outText);
         return outText;
     }
 
-    private static String translateString0(String text) {
+    private static String translateString0(String text, java.util.Set<String> protect) {
         if (autoTranslationSuppressed()) return text;
 
         if (text == null || text.isBlank()) {
             return text;
         }
-        String translated = lookup(text, java.util.Set.of());
+        String translated = lookup(text, protect == null ? java.util.Set.of() : protect);
         return cleanTranslated(translated != null ? translated : text);
     }
 
@@ -1102,6 +1767,15 @@ public final class TextTranslator {
         if (tooLong[0]) {
             return seq;
         }
+        // 整行先做一次“卖家/由 xx 制作”之类标签识别，把名字保护起来再逐段翻译
+        java.util.Set<String> protect = new java.util.HashSet<>();
+        try {
+            String joinedLine = String.join(" ", texts);
+            protect.addAll(NameGuard.protectedTokens(joinedLine));
+            protect.addAll(NameGuard.contextRankTokens(joinedLine));
+            protect.addAll(NameGuard.knownNames());
+        } catch (Throwable ignored) {
+        }
 
         net.minecraft.util.FormattedCharSequence termFixed = termFixedSequence(texts, styles);
         if (termFixed != null) {
@@ -1130,7 +1804,13 @@ public final class TextTranslator {
                 }
                 String piece = run.substring(k, j);
                 if (ascii) {
-                    String zh = translateString(piece);
+                    String trimmedPiece = piece.trim();
+                    if (!trimmedPiece.isEmpty() && (protect.contains(trimmedPiece) || NameGuard.isKnownName(trimmedPiece))) {
+                        parts.add(net.minecraft.util.FormattedCharSequence.forward(piece, style));
+                        k = j;
+                        continue;
+                    }
+                    String zh = translateString(piece, protect);
                     if (!zh.equals(piece)) {
                         changed = true;
                         parts.add(net.minecraft.util.FormattedCharSequence.forward(zh, cjkFont(style)));
@@ -1407,6 +2087,408 @@ public final class TextTranslator {
         return any;
     }
 
+    private static final java.util.regex.Pattern PURE_NUMBER_PART =
+            java.util.regex.Pattern.compile("^ ?[+-]?\\d+(?:[.,]\\d+)?$");
+    private static final java.util.regex.Pattern PURE_PERCENT_PART =
+            java.util.regex.Pattern.compile("^ ?[+-]?\\d+(?:[.,]\\d+)?% ?$");
+
+    private record InlinePart(String text, net.minecraft.network.chat.Style style, boolean newline,
+                              boolean ascii, Component opaque, net.minecraft.network.chat.Style inherited) {
+    }
+
+    private static boolean shouldTryPercentMerge(Component input, String fullStr) {
+        if (input == null || fullStr == null || fullStr.indexOf('%') < 0) {
+            return false;
+        }
+        return !input.getSiblings().isEmpty() || fullStr.indexOf('\u00a7') >= 0;
+    }
+
+    /**
+     * 合并被服务器（如 MiniMessage 占位符）拆成相邻文本节点的「数字 + % 短语」（例如 "15" + "% off the full outfit"），
+     * 避免把孤立的 "% off ..." 送去翻译导致语序错位（如 "15整套服装减免%"）。
+     * 若数字节点有独立高亮色/粗体，译文中的对应数字会自动保留原样式。
+     */
+    static MutableComponent rebuildWithPercentMerge(
+            Component input,
+            java.util.Set<String> protect,
+            boolean[] changed,
+            java.util.function.Function<String, String> translator) {
+        java.util.List<InlinePart> parts = new java.util.ArrayList<>();
+        collectInlineParts(input, null, parts);
+        MutableComponent out = Component.empty();
+        int i = 0;
+        int n = parts.size();
+        while (i < n) {
+            InlinePart p = parts.get(i);
+            if (p.opaque() != null) {
+                out.append(rebuild(p.opaque(), protect, changed, p.inherited()));
+                i++;
+                continue;
+            }
+            if (p.newline()) {
+                out.append(Component.literal("\n").setStyle(p.style()));
+                i++;
+                continue;
+            }
+            int end = matchSplitPercent(parts, i, protect);
+            if (end > i + 1) {
+                emitMergedPercentGroup(out, parts, i, end, changed, translator);
+                i = end;
+                continue;
+            }
+            if (p.ascii()) {
+                changed[0] |= appendLineWith(out, p.text(), p.style(), translator);
+            } else {
+                out.append(Component.literal(p.text()).setStyle(p.style()));
+            }
+            i++;
+        }
+        return out;
+    }
+
+    private static boolean appendLineWith(
+            MutableComponent out,
+            String line,
+            net.minecraft.network.chat.Style style,
+            java.util.function.Function<String, String> translator) {
+        boolean any = false;
+        StringBuilder outside = new StringBuilder();
+        int i = 0;
+        while (i < line.length()) {
+            if (line.charAt(i) == '[') {
+                int close = line.indexOf(']', i + 1);
+                if (close > i) {
+                    if (outside.length() > 0) {
+                        any |= appendPlainRun(out, outside.toString(), style, translator);
+                        outside.setLength(0);
+                    }
+                    String inside = line.substring(i + 1, close);
+                    if (isTranslatableBracket(inside)) {
+                        String zh = translator.apply(inside);
+                        if (zh != null && !zh.equals(inside)) {
+                            out.append(Component.literal("[").setStyle(style));
+                            out.append(Component.literal(zh).setStyle(cjkStyle(style)));
+                            out.append(Component.literal("]").setStyle(style));
+                            any = true;
+                        } else {
+                            out.append(Component.literal(line.substring(i, close + 1)).setStyle(style));
+                        }
+                    } else {
+                        out.append(Component.literal(line.substring(i, close + 1)).setStyle(style));
+                    }
+                    i = close + 1;
+                    continue;
+                }
+            }
+            outside.append(line.charAt(i));
+            i++;
+        }
+        if (outside.length() > 0) {
+            any |= appendPlainRun(out, outside.toString(), style, translator);
+        }
+        return any;
+    }
+
+    private static boolean appendPlainRun(
+            MutableComponent out,
+            String text,
+            net.minecraft.network.chat.Style style,
+            java.util.function.Function<String, String> translator) {
+        String zh = translator.apply(text);
+        if (zh != null && !zh.equals(text)) {
+            out.append(Component.literal(zh).setStyle(cjkStyle(style)));
+            return true;
+        }
+        out.append(Component.literal(text).setStyle(style));
+        return false;
+    }
+
+    private static void collectInlineParts(
+            Component c,
+            net.minecraft.network.chat.Style inherited,
+            java.util.List<InlinePart> out) {
+        net.minecraft.network.chat.Style own = c.getStyle();
+        if (own == null) {
+            own = net.minecraft.network.chat.Style.EMPTY;
+        }
+        net.minecraft.network.chat.Style effective = inherited == null ? own : own.applyTo(inherited);
+        if (own.getClickEvent() != null
+                || own.getHoverEvent() != null
+                || own.getInsertion() != null
+                || !(c.getContents() instanceof PlainTextContents plain)) {
+            out.add(new InlinePart(null, effective, false, false, c, inherited));
+            return;
+        }
+        String source = plain.text();
+        if (!source.isEmpty()) {
+            String[] lines = source.split("\n", -1);
+            for (int li = 0; li < lines.length; li++) {
+                if (li > 0) {
+                    out.add(new InlinePart("\n", effective, true, true, null, null));
+                }
+                String line = lines[li];
+                if (line.isEmpty()) {
+                    continue;
+                }
+                for (Object[] seg : splitLegacy(line, effective)) {
+                    net.minecraft.network.chat.Style st = (net.minecraft.network.chat.Style) seg[0];
+                    String segText = (String) seg[1];
+                    for (String run : Segmenter.split(segText)) {
+                        if (!run.isEmpty()) {
+                            out.add(new InlinePart(run, st, false, Segmenter.allAscii(run), null, null));
+                        }
+                    }
+                }
+            }
+        }
+        for (Component sibling : c.getSiblings()) {
+            collectInlineParts(sibling, effective, out);
+        }
+    }
+
+    private static boolean isMergeableAsciiPart(InlinePart p, java.util.Set<String> protect) {
+        if (p.opaque() != null || p.newline() || !p.ascii() || p.text() == null || p.text().isEmpty()) {
+            return false;
+        }
+        String t = p.text();
+        if (t.indexOf('[') >= 0 || t.indexOf(']') >= 0) {
+            return false;
+        }
+        if (protect != null && !protect.isEmpty()) {
+            String trimmed = t.trim();
+            if (!trimmed.isEmpty() && protect.contains(trimmed)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static int matchSplitPercent(
+            java.util.List<InlinePart> parts,
+            int i,
+            java.util.Set<String> protect) {
+        int n = parts.size();
+        if (i + 1 >= n) {
+            return -1;
+        }
+        InlinePart p0 = parts.get(i);
+        if (!isMergeableAsciiPart(p0, protect)) {
+            return -1;
+        }
+        String t0 = p0.text();
+        InlinePart p1 = parts.get(i + 1);
+        if (!isMergeableAsciiPart(p1, protect) || !canMergePercentStyle(p0.style(), p1.style())) {
+            return -1;
+        }
+        String t1 = p1.text();
+
+        // A. "15" + "% off the full outfit" 或 "15" + "%" + " off the full outfit"
+        if (PURE_NUMBER_PART.matcher(t0).matches()) {
+            if (t1.charAt(0) == '%' && Normalizer.hasLatinLetter(t1)) {
+                return extendSameStyle(parts, i + 2, p1.style(), protect);
+            }
+            if (("%".equals(t1) || "% ".equals(t1)) && i + 2 < n) {
+                InlinePart p2 = parts.get(i + 2);
+                if (isMergeableAsciiPart(p2, protect)
+                        && canMergePercentStyle(p0.style(), p2.style())
+                        && startsAfterPercent(t1.endsWith(" "), p2.text(), false)) {
+                    return extendSameStyle(parts, i + 3, p2.style(), protect);
+                }
+            }
+            return -1;
+        }
+
+        // B. "15%" + " off the full outfit"（仅合并小写衔接短语或 "off ..."，避免改动 "+15%" + " Walk Speed" 属性行）
+        if (PURE_PERCENT_PART.matcher(t0).matches()
+                && startsAfterPercent(t0.endsWith(" "), t1, true)) {
+            return extendSameStyle(parts, i + 2, p1.style(), protect);
+        }
+
+        // C. 同样式前缀末尾带数字 + "%" 开头，如 "Save 15" + "% off the full outfit"
+        char last0 = t0.charAt(t0.length() - 1);
+        if (last0 >= '0' && last0 <= '9'
+                && t1.charAt(0) == '%'
+                && sameVisualStyle(p0.style(), p1.style())) {
+            int end = extendSameStyle(parts, i + 2, p1.style(), protect);
+            if (Normalizer.hasLatinLetter(t0) || Normalizer.hasLatinLetter(t1) || end > i + 2) {
+                return end;
+            }
+        }
+        return -1;
+    }
+
+    private static boolean startsAfterPercent(boolean hadSpace, String next, boolean requireLowerOrOff) {
+        if (next == null || next.isEmpty() || !Normalizer.hasLatinLetter(next)) {
+            return false;
+        }
+        int idx = 0;
+        if (!hadSpace) {
+            if (next.charAt(0) != ' ') {
+                return false;
+            }
+            idx = 1;
+        }
+        if (idx >= next.length()) {
+            return false;
+        }
+        char first = next.charAt(idx);
+        if (!((first >= 'a' && first <= 'z') || (first >= 'A' && first <= 'Z'))) {
+            return false;
+        }
+        if (!requireLowerOrOff) {
+            return true;
+        }
+        if (first >= 'a' && first <= 'z') {
+            return true;
+        }
+        String rest = next.substring(idx);
+        return rest.regionMatches(true, 0, "off ", 0, 4) || rest.equalsIgnoreCase("off");
+    }
+
+    private static int extendSameStyle(
+            java.util.List<InlinePart> parts,
+            int from,
+            net.minecraft.network.chat.Style refStyle,
+            java.util.Set<String> protect) {
+        int j = from;
+        while (j < parts.size()) {
+            InlinePart next = parts.get(j);
+            if (!isMergeableAsciiPart(next, protect) || !sameVisualStyle(refStyle, next.style())) {
+                break;
+            }
+            j++;
+        }
+        return j;
+    }
+
+    private static void emitMergedPercentGroup(
+            MutableComponent out,
+            java.util.List<InlinePart> parts,
+            int start,
+            int end,
+            boolean[] changed,
+            java.util.function.Function<String, String> translator) {
+        StringBuilder sb = new StringBuilder();
+        net.minecraft.network.chat.Style phraseStyle = parts.get(end - 1).style();
+        for (int k = start; k < end; k++) {
+            String t = parts.get(k).text();
+            sb.append(t);
+            if (Normalizer.hasLatinLetter(t)) {
+                phraseStyle = parts.get(k).style();
+            }
+        }
+        String raw = sb.toString();
+        int leadEnd = 0;
+        while (leadEnd < raw.length() && raw.charAt(leadEnd) == ' ') {
+            leadEnd++;
+        }
+        int tailStart = raw.length();
+        while (tailStart > leadEnd && raw.charAt(tailStart - 1) == ' ') {
+            tailStart--;
+        }
+        String core = raw.substring(leadEnd, tailStart);
+        String zh = translator.apply(core);
+        if (zh == null || zh.isBlank() || zh.equals(core)) {
+            for (int k = start; k < end; k++) {
+                InlinePart p = parts.get(k);
+                out.append(Component.literal(p.text()).setStyle(p.style()));
+            }
+            return;
+        }
+        changed[0] = true;
+        if (leadEnd > 0) {
+            out.append(Component.literal(raw.substring(0, leadEnd)).setStyle(parts.get(start).style()));
+        }
+        net.minecraft.network.chat.Style baseCjk = cjkStyle(phraseStyle);
+        boolean allSame = true;
+        for (int k = start; k < end; k++) {
+            if (!sameVisualStyle(parts.get(k).style(), phraseStyle)) {
+                allSame = false;
+                break;
+            }
+        }
+        if (allSame) {
+            out.append(Component.literal(zh).setStyle(baseCjk));
+        } else {
+            net.minecraft.network.chat.Style[] perChar = new net.minecraft.network.chat.Style[zh.length()];
+            java.util.Arrays.fill(perChar, baseCjk);
+            int searchFrom = 0;
+            int k = start;
+            while (k < end) {
+                InlinePart p = parts.get(k);
+                if (sameVisualStyle(p.style(), phraseStyle)) {
+                    k++;
+                    continue;
+                }
+                StringBuilder tokBuf = new StringBuilder(p.text());
+                int m = k + 1;
+                while (m < end && sameVisualStyle(parts.get(m).style(), p.style())) {
+                    tokBuf.append(parts.get(m).text());
+                    m++;
+                }
+                String tok = tokBuf.toString().trim();
+                if (!tok.isEmpty()) {
+                    int at = zh.indexOf(tok, searchFrom);
+                    if (at < 0) {
+                        at = zh.indexOf(tok);
+                    }
+                    if (at >= 0) {
+                        net.minecraft.network.chat.Style hi = Segmenter.allAscii(tok) ? p.style() : cjkStyle(p.style());
+                        for (int q = at; q < at + tok.length() && q < perChar.length; q++) {
+                            perChar[q] = hi;
+                        }
+                        searchFrom = at + tok.length();
+                    }
+                }
+                k = m;
+            }
+            int idx = 0;
+            while (idx < zh.length()) {
+                net.minecraft.network.chat.Style st = perChar[idx];
+                int j = idx + 1;
+                while (j < zh.length() && perChar[j].equals(st)) {
+                    j++;
+                }
+                out.append(Component.literal(zh.substring(idx, j)).setStyle(st));
+                idx = j;
+            }
+        }
+        if (tailStart < raw.length()) {
+            out.append(Component.literal(raw.substring(tailStart)).setStyle(parts.get(end - 1).style()));
+        }
+    }
+
+    private static boolean sameFont(net.minecraft.network.chat.Style a, net.minecraft.network.chat.Style b) {
+        return java.util.Objects.equals(a.getFont(), b.getFont())
+                || (isDefaultOrUnspecifiedFont(a) && isDefaultOrUnspecifiedFont(b));
+    }
+
+    private static boolean sameVisualStyle(net.minecraft.network.chat.Style a, net.minecraft.network.chat.Style b) {
+        if (a == b) {
+            return true;
+        }
+        if (a == null || b == null) {
+            return false;
+        }
+        return java.util.Objects.equals(a.getColor(), b.getColor())
+                && sameFont(a, b)
+                && java.util.Objects.equals(a.getShadowColor(), b.getShadowColor())
+                && a.isBold() == b.isBold()
+                && a.isItalic() == b.isItalic()
+                && a.isUnderlined() == b.isUnderlined()
+                && a.isStrikethrough() == b.isStrikethrough()
+                && a.isObfuscated() == b.isObfuscated();
+    }
+
+    private static boolean canMergePercentStyle(net.minecraft.network.chat.Style a, net.minecraft.network.chat.Style b) {
+        if (a == null || b == null) {
+            return a == b;
+        }
+        return sameFont(a, b)
+                && a.isStrikethrough() == b.isStrikethrough()
+                && a.isObfuscated() == b.isObfuscated();
+    }
+
     private static MutableComponent rebuild(Component c, java.util.Set<String> protect, boolean[] changed) {
         return rebuild(c, protect, changed, null);
     }
@@ -1480,15 +2562,19 @@ public final class TextTranslator {
     }
 
     private static final java.util.regex.Pattern URL_LIKE = java.util.regex.Pattern.compile(
-            "(?i)^(?:https?://|www\\.).*|.*\\.(?:com|net|org|cn|io|gg|tv|me)(?:/|$).*|^/\\S*$");
+            "(?i)^(?:https?://|www\\.).*|^(?:https?://)?[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.(?:com|net|org|cn|io|gg|tv|me|dev|xyz|co)(?:/\\S*)?$");
+    private static final java.util.regex.Pattern PURE_COMMAND = java.util.regex.Pattern.compile(
+            "^/[A-Za-z][A-Za-z0-9_:-]{0,31}(?:\\s+[a-z0-9_.:-]{1,24}){0,3}$");
+    private static final java.util.regex.Pattern CORRUPTED_SLASH_ZH = java.util.regex.Pattern.compile(
+            "(?:^|[\\s:\\uff1a\"'`(\\uff08\\[\\u3010])/[\\u4e00-\\u9fff]");
 
-    /** 只有命令和网址保留原文；"0/5"、"HP/MP" 这类照常翻译。 */
-    private static boolean looksLikeCommandOrUrl(String text) {
+    /** 只有纯命令和网址保留原文；"0/5"、"HP/MP"、"wood/planks" 与带 [name] 占位符的命令照常处理（命令关键字由 NameGuard 保护）。 */
+    public static boolean looksLikeCommandOrUrl(String text) {
         if (text == null || text.isEmpty()) {
             return false;
         }
         String t = text.trim();
-        return URL_LIKE.matcher(t).matches();
+        return URL_LIKE.matcher(t).matches() || PURE_COMMAND.matcher(t).matches();
     }
 
     /** 命中就返回译文，没命中就排进后台队列，本次先返回 null（渲染原文）。 */
@@ -1552,14 +2638,35 @@ public final class TextTranslator {
             return null;
         }
         NameGuard.Masked masked = NameGuard.mask(source);
+        if (NameGuard.isOnlyPlaceholders(masked.text())) {
+            if (SKIP.size() < 40000) {
+                SKIP.add(source);
+            }
+            return null;
+        }
         TranslationEngine.Result now = e.quickWithEnqueue(masked.text());
-        String result = now.text() == null ? null
-                : com.linguafranca.core.TermFix.apply(Normalizer.sanitize(masked.restore(now.text())));
+        String rawOut = now.text();
+        if (rawOut != null && masked.hasCommandToken()
+                && (!masked.allCommandTokensPresent(rawOut) || CORRUPTED_SLASH_ZH.matcher(rawOut).find())) {
+            return null;
+        }
+        String result = rawOut == null ? null
+                : com.linguafranca.core.TermFix.apply(Normalizer.sanitize(masked.restore(rawOut)));
         result = cleanTranslated(result);
         if (result != null && HIT.size() < 20000) {
             HIT.put(source, result);
         }
         return result;
+    }
+
+    private static void addPrefetchCandidate(java.util.List<String> batch, String raw) {
+        if (raw == null || raw.isBlank() || looksLikeCommandOrUrl(raw)) {
+            return;
+        }
+        NameGuard.Masked masked = NameGuard.mask(raw);
+        if (!NameGuard.isOnlyPlaceholders(masked.text())) {
+            batch.add(masked.text());
+        }
     }
 
     /** 打开容器时预取整屏物品的文本，鼠标移过去时基本已经翻好。 */
@@ -1578,11 +2685,11 @@ public final class TextTranslator {
                 if (stack == null || stack.isEmpty()) {
                     continue;
                 }
-                batch.add(stack.getHoverName().getString());
+                addPrefetchCandidate(batch, stack.getHoverName().getString());
                 try {
                     for (Component line : stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.EMPTY,
                             player, net.minecraft.world.item.TooltipFlag.NORMAL)) {
-                        batch.add(line.getString());
+                        addPrefetchCandidate(batch, line.getString());
                     }
                 } catch (Throwable ignored) {
                 }
@@ -1671,6 +2778,31 @@ public final class TextTranslator {
         }
     }
 
+    static boolean isUnchangedChatEcho(String raw, String translated) {
+        if (translated == null || translated.isBlank()) {
+            return true;
+        }
+        if (raw == null) {
+            return false;
+        }
+        String a = stripLeadingColon(raw).replaceAll("\\s+", " ").trim();
+        String b = stripLeadingColon(translated).replaceAll("\\s+", " ").trim();
+        return b.isEmpty() || a.equalsIgnoreCase(b);
+    }
+
+    private static String stripLeadingColon(String s) {
+        int i = 0;
+        while (i < s.length()) {
+            char c = s.charAt(i);
+            if (c == ':' || c == '\uff1a' || c == ' ') {
+                i++;
+            } else {
+                break;
+            }
+        }
+        return s.substring(i);
+    }
+
     /** 译文必须用带中文字形的字体，否则服务器自定义字体会把中文画成方框。 */
     private static net.minecraft.network.chat.Style cjkStyle(net.minecraft.network.chat.Style style) {
         LinguaConfig cfg = config;
@@ -1745,8 +2877,12 @@ public final class TextTranslator {
                         if (zh == null) {
                             continue;
                         }
-                        String out = Normalizer.sanitize(pc.masked().restore(zh))
+                        String out = com.linguafranca.core.TermFix.apply(
+                                Normalizer.sanitize(pc.masked().restore(zh)))
                                 .replace('\n', ' ').replaceAll("\\s+", " ").trim();
+                        if (isUnchangedChatEcho(pc.raw(), out)) {
+                            continue;
+                        }
                         if (pc.speaker() != null) {
                             out = pc.speaker() + ": " + out;
                         }
