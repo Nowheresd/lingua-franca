@@ -1,20 +1,23 @@
 package com.linguafranca.mixin;
 
 import com.linguafranca.TextTranslator;
+import com.linguafranca.dialogue.DialogueFonts;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * 浮空字：翻译文本并重建绘制缓存（cachedInfo）。
- * 这是 5.5.2 的行为：就地翻译，不做浮层、不做防抖。
+ * 浮空字纯渲染层翻译（不篡改 {@code Display.TextDisplay.getText()} 数据模型，完全兼容 Wynntils 浮空字解析）。
  */
 @Mixin(targets = "net.minecraft.client.renderer.entity.DisplayRenderer$TextDisplayRenderer")
 public abstract class TextDisplayRendererMixin {
-    private static java.lang.reflect.Method SPLIT;
-    private static boolean SPLIT_FAILED;
+    @Unique
+    private static java.lang.reflect.Method lingua$split;
+    @Unique
+    private static boolean lingua$splitFailed;
 
     @Inject(
             method = "extractRenderState(Lnet/minecraft/world/entity/Display$TextDisplay;Lnet/minecraft/client/renderer/entity/state/TextDisplayEntityRenderState;F)V",
@@ -28,6 +31,9 @@ public abstract class TextDisplayRendererMixin {
         }
         try {
             Component current = state.textRenderState.text();
+            if (current == null || DialogueFonts.isLayoutLockedHudFont(current)) {
+                return;
+            }
             Component zh = TextTranslator.safeWorld(current);
             if (zh == current) {
                 return;
@@ -40,23 +46,24 @@ public abstract class TextDisplayRendererMixin {
         }
     }
 
+    @Unique
     private void rebuildCachedInfo(
             net.minecraft.client.renderer.entity.state.TextDisplayEntityRenderState state) {
-        if (SPLIT_FAILED) {
+        if (lingua$splitFailed) {
             return;
         }
         try {
-            if (SPLIT == null) {
+            if (lingua$split == null) {
                 java.lang.reflect.Method m = getClass().getDeclaredMethod(
                         "splitLines", Component.class, int.class);
                 m.setAccessible(true);
-                SPLIT = m;
+                lingua$split = m;
             }
-            Object info = SPLIT.invoke(this, state.textRenderState.text(),
+            Object info = lingua$split.invoke(this, state.textRenderState.text(),
                     state.textRenderState.lineWidth());
             state.cachedInfo = (net.minecraft.world.entity.Display.TextDisplay.CachedInfo) info;
         } catch (Throwable t) {
-            SPLIT_FAILED = true;
+            lingua$splitFailed = true;
         }
     }
 }

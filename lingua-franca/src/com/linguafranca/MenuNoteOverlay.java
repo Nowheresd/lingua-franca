@@ -1171,7 +1171,7 @@ public final class MenuNoteOverlay {
         String sig = sb.toString();
         if (!sig.equals(lastDiagSignature)) {
             lastDiagSignature = sig;
-            System.out.println("[lingua] menu_note translated=" + anyTranslated + " " + sig);
+            LinguaFrancaTranslate.LOG.info("[lingua] menu_note translated={} {}", anyTranslated, sig);
         }
     }
 

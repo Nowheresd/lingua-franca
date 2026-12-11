@@ -13,8 +13,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.IdentityHashMap;
+import java.util.Collections;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 @Mixin(Font.class)
 public abstract class WynnDialogueTextRendererMixin {
@@ -23,10 +24,11 @@ public abstract class WynnDialogueTextRendererMixin {
     private Font.Provider provider;
 
     @Unique
-    private final Map<GlyphSource, GlyphSource> translate_allinone$fallbackProviders = new IdentityHashMap<>();
+    private final Map<GlyphSource, GlyphSource> lingua$fallbackProviders =
+            Collections.synchronizedMap(new WeakHashMap<>());
 
-    @Inject(method = "getGlyphSource", at = @At("RETURN"), cancellable = true)
-    private void translate_allinone$resolveDialogueGlyphs(
+    @Inject(method = "getGlyphSource", at = @At("RETURN"), cancellable = true, require = 0)
+    private void lingua$resolveDialogueGlyphs(
             FontDescription source,
             CallbackInfoReturnable<GlyphSource> cir
     ) {
@@ -38,9 +40,15 @@ public abstract class WynnDialogueTextRendererMixin {
         if (target == null || fallback == null || target == fallback) {
             return;
         }
-        cir.setReturnValue(translate_allinone$fallbackProviders.computeIfAbsent(
-                target,
-                ignored -> WynnDialogueFontFallback.provider(provider, Style.EMPTY.withFont(source))
-        ));
+        GlyphSource wrapped = lingua$fallbackProviders.get(target);
+        if (wrapped == null) {
+            wrapped = WynnDialogueFontFallback.provider(provider, Style.EMPTY.withFont(source));
+            if (wrapped != null) {
+                lingua$fallbackProviders.put(target, wrapped);
+            }
+        }
+        if (wrapped != null) {
+            cir.setReturnValue(wrapped);
+        }
     }
 }

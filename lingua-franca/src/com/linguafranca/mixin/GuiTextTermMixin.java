@@ -4,6 +4,7 @@ import com.linguafranca.BlockTooltipOverlay;
 import com.linguafranca.BossBarOverlay;
 import com.linguafranca.MenuNoteOverlay;
 import com.linguafranca.TextTranslator;
+import com.linguafranca.TitleOverlay;
 import com.linguafranca.ToastOverlay;
 import com.linguafranca.core.TermFix;
 import net.minecraft.client.gui.Font;
@@ -86,6 +87,10 @@ public abstract class GuiTextTermMixin {
             at = @At("HEAD"), cancellable = true, require = 0)
     private void lingua$blockTooltip(Font font, Component text, int x, int y, int width, int color,
                                      CallbackInfo ci) {
+        if (TitleOverlay.tryRenderDeathTitle((GuiGraphicsExtractor) (Object) this, font, text, color)) {
+            ci.cancel();
+            return;
+        }
         if (BlockTooltipOverlay.tryRenderSubtitle((GuiGraphicsExtractor) (Object) this, font, text, color)) {
             ci.cancel();
         }
@@ -127,7 +132,7 @@ public abstract class GuiTextTermMixin {
         return TextTranslator.guardList(lines);
     }
 
-    @ModifyVariable(method = "setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/Identifier;Z)V",
+    @ModifyVariable(method = "setComponentTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/resources/Identifier;)V",
             at = @At("HEAD"), argsOnly = true, require = 0)
     private java.util.List<Component> lingua$tipList4(java.util.List<Component> lines) {
         return TextTranslator.guardList(lines);

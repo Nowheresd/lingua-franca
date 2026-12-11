@@ -17,7 +17,11 @@ import net.minecraft.client.multiplayer.PlayerInfo;
  * 名字来源：自己 + Tab 列表 + 配置里 protectedNames + 从拍卖/寄售等标签行学习到的名字。
  */
 public final class NameGuard {
-    private static volatile List<String> names = List.of();
+    private record NameSnapshot(List<String> names, List<String> lowerNames, Set<String> lowerSet) {
+        static final NameSnapshot EMPTY = new NameSnapshot(List.of(), List.of(), Set.of());
+    }
+
+    private static volatile NameSnapshot snapshot = NameSnapshot.EMPTY;
     private static volatile long refreshedAt;
 
     /** 从“卖家: xxx / 由 xxx 制作”这类行里学到的名字。 */
@@ -71,9 +75,13 @@ public final class NameGuard {
     }
 
     public static List<String> knownNames() {
+        return currentSnapshot().names();
+    }
+
+    private static NameSnapshot currentSnapshot() {
         long now = System.currentTimeMillis();
-        List<String> cached = names;
-        if (now - refreshedAt < 5000 && !cached.isEmpty()) {
+        NameSnapshot cached = snapshot;
+        if (now - refreshedAt < 5000 && !cached.names().isEmpty()) {
             return cached;
         }
         LinkedHashSet<String> set = new LinkedHashSet<>();
@@ -111,9 +119,20 @@ public final class NameGuard {
             }
         }
         list.sort((a, b) -> Integer.compare(b.length(), a.length()));
-        names = list;
+        List<String> lowerList = new ArrayList<>(list.size());
+        Set<String> lowerSet = new java.util.HashSet<>(Math.max(16, list.size() * 2));
+        for (String n : list) {
+            String low = n.toLowerCase(Locale.ROOT);
+            lowerList.add(low);
+            lowerSet.add(low);
+        }
+        NameSnapshot built = new NameSnapshot(
+                List.copyOf(list),
+                List.copyOf(lowerList),
+                Set.copyOf(lowerSet));
+        snapshot = built;
         refreshedAt = now;
-        return list;
+        return built;
     }
 
     /**
@@ -277,7 +296,18 @@ public final class NameGuard {
         if (line == null || line.length() < 3) {
             return Set.of();
         }
+        boolean wynn = ServerScope.isWynncraft();
         Set<String> out = null;
+        if (wynn) {
+            Matcher mw = WYNN_RANK_TIER_ALL_CAPS.matcher(line);
+            while (mw.find()) {
+                if (out == null) {
+                    out = new java.util.HashSet<>();
+                }
+                out.add(mw.group(1) + (mw.group(2) == null ? "" : mw.group(2)));
+            }
+            return out == null ? Set.of() : out;
+        }
         Matcher m1 = RANK_TIER_AFTER_CUE.matcher(line);
         while (m1.find()) {
             if (out == null) {
@@ -295,7 +325,7 @@ public final class NameGuard {
         return out == null ? Set.of() : out;
     }
 
-    /** 这个词是否看起来就是某个玩家名（用于逐段翻译时跳过）。 */
+    /** 这个词是否看起来就是某个玩家名（O(1) 哈希查询，用于逐段翻译时跳过）。 */
     public static boolean isKnownName(String text) {
         if (text == null) {
             return false;
@@ -304,12 +334,7 @@ public final class NameGuard {
         if (t.length() < 3) {
             return false;
         }
-        for (String name : knownNames()) {
-            if (name.equalsIgnoreCase(t)) {
-                return true;
-            }
-        }
-        return false;
+        return currentSnapshot().lowerSet().contains(t.toLowerCase(Locale.ROOT));
     }
 
     /** 整段就是一个玩家名（Lore 里单独一行的“卖家”等）。 */
@@ -334,6 +359,8 @@ public final class NameGuard {
     private static final Pattern AT_MENTION = Pattern.compile("(?<![A-Za-z0-9_])@[A-Za-z0-9_]{3,16}(?![A-Za-z0-9_])");
     private static final Pattern RANK_TIER_ALL_CAPS = Pattern.compile(
             "(?<![A-Za-z0-9_{])(VIP|PRO|MVP|ELITE|ULTRA|MYTHIC)(\\+)?(?![A-Za-z0-9_}])");
+    private static final Pattern WYNN_RANK_TIER_ALL_CAPS = Pattern.compile(
+            "(?<![A-Za-z0-9_{])(VIP|MVP)(\\+)?(?![A-Za-z0-9_}])");
     private static final Pattern PRO_TIP_AHEAD = Pattern.compile("(?i)^\\s+TIP\\b");
     private static final Pattern RANK_TIER_AFTER_CUE = Pattern.compile(
             "(?i)\\b(?:must\\s+be|requires?|needs?|unlock(?:ed)?\\s+(?:at|with|by)|earn\\s+(?:the\\s+)?|upgrade\\s+to|only\\s+for|at\\s+least|exclusive\\s+to)\\s+(VIP|PRO|MVP|ELITE|ULTRA|MYTHIC)(\\+)?(?![A-Za-z0-9_}])");
@@ -387,25 +414,33 @@ public final class NameGuard {
         s = maskSimplePattern(s, AT_MENTION, tokens);
         // 3.5 服务器会员等级名（全大写 VIP/PRO/MVP/ELITE/ULTRA/MYTHIC，或紧邻等级提示词时保留大写英文）
         s = maskRankTiers(s, tokens);
-        // 4. 在线/配置/已学习的已知玩家名
-        for (String name : knownNames()) {
-            int from = 0;
-            while (true) {
-                int idx = indexOfIgnoreCase(s, name, from);
-                if (idx < 0) {
-                    break;
-                }
-                int end = idx + name.length();
-                boolean leftOk = idx == 0 || !isNameChar(s.charAt(idx - 1));
-                boolean rightOk = end >= s.length() || !isNameChar(s.charAt(end));
-                if (leftOk && rightOk && !isInsidePlaceholder(s, idx, end)) {
-                    String originalCase = s.substring(idx, end);
-                    String token = "{{" + tokens.size() + "}}";
-                    s = s.substring(0, idx) + token + s.substring(end);
-                    tokens.add(originalCase);
-                    from = idx + token.length();
-                } else {
-                    from = idx + 1;
+        // 4. 在线/配置/已学习的已知玩家名（预计算小写快照，每条文本仅分配一次小写串）
+        NameSnapshot snap = currentSnapshot();
+        List<String> lowerNames = snap.lowerNames();
+        if (!lowerNames.isEmpty()) {
+            String sLower = s.toLowerCase(Locale.ROOT);
+            for (int ni = 0; ni < lowerNames.size(); ni++) {
+                String lowerName = lowerNames.get(ni);
+                int nameLen = lowerName.length();
+                int from = 0;
+                while (true) {
+                    int idx = sLower.indexOf(lowerName, from);
+                    if (idx < 0) {
+                        break;
+                    }
+                    int end = idx + nameLen;
+                    boolean leftOk = idx == 0 || !isNameChar(s.charAt(idx - 1));
+                    boolean rightOk = end >= s.length() || !isNameChar(s.charAt(end));
+                    if (leftOk && rightOk && !isInsidePlaceholder(s, idx, end)) {
+                        String originalCase = s.substring(idx, end);
+                        String token = "{{" + tokens.size() + "}}";
+                        s = s.substring(0, idx) + token + s.substring(end);
+                        sLower = s.toLowerCase(Locale.ROOT);
+                        tokens.add(originalCase);
+                        from = idx + token.length();
+                    } else {
+                        from = idx + 1;
+                    }
                 }
             }
         }
@@ -541,9 +576,14 @@ public final class NameGuard {
             return s;
         }
         List<int[]> spans = null;
-        spans = collectRankSpans(s, RANK_TIER_AFTER_CUE, spans, false);
-        spans = collectRankSpans(s, RANK_TIER_BEFORE_RANK, spans, false);
-        spans = collectRankSpans(s, RANK_TIER_ALL_CAPS, spans, true);
+        if (ServerScope.isWynncraft()) {
+            // Wynncraft 中 MYTHIC（神话品质）与 ELITE（精英怪）是 RPG 术语，不能当会员等级保护
+            spans = collectRankSpans(s, WYNN_RANK_TIER_ALL_CAPS, spans, false);
+        } else {
+            spans = collectRankSpans(s, RANK_TIER_AFTER_CUE, spans, false);
+            spans = collectRankSpans(s, RANK_TIER_BEFORE_RANK, spans, false);
+            spans = collectRankSpans(s, RANK_TIER_ALL_CAPS, spans, true);
+        }
         if (spans == null || spans.isEmpty()) {
             return s;
         }
@@ -650,11 +690,5 @@ public final class NameGuard {
 
     private static boolean isNameChar(char c) {
         return Character.isLetterOrDigit(c) || c == '_';
-    }
-
-    private static int indexOfIgnoreCase(String haystack, String needle, int from) {
-        String h = haystack.toLowerCase(Locale.ROOT);
-        String n = needle.toLowerCase(Locale.ROOT);
-        return h.indexOf(n, from);
     }
 }

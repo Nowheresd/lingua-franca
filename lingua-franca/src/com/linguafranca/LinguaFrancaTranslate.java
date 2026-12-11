@@ -62,7 +62,6 @@ public final class LinguaFrancaTranslate implements ClientModInitializer {
             g.clear();
             g.loadResource("/assets/lingua-franca/vanilla-zh.tsv");
             g.loadResource("/assets/lingua-franca/server-zh.tsv");
-            g.loadResource("/assets/lingua-franca/orqol-zh.tsv");
             if (userGlossary != null) {
                 g.loadFile(userGlossary);
             }
@@ -74,10 +73,27 @@ public final class LinguaFrancaTranslate implements ClientModInitializer {
     private static void reloadServerGlossary(Glossary sg, Path serverDir, String scope) {
         try {
             sg.clear();
-            sg.loadResource("/assets/lingua-franca/servers/" + scope + ".tsv");
+            String safeScope = scope == null ? "" : scope;
+            ServerScope.ServerProfile profile = ServerScope.profileForScope(safeScope);
+            com.linguafranca.core.TermFix.setServerProfile(switch (profile) {
+                case WYNNCRAFT -> com.linguafranca.core.TermFix.ServerProfile.WYNNCRAFT;
+                case ORIGIN_REALMS -> com.linguafranca.core.TermFix.ServerProfile.ORIGIN_REALMS;
+                case DEFAULT -> com.linguafranca.core.TermFix.ServerProfile.DEFAULT;
+            });
+            if (profile == ServerScope.ServerProfile.ORIGIN_REALMS) {
+                // orqol 词典仅在起源领域生效（先加载，再由 server-play.originrealms.com.tsv 覆盖细节），避免污染其它服
+                sg.loadResource("/assets/lingua-franca/orqol-zh.tsv");
+            }
+            sg.loadResource("/assets/lingua-franca/servers/" + safeScope + ".tsv");
+            if (profile == ServerScope.ServerProfile.WYNNCRAFT && sg.size() == 0) {
+                sg.loadResource("/assets/lingua-franca/servers/server-play.wynncraft.com.tsv");
+            } else if (profile == ServerScope.ServerProfile.ORIGIN_REALMS
+                    && !safeScope.equals("server-play.originrealms.com")) {
+                sg.loadResource("/assets/lingua-franca/servers/server-play.originrealms.com.tsv");
+            }
             if (serverDir != null) {
                 java.nio.file.Files.createDirectories(serverDir);
-                sg.loadFile(serverDir.resolve(scope + ".tsv"));
+                sg.loadFile(serverDir.resolve(safeScope + ".tsv"));
             }
         } catch (Exception e) {
             LOG.warn("[lingua] reload server glossary failed for {}", scope, e);
@@ -106,7 +122,6 @@ public final class LinguaFrancaTranslate implements ClientModInitializer {
         try {
             glossary.loadResource("/assets/lingua-franca/vanilla-zh.tsv");
             glossary.loadResource("/assets/lingua-franca/server-zh.tsv");
-            glossary.loadResource("/assets/lingua-franca/orqol-zh.tsv");
         } catch (Exception e) {
             LOG.warn("[lingua] builtin glossary failed", e);
         }
@@ -128,6 +143,7 @@ public final class LinguaFrancaTranslate implements ClientModInitializer {
 
         TranslationCache cache = new TranslationCache(configDir.resolve("cache"), "translations",
                 Math.max(500, cfg.maxCache), ServerScope::current);
+        cache.setOnAsyncLoadComplete(TextTranslator::invalidateCaches);
         Backend backend = cfg.apiKey == null || cfg.apiKey.isBlank() ? null : new DeepSeekBackend(cfg);
         Glossary serverGlossary = Glossary.create();
         TranslationEngine engine = new TranslationEngine(glossary, cache, backend, 0.85);

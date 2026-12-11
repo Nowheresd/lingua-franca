@@ -12,6 +12,8 @@ import net.minecraft.util.RandomSource;
 
 public final class WynnDialogueFontFallback {
     private static final String NAMEPLATE_PATH = "hud/dialogue/text/nameplate";
+    private static final String CONTROL_PATH = "hud/dialogue/text/control";
+    private static final String OVERLAY_CONTROL_PATH = "hud/overlay/control";
     private static final String BODY_PREFIX = "hud/dialogue/text/wynncraft/body_";
     private static final String CHOICE_ROOT = "hud/dialogue/text/wynncraft/choice";
     private static final int VERTICAL_ANCHOR_CODE_POINT = 'A';
@@ -25,8 +27,25 @@ public final class WynnDialogueFontFallback {
         }
         String path = font.id().getPath();
         return NAMEPLATE_PATH.equals(path)
+                || CONTROL_PATH.equals(path)
+                || OVERLAY_CONTROL_PATH.equals(path)
                 || path.startsWith(BODY_PREFIX)
-                || path.startsWith(CHOICE_ROOT);
+                || path.startsWith(CHOICE_ROOT)
+                || isWynnTextFontPath(path);
+    }
+
+    /** Wynncraft 标题/副标题/名牌常用自定义 ASCII 位图字体（不含 CJK，需透明回退到默认中文字体）。 */
+    public static boolean isWynnTextFontPath(String path) {
+        if (path == null || path.isEmpty()) {
+            return false;
+        }
+        return "language/five".equals(path)
+                || "language/wynncraft".equals(path)
+                || "language/wynncraft_outline".equals(path)
+                || path.startsWith("offset/five/")
+                || path.startsWith("offset/wynncraft/")
+                || path.startsWith("offset/wynncraft_outline/")
+                || path.startsWith("offset/wynncraft_quad/");
     }
 
     public static GlyphSource provider(Font.Provider fonts, Style style) {

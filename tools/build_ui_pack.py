@@ -32,15 +32,15 @@ Box = Tuple[int, int, int, int]  # inclusive (x0, y0, x1, y1)
 
 ORIGIN_REALMS_PACK_UUID = "4f9e0202-34f9-34a9-b1d4-fd0155735179"
 DEFAULT_MC_DIR = Path(r"D:\klpqdq\.minecraft")
-DEFAULT_GAME_DIR = DEFAULT_MC_DIR / "versions" / "fabric-loader-0.20.1-26.3" / "game"
+DEFAULT_GAME_DIR = DEFAULT_MC_DIR / "versions" / "fabric-loader-0.20.1-26.4" / "game"
 DEFAULT_OUTPUT = Path(__file__).resolve().parent.parent / "dist" / "lingua-originrealms-ui-zh.zip"
 DEFAULT_ICON_SRC = Path(__file__).resolve().parent.parent / "docs" / "brand" / "icon-512.png"
 
 PACK_MCMETA = {
     "pack": {
-        "description": "§aLingua Franca §7· 起源领域 UI 汉化\n§82x 高清界面贴图 (v0.0.2-beta)",
+        "description": "§aLingua Franca §7· 起源领域 UI 汉化\n§82x 高清界面贴图 (v0.0.3-beta)",
         "min_format": [75, 0],
-        "max_format": [99, 99],
+        "max_format": [199, 99],
     }
 }
 
@@ -788,7 +788,7 @@ PATCHES: Tuple[TexturePatch, ...] = (
     ),
     menu_patch(
         "auction_house/background_large.png",
-        button((26, 22, 89, 37), "我的上架"),
+        button((26, 21, 89, 36), "我的上架"),
     ),
     menu_patch(
         "auction_house/search.png",

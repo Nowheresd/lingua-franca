@@ -27,13 +27,31 @@ public final class TextTranslator {
     private static final java.util.regex.Pattern DIGIT = java.util.regex.Pattern.compile("\\d");
     private static final java.util.regex.Pattern RANK_NAME = java.util.regex.Pattern.compile("^\\[[A-Za-z0-9]{2,12}\\]\\s+[A-Za-z0-9_]{2,16}$");
     private static final java.util.concurrent.ConcurrentHashMap<String, String> HIT = new java.util.concurrent.ConcurrentHashMap<>();
+    private static final java.util.concurrent.ConcurrentHashMap<String, String> DIALOGUE_TAGGED_HIT = new java.util.concurrent.ConcurrentHashMap<>();
     private static final java.util.Set<String> SKIP = java.util.concurrent.ConcurrentHashMap.newKeySet();
+    private static final java.util.regex.Pattern DIALOGUE_COLOR_PAIR = java.util.regex.Pattern.compile("<c(\\d+)>(.*?)</c\\1>", java.util.regex.Pattern.DOTALL);
+    private static final java.util.regex.Pattern DIALOGUE_COLOR_TAG = java.util.regex.Pattern.compile("</?c\\d+>");
 
-    private static final java.util.regex.Pattern SPEAKER = java.util.regex.Pattern.compile("^([A-Za-z0-9_]{2,16})\\s*[:：]\\s*(.+)$");
+    private static final java.util.regex.Pattern SPEAKER = java.util.regex.Pattern.compile(
+            "^(?:(?:WC|NA|EU|AS|OC)\\d+\\s+)?(?:\\d{1,3}\\s+)?([A-Za-z0-9_]{2,16})\\s*[:：]\\s*(.+)$");
+    private static final java.util.regex.Pattern SINGLE_LINE_SPEAKER_HEAD = java.util.regex.Pattern.compile(
+            "^(?:\\[[A-Za-z0-9_+\\s-]{1,12}\\]\\s+)?([A-Za-z0-9_]{3,16})$");
+    private static final java.util.regex.Pattern WORLD_PLAYER_TAG = java.util.regex.Pattern.compile(
+            "(?i)^\\[(?:WC|NA|EU|AS|OC)\\d+\\]\\s+([A-Za-z0-9_]{3,16})$");
+    private static final java.util.Set<String> NON_SPEAKER_LABELS = java.util.Set.of(
+            "quest", "reward", "rewards", "warning", "tip", "note", "info", "error", "hint",
+            "notice", "system", "status", "result", "party", "guild", "trade", "bank", "shop",
+            "alert", "event", "boss", "raid", "lootrun", "challenge", "objective", "objectives",
+            "requires", "requirement", "requirements", "usage", "command", "commands", "location",
+            "coordinates", "coords", "time", "elapsed", "remaining", "bonus", "effect", "effects",
+            "ability", "spell", "item", "items", "weapon", "armor", "armour", "accessory", "class",
+            "level", "combat", "profession", "damage", "health", "mana", "defense", "defence"
+    );
     private static final java.util.regex.Pattern TRAILING_UI = java.util.regex.Pattern.compile(
             "(?i)\\s*(?:→|➜|»|>)?\\s*(?:menu|next|continue|close|back|previous|view|shop|leave|exit)\\s*(?:→|➜|»|>)?\\s*$");
 
     private static final ThreadLocal<Boolean> PREFETCH = ThreadLocal.withInitial(() -> Boolean.FALSE);
+    private static final ThreadLocal<Boolean> SAW_PENDING = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
     private static volatile TranslationEngine engine;
     private static volatile LinguaConfig config;
@@ -441,7 +459,7 @@ public final class TextTranslator {
 
     private static Component replacePlainTooltipLine(Component line, String zh) {
         net.minecraft.network.chat.Style[] firstStyle = {null};
-        line.visit((style, part) -> {
+        line.visitUnbounded((style, part) -> {
             if (part != null && !part.isBlank() && firstStyle[0] == null) {
                 firstStyle[0] = style;
             }
@@ -459,7 +477,7 @@ public final class TextTranslator {
     ) {
         StringBuilder full = new StringBuilder();
         java.util.List<net.minecraft.network.chat.Style> perChar = new java.util.ArrayList<>();
-        line.visit((style, part) -> {
+        line.visitUnbounded((style, part) -> {
             if (part == null || part.isEmpty()) {
                 return java.util.Optional.empty();
             }
@@ -711,7 +729,7 @@ public final class TextTranslator {
             sb.append(st[i].getClassName().replace("net.minecraft.", "")).append('.')
                     .append(st[i].getMethodName()).append(" <- ");
         }
-        System.out.println(sb);
+        LinguaFrancaTranslate.LOG.warn("{}", sb);
     }
 
     private static net.minecraft.network.chat.Component stripLegacy(
@@ -1134,9 +1152,21 @@ public final class TextTranslator {
     /** 词表热更新后清掉内存结论，让新词条立刻生效。 */
     public static void invalidateCaches() {
         HIT.clear();
+        DIALOGUE_TAGGED_HIT.clear();
         SKIP.clear();
         RESULTS.clear();
+        SEQ_CACHE.clear();
         SignTranslator.clearCache();
+        com.linguafranca.dialogue.WynnDialogueTranslator.clearRenderCache();
+        TranslationEngine e = engine;
+        if (e != null) {
+            e.bumpRevision();
+        }
+    }
+
+    private static long currentRevision() {
+        TranslationEngine e = engine;
+        return e == null ? 0L : e.revision();
     }
 
     /** 这一行是否已经有结论（译文或“无需翻译”），用于跳过每帧的批量预取。 */
@@ -1172,7 +1202,8 @@ public final class TextTranslator {
         if (cfg == null || !cfg.enabled || cfg.compatSafeMode || input == null) {
             return input;
         }
-        Component hit = ResultCache.replay(RESULTS.identity(input), input);
+        long rev = currentRevision();
+        Component hit = ResultCache.replay(RESULTS.identity(input), input, rev);
         if (hit != null) {
             return stripLegacy(hit);
         }
@@ -1182,12 +1213,15 @@ public final class TextTranslator {
         } catch (Throwable ignored) {
         }
         if (key != null) {
-            Component keyHit = ResultCache.replay(RESULTS.key(key), input);
+            ResultCache.Entry keyEntry = RESULTS.key(key);
+            Component keyHit = ResultCache.replay(keyEntry, input, rev);
             if (keyHit != null) {
-                RESULTS.put(input, key, input, keyHit);
+                RESULTS.aliasIdentity(input, keyEntry);
                 return stripLegacy(keyHit);
             }
         }
+        boolean prevPending = Boolean.TRUE.equals(SAW_PENDING.get());
+        SAW_PENDING.set(Boolean.FALSE);
         try {
             String fullStr = input.getString();
             java.util.Set<String> protect = NameGuard.protectedTokens(fullStr);
@@ -1205,10 +1239,13 @@ public final class TextTranslator {
                 result = termFixDeep(result);
             } catch (Throwable ignored) {
             }
-            RESULTS.put(input, key, input, result);
+            boolean partialPending = Boolean.TRUE.equals(SAW_PENDING.get());
+            RESULTS.put(input, key, input, result, partialPending, rev);
             return stripLegacy(result);
         } catch (Throwable t) {
             return input;
+        } finally {
+            SAW_PENDING.set(prevPending);
         }
     }
 
@@ -1266,7 +1303,7 @@ public final class TextTranslator {
                     if (e == null) {
                         continue;
                     }
-                    System.out.println("[lingua] lanes " + e.laneMetrics());
+                    LinguaFrancaTranslate.LOG.info("[lingua] lanes {}", e.laneMetrics());
                 } catch (Throwable ignored) {
                 }
             }
@@ -1317,6 +1354,261 @@ public final class TextTranslator {
         }
         String out = cleanTranslated(com.linguafranca.core.TermFix.apply(Normalizer.sanitize(res.text())));
         return (out == null || out.isBlank() || out.equals(clean)) ? null : out;
+    }
+
+    /**
+     * 供 Wynncraft 对话框 NPC 名牌专用：不做在线玩家名掩码（避免在线玩家与 NPC 重名如 Alvin/Ope 导致 NPC 名不翻译）。
+     */
+    public static String lookupDialogueNpcLocal(String npcName) {
+        if (npcName == null || npcName.isBlank()) {
+            return null;
+        }
+        TranslationEngine e = engine;
+        if (e == null || !Normalizer.hasLatinLetter(npcName) || Normalizer.isMostlyCjk(npcName) || looksLikeCommandOrUrl(npcName)) {
+            return null;
+        }
+        TranslationEngine.Result res = e.lookupOnly(npcName);
+        if (res == null || res.text() == null || res.text().isBlank()) {
+            return null;
+        }
+        String out = cleanTranslated(com.linguafranca.core.TermFix.apply(Normalizer.sanitize(res.text())));
+        return (out == null || out.isBlank() || out.equalsIgnoreCase(npcName.trim())) ? null : out;
+    }
+
+    /** 供 Wynncraft 对话框 NPC 名牌专用：在 tooltip 高优先车道排队翻译 NPC 名称（不掩码 NPC 本身）。 */
+    public static void enqueueDialogueNpc(String npcName) {
+        if (npcName == null || npcName.isBlank() || autoTranslationSuppressed()) {
+            return;
+        }
+        TranslationEngine e = engine;
+        if (e == null || !e.hasBackend() || !Normalizer.hasLatinLetter(npcName)
+                || Normalizer.isMostlyCjk(npcName) || looksLikeCommandOrUrl(npcName)) {
+            return;
+        }
+        withLane(e.tooltipLane(), () -> e.quickWithEnqueue(npcName));
+    }
+
+    /**
+     * 供 Wynncraft 对话框专用：仅查本地词表/缓存（带玩家名与命令占位保护），绝不发起网络请求。
+     */
+    public static String lookupDialogueLocal(String text) {
+        if (text == null || text.isBlank()) {
+            return null;
+        }
+        TranslationEngine e = engine;
+        if (e == null || !Normalizer.hasLatinLetter(text) || Normalizer.isMostlyCjk(text)) {
+            return null;
+        }
+        NameGuard.Masked masked = NameGuard.mask(text);
+        if (NameGuard.isOnlyPlaceholders(masked.text())) {
+            return null;
+        }
+        TranslationEngine.Result res = e.lookupOnly(masked.text());
+        if (res == null || res.text() == null || res.text().isBlank()) {
+            return null;
+        }
+        String rawOut = res.text();
+        if (masked.hasCommandToken()
+                && (!masked.allCommandTokensPresent(rawOut) || CORRUPTED_SLASH_ZH.matcher(rawOut).find())) {
+            return null;
+        }
+        String out = cleanTranslated(com.linguafranca.core.TermFix.apply(Normalizer.sanitize(masked.restore(rawOut))));
+        return (out == null || out.isBlank() || out.equalsIgnoreCase(text.trim())) ? null : out;
+    }
+
+    /**
+     * 供 Wynncraft 对话框专用：在 tooltip 高优先车道上异步排队单条完整句（保留原文大小写与玩家名保护）。
+     */
+    public static void enqueueDialogueTranslation(String text) {
+        if (text == null || text.isBlank() || autoTranslationSuppressed()) {
+            return;
+        }
+        TranslationEngine e = engine;
+        if (e == null || !e.hasBackend() || !Normalizer.hasLatinLetter(text) || Normalizer.isMostlyCjk(text)) {
+            return;
+        }
+        NameGuard.Masked masked = NameGuard.mask(text);
+        if (NameGuard.isOnlyPlaceholders(masked.text())) {
+            return;
+        }
+        withLane(e.tooltipLane(), () -> e.quickWithEnqueue(masked.text()));
+    }
+
+    /** 对话模块查询当前是否配置了可用在线翻译后端（未配置或兼容暂停时为 false）。 */
+    public static boolean hasDialogueBackend() {
+        TranslationEngine e = engine;
+        return !autoTranslationSuppressed() && e != null && e.hasBackend();
+    }
+
+    /**
+     * 对话打字机前缀查缓存：仅匹配本地缓存中唯一的完整句，供已缓存/导入词库直接同步逐字出中文（0 token）。
+     */
+    public static com.linguafranca.core.TranslationCache.PrefixMatch findDialoguePrefixLocal(String prefix) {
+        if (prefix == null || prefix.length() < 6) {
+            return null;
+        }
+        TranslationEngine e = engine;
+        if (e == null || !Normalizer.hasLatinLetter(prefix) || Normalizer.isMostlyCjk(prefix)) {
+            return null;
+        }
+        com.linguafranca.core.TranslationCache cache = e.cache();
+        if (cache == null) {
+            return null;
+        }
+        NameGuard.Masked masked = NameGuard.mask(prefix);
+        String lowerPrefix = Normalizer.cacheKey(Normalizer.clean(masked.text()));
+        if (lowerPrefix.length() < 6) {
+            return null;
+        }
+        com.linguafranca.core.TranslationCache.PrefixMatch hit =
+                cache.findUniqueCompletePrefix(lowerPrefix, !masked.tokens().isEmpty());
+        if (hit == null) {
+            return null;
+        }
+        String restoredKey = masked.restore(hit.key());
+        String restoredText = cleanTranslated(com.linguafranca.core.TermFix.apply(
+                Normalizer.sanitize(masked.restore(hit.text()))));
+        if (restoredText == null || restoredText.isBlank()) {
+            return null;
+        }
+        return new com.linguafranca.core.TranslationCache.PrefixMatch(restoredKey, restoredText);
+    }
+
+    /** 读取本次运行内存里保留的带 {@code <c1>} 行内颜色标记的对话译文（不写入持久 TSV）。 */
+    public static String lookupDialogueTaggedMemory(String plainEn) {
+        if (plainEn == null || plainEn.isBlank()) {
+            return null;
+        }
+        String key = Normalizer.cacheKey(Normalizer.clean(plainEn));
+        return key.isEmpty() ? null : DIALOGUE_TAGGED_HIT.get(key);
+    }
+
+    /**
+     * 带行内颜色标记的对话分句翻译：送 DeepSeek 保留 {@code <c1>...</c1>}，
+     * 返回后把干净纯中文与高亮词对写入本地持久缓存（绝不污染 TSV），带标记版仅留内存供即刻上色。
+     */
+    public static void enqueueDialogueTagged(
+            String plainEn,
+            String taggedEn,
+            java.util.List<String> highlightSources
+    ) {
+        if (plainEn == null || plainEn.isBlank() || taggedEn == null || taggedEn.isBlank() || autoTranslationSuppressed()) {
+            return;
+        }
+        TranslationEngine e = engine;
+        if (e == null || !e.hasBackend() || !Normalizer.hasLatinLetter(plainEn) || Normalizer.isMostlyCjk(plainEn)) {
+            return;
+        }
+        NameGuard.Masked maskedTagged = NameGuard.mask(taggedEn);
+        if (NameGuard.isOnlyPlaceholders(maskedTagged.text())) {
+            return;
+        }
+        e.translateRawOnLane(maskedTagged.text(), e.tooltipLane()).thenAccept(rawOut -> {
+            if (rawOut == null || rawOut.isBlank()) {
+                return;
+            }
+            if (maskedTagged.hasCommandToken()
+                    && (!maskedTagged.allCommandTokensPresent(rawOut) || CORRUPTED_SLASH_ZH.matcher(rawOut).find())) {
+                return;
+            }
+            String restoredTagged = cleanTranslated(com.linguafranca.core.TermFix.apply(
+                    Normalizer.sanitize(maskedTagged.restore(rawOut))));
+            if (restoredTagged == null || restoredTagged.isBlank()) {
+                return;
+            }
+            String plainZh = DIALOGUE_COLOR_TAG.matcher(restoredTagged).replaceAll("").trim();
+            if (plainZh.isBlank() || plainZh.equalsIgnoreCase(plainEn.trim())) {
+                return;
+            }
+            String rawKey = Normalizer.cacheKey(Normalizer.clean(plainEn));
+            if (!rawKey.isEmpty()) {
+                if (DIALOGUE_TAGGED_HIT.size() > 2048) {
+                    DIALOGUE_TAGGED_HIT.clear();
+                }
+                DIALOGUE_TAGGED_HIT.put(rawKey, restoredTagged);
+            }
+            cacheDialogueFull(plainEn, plainZh);
+            if (highlightSources != null && !highlightSources.isEmpty()) {
+                com.linguafranca.core.TranslationCache cache = e.cache();
+                if (cache != null) {
+                    java.util.regex.Matcher m = DIALOGUE_COLOR_PAIR.matcher(restoredTagged);
+                    while (m.find()) {
+                        try {
+                            int idx = Integer.parseInt(m.group(1)) - 1;
+                            if (idx < 0 || idx >= highlightSources.size()) {
+                                continue;
+                            }
+                            String hlEn = highlightSources.get(idx);
+                            String hlZh = m.group(2) == null ? "" : m.group(2).trim();
+                            if (hlEn == null || hlEn.trim().length() < 3 || hlZh.isEmpty() || hlZh.equalsIgnoreCase(hlEn.trim())) {
+                                continue;
+                            }
+                            String hlKey = Normalizer.cacheKey(Normalizer.clean(hlEn));
+                            if (hlKey.isEmpty()) {
+                                continue;
+                            }
+                            com.linguafranca.core.TranslationCache.Entry prev = cache.get(hlKey);
+                            if (prev == null || !com.linguafranca.core.TranslationCache.isUserOverride(prev.source())) {
+                                cache.put(hlKey, hlZh, "deepseek");
+                            }
+                        } catch (NumberFormatException ignored) {
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    /** 把多句拼接完成的完整对话持久化写入本地缓存，下次对话直接 0 token 同步打字机命中。 */
+    public static void cacheDialogueFull(String originalEn, String plainZh) {
+        if (originalEn == null || originalEn.isBlank() || plainZh == null || plainZh.isBlank()) {
+            return;
+        }
+        TranslationEngine e = engine;
+        if (e == null) {
+            return;
+        }
+        com.linguafranca.core.TranslationCache cache = e.cache();
+        if (cache == null) {
+            return;
+        }
+        String cleanZh = cleanTranslated(com.linguafranca.core.TermFix.apply(
+                Normalizer.sanitize(DIALOGUE_COLOR_TAG.matcher(plainZh).replaceAll("").trim())));
+        if (cleanZh == null || cleanZh.isBlank() || cleanZh.equalsIgnoreCase(originalEn.trim())) {
+            return;
+        }
+        NameGuard.Masked masked = NameGuard.mask(originalEn);
+        String key = Normalizer.cacheKey(Normalizer.clean(masked.text()));
+        if (key.isEmpty()) {
+            return;
+        }
+        String valueToStore = reapplyPlaceholders(cleanZh, masked);
+        if (valueToStore == null) {
+            // 占位符未能安全回填时退回原文键，绝不写坏缓存
+            key = Normalizer.cacheKey(Normalizer.clean(originalEn));
+            valueToStore = cleanZh;
+        }
+        com.linguafranca.core.TranslationCache.Entry prev = cache.get(key);
+        if (prev != null && com.linguafranca.core.TranslationCache.isUserOverride(prev.source())) {
+            return;
+        }
+        cache.put(key, valueToStore, "deepseek");
+    }
+
+    private static String reapplyPlaceholders(String zh, NameGuard.Masked masked) {
+        if (masked == null || masked.tokens().isEmpty()) {
+            return zh;
+        }
+        String out = zh;
+        for (int i = 0; i < masked.tokens().size(); i++) {
+            String tok = masked.tokens().get(i);
+            int idx = out.indexOf(tok);
+            if (idx < 0) {
+                return null;
+            }
+            out = out.substring(0, idx) + "{{" + i + "}}" + out.substring(idx + tok.length());
+        }
+        return out;
     }
 
     /** HUD（Tab/记分板/Boss 条/动作栏）：走 hud 车道。 */
@@ -1380,7 +1672,7 @@ public final class TextTranslator {
         }
         java.util.List<java.util.List<TabPiece>> lines = new java.util.ArrayList<>();
         lines.add(new java.util.ArrayList<>());
-        input.visit((style, part) -> {
+        input.visitUnbounded((style, part) -> {
             if (part == null || part.isEmpty()) {
                 return java.util.Optional.empty();
             }
@@ -1657,18 +1949,92 @@ public final class TextTranslator {
         return cleanTranslated(now.text());
     }
 
+    /**
+     * 安全批量预取（供浮空字/计分板调用）：
+     * 过滤掉伤害数字、血条、纯图标、世界服玩家名标牌（如 {@code [EU19] PlayerName}）及已缓存项，
+     * 并经 {@link NameGuard} 掩码保护玩家名与命令后再送入 {@code prefetch}，绝不白烧 API token。
+     */
     public static void prefetchLines(java.util.List<String> texts) {
         TranslationEngine e = engine;
-        if (e != null && texts != null && !texts.isEmpty()) {
-            e.translateAll(texts);
+        if (e == null || texts == null || texts.isEmpty() || autoTranslationSuppressed()) {
+            return;
         }
+        java.util.List<String> filtered = filterPrefetchLines(texts, e);
+        if (!filtered.isEmpty()) {
+            e.prefetch(filtered);
+        }
+    }
+
+    static java.util.List<String> filterPrefetchLines(java.util.List<String> texts, TranslationEngine e) {
+        if (texts == null || texts.isEmpty()) {
+            return java.util.List.of();
+        }
+        java.util.List<String> out = new java.util.ArrayList<>(texts.size());
+        for (String raw : texts) {
+            if (raw == null || raw.isBlank()) {
+                continue;
+            }
+            String cleaned = Normalizer.clean(raw).trim();
+            if (cleaned.length() <= 2
+                    || !Normalizer.hasLatinLetter(cleaned)
+                    || Normalizer.isMostlyCjk(cleaned)
+                    || looksLikeCommandOrUrl(cleaned)) {
+                continue;
+            }
+            java.util.regex.Matcher worldPlayer = WORLD_PLAYER_TAG.matcher(cleaned);
+            if (worldPlayer.matches()) {
+                learnPlayerName(worldPlayer.group(1));
+                continue;
+            }
+            if (longestAsciiLetterRun(cleaned) < 3) {
+                continue;
+            }
+            if (NameGuard.isOnlyName(cleaned)
+                    || RANK_NAME.matcher(cleaned).matches()
+                    || (NAME_TOKEN.matcher(cleaned).matches()
+                    && (cleaned.indexOf('_') >= 0 || DIGIT.matcher(cleaned).find()))) {
+                continue;
+            }
+            if (HIT.containsKey(cleaned) || SKIP.contains(cleaned)) {
+                continue;
+            }
+            NameGuard.Masked masked = NameGuard.mask(cleaned);
+            String mText = masked.text();
+            if (mText.isBlank() || NameGuard.isOnlyPlaceholders(mText) || longestAsciiLetterRun(mText) < 3) {
+                continue;
+            }
+            if (e != null && e.lookupOnly(mText) != null) {
+                continue;
+            }
+            out.add(mText);
+        }
+        return out;
+    }
+
+    private static int longestAsciiLetterRun(String s) {
+        int run = 0;
+        int best = 0;
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) {
+                run++;
+                if (run > best) {
+                    best = run;
+                }
+            } else {
+                run = 0;
+            }
+        }
+        return best;
     }
 
     /** 悬停整块提示：先合并成一次批量请求，再逐行替换。 */
     /** 把 FormattedCharSequence 翻译后重建，样式沿用原文第一个字符的样式。 */
-    /** tooltip 的行对象每帧都会重建，按对象缓存一次，避免重复切段和查表。 */
-    private static final java.util.Map<net.minecraft.util.FormattedCharSequence,
-            net.minecraft.util.FormattedCharSequence> SEQ_CACHE =
+    private record SeqCacheEntry(net.minecraft.util.FormattedCharSequence out, boolean complete, long revision, long until) {
+    }
+
+    /** tooltip 的行对象每帧都会重建，按对象缓存一次，避免重复切段和查表；半翻译条目会在新译文回包后立刻重算。 */
+    private static final java.util.Map<net.minecraft.util.FormattedCharSequence, SeqCacheEntry> SEQ_CACHE =
             java.util.Collections.synchronizedMap(new java.util.WeakHashMap<>());
 
     /** 兜底：把返回给渲染器的字符序列里残留的 § 代码全部剥掉（无论它来自模型还是原文）。 */
@@ -1722,16 +2088,32 @@ public final class TextTranslator {
         if (seq == null) {
             return null;
         }
-        net.minecraft.util.FormattedCharSequence hit = SEQ_CACHE.get(seq);
-        if (hit != null) {
-            return stripSequence(hit);
+        long rev = currentRevision();
+        SeqCacheEntry hit = SEQ_CACHE.get(seq);
+        if (hit != null && (hit.complete()
+                || (hit.revision() == rev && System.currentTimeMillis() < hit.until()))) {
+            return stripSequence(hit.out());
         }
-        net.minecraft.util.FormattedCharSequence out = stripSequence(translateSequence0(seq));
+        boolean prevPending = Boolean.TRUE.equals(SAW_PENDING.get());
+        SAW_PENDING.set(Boolean.FALSE);
+        net.minecraft.util.FormattedCharSequence out;
+        boolean partialPending;
+        try {
+            out = stripSequence(translateSequence0(seq));
+            partialPending = Boolean.TRUE.equals(SAW_PENDING.get());
+        } finally {
+            SAW_PENDING.set(prevPending);
+        }
         if (out != seq) {
             if (SEQ_CACHE.size() > 2048) {
                 SEQ_CACHE.clear();
             }
-            SEQ_CACHE.put(seq, out);
+            SEQ_CACHE.put(seq, new SeqCacheEntry(
+                    out,
+                    !partialPending,
+                    rev,
+                    partialPending ? System.currentTimeMillis() + 350L : Long.MAX_VALUE
+            ));
         }
         return out;
     }
@@ -1895,6 +2277,12 @@ public final class TextTranslator {
     }
 
     private static net.minecraft.network.chat.Style cjkFont(net.minecraft.network.chat.Style base) {
+        if (base == null) {
+            return null;
+        }
+        if (com.linguafranca.dialogue.WynnDialogueFontFallback.isDialogueFont(base.getFont())) {
+            return base;
+        }
         try {
             return base.withFont(new net.minecraft.network.chat.FontDescription.Resource(
                     net.minecraft.resources.Identifier.withDefaultNamespace("default")));
@@ -1907,7 +2295,7 @@ public final class TextTranslator {
     private static Component termFixDeep(Component c) {
         java.util.List<String> chunks = new java.util.ArrayList<>();
         java.util.List<net.minecraft.network.chat.Style> styles = new java.util.ArrayList<>();
-        c.visit((style, text) -> {
+        c.visitUnbounded((style, text) -> {
             chunks.add(text);
             styles.add(style);
             return java.util.Optional.empty();
@@ -2645,6 +3033,9 @@ public final class TextTranslator {
             return null;
         }
         TranslationEngine.Result now = e.quickWithEnqueue(masked.text());
+        if (now.pending()) {
+            SAW_PENDING.set(Boolean.TRUE);
+        }
         String rawOut = now.text();
         if (rawOut != null && masked.hasCommandToken()
                 && (!masked.allCommandTokensPresent(rawOut) || CORRUPTED_SLASH_ZH.matcher(rawOut).find())) {
@@ -2721,20 +3112,9 @@ public final class TextTranslator {
                 lines.add(cleaned);
             }
         }
-        String speaker = null;
-        String body;
-        if (lines.size() >= 2 && lines.get(0).length() <= 20
-                && !lines.get(0).matches(".*[.!?。！？:：]$")) {
-            speaker = lines.get(0);
-            body = String.join(" ", lines.subList(1, lines.size()));
-        } else {
-            body = String.join(" ", lines);
-            java.util.regex.Matcher m = SPEAKER.matcher(body);
-            if (m.matches()) {
-                speaker = m.group(1);
-                body = m.group(2);
-            }
-        }
+        ChatSplit split = parseChatSpeakerAndBody(lines);
+        String speaker = split.speaker();
+        String body = split.body();
         for (int i = 0; i < 3; i++) {
             String trimmed = TRAILING_UI.matcher(body).replaceAll("").trim();
             if (trimmed.equals(body)) {
@@ -2803,10 +3183,68 @@ public final class TextTranslator {
         return s.substring(i);
     }
 
-    /** 译文必须用带中文字形的字体，否则服务器自定义字体会把中文画成方框。 */
+    record ChatSplit(String speaker, String body) {
+    }
+
+    /**
+     * 拆分聊天发言人与正文：
+     * <ul>
+     *   <li>多行消息只有首行是单个合法玩家 ID（不含空格，或 {@code [等级] 玩家ID}）时才判为发言人，
+     *       绝不把 Wynncraft 多词系统标题（如 {@code Quest Updated}、{@code New Discovery}）当成玩家名吞掉；</li>
+     *   <li>单行支持普通 {@code Name: msg} 与 Wynncraft 世界/等级前缀 {@code NA6 15 staymaker: msg}，
+     *       同时避开常见系统标签词（如 {@code Quest:}、{@code Tip:}、{@code Party:}）。</li>
+     * </ul>
+     */
+    static ChatSplit parseChatSpeakerAndBody(java.util.List<String> lines) {
+        if (lines == null || lines.isEmpty()) {
+            return new ChatSplit(null, "");
+        }
+        if (lines.size() >= 2) {
+            String first = lines.get(0).trim();
+            java.util.regex.Matcher head = SINGLE_LINE_SPEAKER_HEAD.matcher(first);
+            if (head.matches()) {
+                String handle = head.group(1);
+                if (!NON_SPEAKER_LABELS.contains(handle.toLowerCase(java.util.Locale.ROOT))) {
+                    return new ChatSplit(first, stripOrphanLeadingSeparator(String.join(" ", lines.subList(1, lines.size()))));
+                }
+            }
+        }
+        String joined = String.join(" ", lines);
+        java.util.regex.Matcher m = SPEAKER.matcher(joined);
+        if (m.matches()) {
+            String handle = m.group(1);
+            if (!NON_SPEAKER_LABELS.contains(handle.toLowerCase(java.util.Locale.ROOT))) {
+                return new ChatSplit(handle, stripOrphanLeadingSeparator(m.group(2)));
+            }
+        }
+        return new ChatSplit(null, stripOrphanLeadingSeparator(joined));
+    }
+
+    /** 兜底剥离孤立前导冒号/分隔符（例如前置图标发言人被清洗后残留的 ": selling ..."）。 */
+    private static String stripOrphanLeadingSeparator(String body) {
+        if (body == null || body.isEmpty()) {
+            return "";
+        }
+        int i = 0;
+        int n = body.length();
+        while (i < n) {
+            char c = body.charAt(i);
+            if (c == ' ' || c == ':' || c == '\uFF1A' || c == '\u00BB' || c == '\u203A') {
+                i++;
+            } else {
+                break;
+            }
+        }
+        return i == 0 ? body : body.substring(i).trim();
+    }
+
+    /** 译文必须用带中文字形的字体，否则服务器自定义字体会把中文画成方框；已接入透明中文回退的 Wynncraft 字体则原样保留。 */
     private static net.minecraft.network.chat.Style cjkStyle(net.minecraft.network.chat.Style style) {
         LinguaConfig cfg = config;
         if (cfg == null || !cfg.useDefaultFontForChinese || style == null) {
+            return style;
+        }
+        if (com.linguafranca.dialogue.WynnDialogueFontFallback.isDialogueFont(style.getFont())) {
             return style;
         }
         // 注意：withFont(null) 只是“未指定”，渲染时仍会继承父组件的自定义字体，
@@ -2819,30 +3257,57 @@ public final class TextTranslator {
         }
     }
 
-    /** 只翻纯 ASCII 的行：任何图标、特殊符号都原样保留，避免方框和图形丢失。 */
-    /** 拼接文本时跳过带点击事件的按钮节点。 */
-    private static void appendWithoutButtons(Component c, StringBuilder sb) {
-        if (c.getStyle().getClickEvent() != null) {
+    /** 拼接聊天文本时仅跳过中括号点击按钮（如 [ACCEPT]/[DENY]），保留可点击玩家名与句中链接。 */
+    static void appendWithoutButtons(Component c, StringBuilder sb) {
+        if (c == null) {
             return;
         }
-        if (c.getContents() instanceof PlainTextContents plain) {
-            sb.append(plain.text());
-        } else if (c.getContents() instanceof TranslatableContents translatable) {
-            if (translatable.getArgs().length == 0) {
-                sb.append(c.getString());
-            } else {
-                for (Object arg : translatable.getArgs()) {
-                    if (arg instanceof Component nested) {
-                        appendWithoutButtons(nested, sb);
+        boolean skipSelf = isClickableActionButton(c);
+        if (!skipSelf) {
+            if (c.getContents() instanceof PlainTextContents plain) {
+                sb.append(plain.text());
+            } else if (c.getContents() instanceof TranslatableContents translatable) {
+                if (translatable.getArgs().length == 0) {
+                    sb.append(c.getString());
+                } else {
+                    for (Object arg : translatable.getArgs()) {
+                        if (arg instanceof Component nested) {
+                            if (!sb.isEmpty() && !Character.isWhitespace(sb.charAt(sb.length() - 1))) {
+                                sb.append(' ');
+                            }
+                            appendWithoutButtons(nested, sb);
+                        }
                     }
                 }
+            } else {
+                sb.append(c.getString());
             }
-        } else {
-            sb.append(c.getString());
         }
         for (Component sibling : c.getSiblings()) {
             appendWithoutButtons(sibling, sb);
         }
+    }
+
+    private static boolean isClickableActionButton(Component c) {
+        if (c.getStyle().getClickEvent() == null) {
+            return false;
+        }
+        String selfText = null;
+        if (c.getContents() instanceof PlainTextContents plain) {
+            selfText = plain.text();
+        } else if (c.getSiblings().isEmpty()) {
+            selfText = c.getString();
+        }
+        if (selfText == null) {
+            return false;
+        }
+        String clean = Normalizer.clean(selfText).trim();
+        if (clean.isEmpty()) {
+            return true;
+        }
+        return clean.length() <= 28
+                && ((clean.startsWith("[") && clean.endsWith("]"))
+                || (clean.startsWith("\u3010") && clean.endsWith("\u3011")));
     }
 
     /** 每 400ms 攒一批聊天，合并成一次请求：省系统提示词，也省请求数。 */

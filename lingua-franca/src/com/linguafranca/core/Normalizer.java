@@ -131,16 +131,93 @@ public final class Normalizer {
         return SPACES.matcher(cleaned.toLowerCase(Locale.ROOT)).replaceAll(" ").trim();
     }
 
-    /** 把数字替换成 # 的模板键，"You earned 250 Coins" 与 "You earned 9 Coins" 共用一个条目。 */
+    /** 把数字替换成 # 的模板键，"You earned 250 Coins" 与 "You earned 9 Coins" 共用一个条目；跳过 {{0}} 占位符内部数字。 */
     public static String templateKey(String cleaned) {
         String key = cacheKey(cleaned);
-        for (int i = 0; i < key.length(); i++) {
-            char c = key.charAt(i);
-            if (c >= '0' && c <= '9') {
-                return NUMBERS.matcher(key).replaceAll("#");
+        return replaceNumbersOutsidePlaceholders(key);
+    }
+
+    /** 统计不在 {{0}} 等占位符内的数字个数。 */
+    public static int countNumbersOutsidePlaceholders(String text) {
+        if (text == null || text.isEmpty()) {
+            return 0;
+        }
+        int count = 0;
+        java.util.regex.Matcher m = NUMBERS.matcher(text);
+        while (m.find()) {
+            if (!isInsidePlaceholder(text, m.start(), m.end())) {
+                count++;
             }
         }
-        return key;
+        return count;
+    }
+
+    /** 仅将不在 {{0}} 等占位符内的数字替换为 #。 */
+    public static String replaceNumbersOutsidePlaceholders(String text) {
+        if (text == null || text.isEmpty()) {
+            return text == null ? "" : text;
+        }
+        boolean hasDigit = false;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c >= '0' && c <= '9') {
+                hasDigit = true;
+                break;
+            }
+        }
+        if (!hasDigit) {
+            return text;
+        }
+        java.util.regex.Matcher m = NUMBERS.matcher(text);
+        StringBuilder sb = null;
+        int last = 0;
+        while (m.find()) {
+            if (isInsidePlaceholder(text, m.start(), m.end())) {
+                continue;
+            }
+            if (sb == null) {
+                sb = new StringBuilder(text.length());
+            }
+            sb.append(text, last, m.start()).append('#');
+            last = m.end();
+        }
+        if (sb == null) {
+            return text;
+        }
+        sb.append(text, last, text.length());
+        return sb.toString();
+    }
+
+    /** 提取不在 {{0}} 等占位符内的数字列表（用于模板回填）。 */
+    public static java.util.List<String> extractNumbersOutsidePlaceholders(String text) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        if (text == null || text.isEmpty()) {
+            return out;
+        }
+        java.util.regex.Matcher m = NUMBERS.matcher(text);
+        while (m.find()) {
+            if (!isInsidePlaceholder(text, m.start(), m.end())) {
+                out.add(m.group());
+            }
+        }
+        return out;
+    }
+
+    private static boolean isInsidePlaceholder(String s, int start, int end) {
+        if (start < 2 || end + 2 > s.length()) {
+            return false;
+        }
+        int left = start;
+        while (left > 0 && s.charAt(left - 1) == ' ') {
+            left--;
+        }
+        int right = end;
+        while (right < s.length() && s.charAt(right) == ' ') {
+            right++;
+        }
+        return left >= 2 && right + 2 <= s.length()
+                && s.charAt(left - 1) == '{' && s.charAt(left - 2) == '{'
+                && s.charAt(right) == '}' && s.charAt(right + 1) == '}';
     }
 
     public static boolean hasLatinLetter(String s) {

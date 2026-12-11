@@ -9,7 +9,12 @@ public record WynnDialoguePresentation(
         String displayedNpcName,
         String originalDialogue,
         String displayedDialogue,
+        boolean bodyOverrideActive,
+        List<WynnDialogueTextTemplate.StyledSpan> displayedBodySpans,
         List<OptionPresentation> options,
+        String originalControl,
+        String displayedControl,
+        List<String> displayedControls,
         boolean dialoguePending,
         boolean optionsPending,
         String dialogueAnimationKey,
@@ -22,7 +27,11 @@ public record WynnDialoguePresentation(
         displayedNpcName = safe(displayedNpcName);
         originalDialogue = safe(originalDialogue);
         displayedDialogue = safe(displayedDialogue);
+        displayedBodySpans = displayedBodySpans == null ? List.of() : List.copyOf(displayedBodySpans);
         options = options == null ? List.of() : List.copyOf(options);
+        originalControl = safe(originalControl);
+        displayedControl = safe(displayedControl);
+        displayedControls = displayedControls == null ? List.of() : List.copyOf(displayedControls);
         dialogueAnimationKey = safe(dialogueAnimationKey);
         optionAnimationKeys = optionAnimationKeys == null
                 ? options.stream().map(OptionPresentation::animationKey).toList()

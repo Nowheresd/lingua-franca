@@ -95,7 +95,7 @@ public final class ToastOverlay {
             return false;
         }
         boolean[] found = {false};
-        component.visit((style, part) -> {
+        component.visitUnbounded((style, part) -> {
             if (part != null && !part.isEmpty()
                     && toastAscent(style == null ? null : style.getFont()) != Integer.MIN_VALUE) {
                 found[0] = true;
@@ -313,7 +313,7 @@ public final class ToastOverlay {
         }
         int[] curAscent = {Integer.MIN_VALUE};
         StringBuilder cur = new StringBuilder();
-        title.visit((style, part) -> {
+        title.visitUnbounded((style, part) -> {
             if (part == null || part.isEmpty()) {
                 return Optional.empty();
             }

@@ -316,8 +316,8 @@ public class LinguaConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor gfx, int mouseX, int mouseY, float partial) {
-        super.extractRenderState(gfx, mouseX, mouseY, partial);
+    public void extractRenderState(GuiGraphicsExtractor gfx) {
+        super.extractRenderState(gfx);
         try {
             gfx.centeredText(this.font, this.title, this.width / 2, 12, COLOR_TITLE);
 

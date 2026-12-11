@@ -7,24 +7,24 @@ $MC = "D:\klpqdq\.minecraft"
 $JDK = "C:\Program Files\Zulu\zulu-26\bin"
 
 $CP = @(
-  "$MC\versions\26.3\26.3.jar",
+  "$MC\versions\26.4\26.4.jar",
   "libs\fabric-stubs.jar",
   "$MC\libraries\net\fabricmc\fabric-loader\0.20.1\fabric-loader-0.20.1.jar",
   "$MC\libraries\net\fabricmc\sponge-mixin\0.17.5+mixin.0.8.7\sponge-mixin-0.17.5+mixin.0.8.7.jar",
-  "$MC\libraries\com\google\code\gson\gson\2.14.0\gson-2.14.0.jar",
-  "$MC\libraries\org\slf4j\slf4j-api\2.0.17\slf4j-api-2.0.17.jar",
+  "$MC\libraries\com\google\code\gson\gson\2.15.0\gson-2.15.0.jar",
+  "$MC\libraries\org\slf4j\slf4j-api\2.0.20\slf4j-api-2.0.20.jar",
   "$MC\libraries\com\mojang\brigadier\1.3.11\brigadier-1.3.11.jar",
-  "$MC\libraries\com\mojang\authlib\10.0.77\authlib-10.0.77.jar",
-  "$MC\libraries\com\mojang\datafixerupper\10.0.21\datafixerupper-10.0.21.jar",
-  "$MC\libraries\org\jspecify\jspecify\1.0.0\jspecify-1.0.0.jar",
-  "$MC\libraries\it\unimi\dsi\fastutil\8.5.18\fastutil-8.5.18.jar",
+  "$MC\libraries\com\mojang\authlib\13.0.85\authlib-13.0.85.jar",
+  "$MC\libraries\com\mojang\datafixerupper\11.0.22\datafixerupper-11.0.22.jar",
+  "$MC\libraries\org\jspecify\jspecify\1.0.1\jspecify-1.0.1.jar",
+  "$MC\libraries\it\unimi\dsi\fastutil\8.5.19\fastutil-8.5.19.jar",
   "$MC\libraries\org\joml\joml\1.10.9\joml-1.10.9.jar"
 ) -join ";"
 
 $src = "lingua-franca\src"
 $res = "lingua-franca\resources"
 $out = "lingua-franca\build\classes"
-$ver = "0.0.2-beta"
+$ver = "0.0.3-beta"
 Remove-Item -Recurse -Force "lingua-franca\build" -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $out | Out-Null
 

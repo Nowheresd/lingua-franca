@@ -434,7 +434,7 @@ public final class SignTranslator {
         }
         List<StyledPiece> pieces = new ArrayList<>();
         boolean[] unsafe = {false};
-        comp.visit((style, part) -> {
+        comp.visitUnbounded((style, part) -> {
             if (part == null || part.isEmpty()) {
                 return Optional.empty();
             }

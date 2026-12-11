@@ -25,8 +25,12 @@ import java.util.regex.Pattern;
  * 文件名形如 translations-server-play.example.net.tsv，换服就换文件，互不污染。
  */
 public final class TranslationCache implements Closeable {
+    /**
+     * 过滤早期历史版本因 § 格式码剥离损坏产生的脏键（如 "cl1" / "4error"），
+     * 但绝不误杀常见合法单位与序数词（如 "4s" / "4m" / "4h" / "4d" / "4x" / "4k" / "4th" / "4px" / "4sec" / "4min"）。
+     */
     private static final Pattern CORRUPT_KEY = Pattern.compile(
-            "(?s).*(\\b(cl|bl)[0-9]|[0-9](cl|bl)\\b|(^|\\s)4[a-z]|(^|\\s)[0-9][A-Z][a-z]).*");
+            "(?s).*(\\b(cl|bl)[0-9]|[0-9](cl|bl)\\b|(^|\\s)4(?!(?:th|st|nd|rd|s|sec|secs|m|min|mins|h|hr|hrs|d|days?|w|wk|wks|y|yr|yrs|x|k|b|px|ms|gb|mb|kb|hp|mp|xp|dmg|lvl|lv)\\b)[a-z]{2,}|(^|\\s)[0-9][A-Z][a-z]).*");
 
     /** 判定条目是否来自用户手动导入或自定义编辑（优先于内置词表）。 */
     public static boolean isUserOverride(String source) {
@@ -39,6 +43,10 @@ public final class TranslationCache implements Closeable {
                 || "manual".equalsIgnoreCase(source);
     }
     public record Entry(String text, String source) {
+    }
+
+    /** 对话打字机前缀命中结果（完整句原文键 + 本地译文）。 */
+    public record PrefixMatch(String key, String text) {
     }
 
     /** 导入统计明细。 */
@@ -66,6 +74,12 @@ public final class TranslationCache implements Closeable {
                 return thread;
             });
     private volatile boolean loading;
+    private volatile Runnable onAsyncLoadComplete;
+
+    /** 设置后台异步加载完成后的回调（用于刷新渲染缓存与 revision，消除进服前 100ms 遗留英文）。 */
+    public void setOnAsyncLoadComplete(Runnable callback) {
+        this.onAsyncLoadComplete = callback;
+    }
 
     public TranslationCache(Path dir, String prefix, int capacity, Supplier<String> scopeSupplier) {
         this.dir = dir;
@@ -144,11 +158,21 @@ public final class TranslationCache implements Closeable {
             boolean pruned = false;
             try (BufferedReader r = Files.newBufferedReader(target, StandardCharsets.UTF_8)) {
                 String line;
+                boolean first = true;
                 while ((line = r.readLine()) != null) {
+                    if (first) {
+                        first = false;
+                        if (!line.isEmpty() && line.charAt(0) == '\uFEFF') {
+                            line = line.substring(1);
+                        }
+                    }
                     if (line.isBlank()) {
                         continue;
                     }
                     String[] parts = line.split("\t", 3);
+                    if (line.startsWith("#") && (parts.length < 2 || parts[1].indexOf('#') < 0)) {
+                        continue;
+                    }
                     if (parts.length < 2 || parts[0].isEmpty() || parts[1].isEmpty()) {
                         pruned = true;
                         continue;
@@ -162,6 +186,7 @@ public final class TranslationCache implements Closeable {
                 }
             } catch (IOException ignored) {
             }
+            boolean mergedAny = false;
             synchronized (this) {
                 if (!scope.equals(expectedScope)) {
                     loading = false;
@@ -175,10 +200,18 @@ public final class TranslationCache implements Closeable {
                     }
                 }
                 loaded += added;
+                mergedAny = added > 0;
                 if (pruned) {
                     dirty = true;
                 }
                 loading = false;
+            }
+            Runnable cb = onAsyncLoadComplete;
+            if (mergedAny && cb != null) {
+                try {
+                    cb.run();
+                } catch (Throwable ignored) {
+                }
             }
         });
     }
@@ -239,6 +272,77 @@ public final class TranslationCache implements Closeable {
             ensureScope();
         }
         return map.get(key);
+    }
+
+    /**
+     * 查找本地缓存中以 {@code lowerPrefix} 开头的唯一完整句译文，供 Wynncraft 对话打字机同步逐字出中文。
+     * 自动过滤历史半截缓存与分叉多候选（若所有候选呈完整句前缀链则取最短完整句，绝不误预测分支）。
+     */
+    public PrefixMatch findUniqueCompletePrefix(String lowerPrefix, boolean allowPlaceholders) {
+        if (lowerPrefix == null || lowerPrefix.length() < 6) {
+            return null;
+        }
+        if (System.currentTimeMillis() - lastScopeCheck > 500L) {
+            ensureScope();
+        }
+        List<PrefixMatch> matches = null;
+        for (Map.Entry<String, Entry> e : map.entrySet()) {
+            String k = e.getKey();
+            if (k == null || k.length() < lowerPrefix.length() || !k.startsWith(lowerPrefix)) {
+                continue;
+            }
+            if (k.startsWith("out:") || k.startsWith(":") || k.startsWith("\uFF1A")) {
+                continue;
+            }
+            if (k.indexOf('#') >= 0 || k.contains("<c")) {
+                continue;
+            }
+            if (!allowPlaceholders && k.contains("{{")) {
+                continue;
+            }
+            if (!endsWithSentencePunct(k)) {
+                continue;
+            }
+            Entry val = e.getValue();
+            if (val == null || val.text() == null || val.text().isBlank()
+                    || val.text().contains("<c") || val.text().equalsIgnoreCase(k)) {
+                continue;
+            }
+            if (matches == null) {
+                matches = new ArrayList<>(4);
+            }
+            matches.add(new PrefixMatch(k, val.text()));
+            if (matches.size() > 16) {
+                return null;
+            }
+        }
+        if (matches == null || matches.isEmpty()) {
+            return null;
+        }
+        if (matches.size() == 1) {
+            return matches.getFirst();
+        }
+        matches.sort((a, b) -> Integer.compare(a.key().length(), b.key().length()));
+        for (int i = 0; i < matches.size() - 1; i++) {
+            String shorter = matches.get(i).key();
+            String longer = matches.get(i + 1).key();
+            if (!longer.startsWith(shorter)) {
+                return null;
+            }
+            if (longer.length() > shorter.length() && !Character.isWhitespace(longer.charAt(shorter.length()))) {
+                return null;
+            }
+        }
+        return matches.getFirst();
+    }
+
+    private static boolean endsWithSentencePunct(String key) {
+        if (key == null || key.length() < 3) {
+            return false;
+        }
+        char last = key.charAt(key.length() - 1);
+        return last == '.' || last == '!' || last == '?' || last == '"'
+                || last == '\u201D' || last == '\u2026' || last == ')' || last == ']';
     }
 
     public void put(String key, String text, String source) {

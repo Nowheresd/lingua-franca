@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(AbstractContainerScreen.class)
 public abstract class ContainerScreenMixin {
     private static final String EXTRACT_LABELS =
-            "extractLabels(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V";
+            "extractLabels(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V";
     private static final String DRAW_TEXT_COMP_SHADOW =
             "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text("
                     + "Lnet/minecraft/client/gui/Font;"
@@ -35,19 +35,19 @@ public abstract class ContainerScreenMixin {
     @Inject(method = EXTRACT_LABELS,
             at = @At(value = "INVOKE", target = DRAW_TEXT_COMP_SHADOW, ordinal = 0),
             require = 0)
-    private void lingua$beforeTitle(GuiGraphicsExtractor gfx, int mouseX, int mouseY, CallbackInfo ci) {
+    private void lingua$beforeTitle(GuiGraphicsExtractor gfx, CallbackInfo ci) {
         MenuNoteOverlay.enterTitle();
     }
 
     @Inject(method = EXTRACT_LABELS,
             at = @At(value = "INVOKE", target = DRAW_TEXT_COMP_SHADOW, ordinal = 0, shift = At.Shift.AFTER),
             require = 0)
-    private void lingua$afterTitle(GuiGraphicsExtractor gfx, int mouseX, int mouseY, CallbackInfo ci) {
+    private void lingua$afterTitle(GuiGraphicsExtractor gfx, CallbackInfo ci) {
         MenuNoteOverlay.exitTitle();
     }
 
     @Inject(method = EXTRACT_LABELS, at = @At("RETURN"), require = 0)
-    private void lingua$finishLabels(GuiGraphicsExtractor gfx, int mouseX, int mouseY, CallbackInfo ci) {
+    private void lingua$finishLabels(GuiGraphicsExtractor gfx, CallbackInfo ci) {
         MenuNoteOverlay.resetTitleDepth();
     }
 }

@@ -29,7 +29,7 @@ public abstract class GlyphStitcherMixin {
     private Identifier texturePrefix;
 
     @Unique
-    private final List<Identifier> lingua$largeTextureIds = new ArrayList<>();
+    private final List<LargeGlyphSupport.AllocatedGlyph> lingua$largeGlyphs = new ArrayList<>();
 
     @Inject(method = "stitch", at = @At("HEAD"), cancellable = true, require = 0)
     private void lingua$stitchLargeGlyph(
@@ -43,7 +43,7 @@ public abstract class GlyphStitcherMixin {
         BakedSheetGlyph baked = LargeGlyphSupport.stitchLarge(
                 this.textureManager,
                 this.texturePrefix,
-                this.lingua$largeTextureIds,
+                this.lingua$largeGlyphs,
                 info,
                 bitmap
         );
@@ -54,6 +54,6 @@ public abstract class GlyphStitcherMixin {
 
     @Inject(method = "reset", at = @At("TAIL"), require = 0)
     private void lingua$releaseLargeGlyphs(CallbackInfo ci) {
-        LargeGlyphSupport.releaseAll(this.textureManager, this.lingua$largeTextureIds);
+        LargeGlyphSupport.releaseAll(this.textureManager, this.lingua$largeGlyphs);
     }
 }

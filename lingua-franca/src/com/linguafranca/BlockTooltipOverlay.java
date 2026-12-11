@@ -106,6 +106,23 @@ public final class BlockTooltipOverlay {
         SUBTITLE_DEPTH.set(0);
     }
 
+    /** 判断组件是否包含 Origin Realms 等方块提示框专用字体（若是，则由 BlockTooltipOverlay 独占接管）。 */
+    public static boolean containsTooltipFont(Component component) {
+        if (component == null) {
+            return false;
+        }
+        boolean[] found = {false};
+        component.visitUnbounded((style, part) -> {
+            if (part != null && !part.isEmpty()
+                    && parseTooltipFont(style == null ? null : style.getFont()) != null) {
+                found[0] = true;
+                return java.util.Optional.of(Boolean.TRUE);
+            }
+            return java.util.Optional.empty();
+        }, Style.EMPTY);
+        return found[0];
+    }
+
     /**
      * 若当前正处于 {@code Hud.extractTitle} 的 subtitle 绘制阶段，且组件为自定义多行提示框，
      * 则尝试翻译并重绘。返回 {@code true} 表示已接管绘制，调用方应取消原版 {@code textWithBackdrop}。
@@ -384,7 +401,7 @@ public final class BlockTooltipOverlay {
         String s = sig.toString();
         if (!s.equals(lastDiagSignature)) {
             lastDiagSignature = s;
-            System.out.println("[lingua] block_tooltip translated=" + anyTranslated + " " + s);
+            LinguaFrancaTranslate.LOG.info("[lingua] block_tooltip translated={} {}", anyTranslated, s);
         }
     }
 

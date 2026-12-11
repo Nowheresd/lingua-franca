@@ -1,6 +1,6 @@
 # Lingua Franca User Guide (English)
 
-> Version: **v0.0.2-beta (Public Beta)** · Minecraft **26.3** · Fabric Loader ≥ 0.20.1 · Java **25+**
+> Version: **v0.0.3-beta (Public Beta)** · Minecraft **26.4** · Fabric Loader ≥ 0.20.1 · Java **25+**
 
 **Lingua Franca** is a **local-first** client-side English-to-Chinese translation mod. Every translated line is saved locally per server and reused automatically with **zero extra API tokens**.
 
@@ -11,11 +11,11 @@ Choose whichever mode fits you best:
 ---
 
 ## 1. Install
-1. Install **Minecraft 26.3**, **Fabric Loader ≥ 0.20.1**, and **Java 25+** (Fabric API recommended).
+1. Install **Minecraft 26.4**, **Fabric Loader ≥ 0.20.1**, and **Java 25+** (Fabric API recommended).
 2. Download from [GitHub Releases](https://github.com/Nowheresd/lingua-franca/releases):
-   - `lingua-franca-0.0.2-beta.jar`
+   - `lingua-franca-0.0.3-beta.jar`
    - *(Optional)* `originrealms-zh-dict-0.0.2-beta.tsv` — 5,935 sanitized Origin Realms translations.
-3. Put `lingua-franca-0.0.2-beta.jar` in your `mods/` folder (remove any older `lingua-franca-*.jar`).
+3. Put `lingua-franca-0.0.3-beta.jar` in your `mods/` folder (remove any older `lingua-franca-*.jar`).
 4. Launch Minecraft.
 
 ## 2. Import a Dictionary (No Restart Needed)

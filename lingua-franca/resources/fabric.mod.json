@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "lingua-franca",
-  "version": "0.0.2-beta",
+  "version": "0.0.3-beta",
   "name": "Lingua Franca",
   "description": "Beta｜本地优先的服务器实时汉化：译文自动缓存复用，支持自定义词库导入，让外服如原生般顺滑。",
   "icon": "assets/lingua-franca/icon.png",
@@ -15,7 +15,7 @@
   "mixins": ["lingua-franca.mixins.json"],
   "depends": {
     "fabricloader": ">=0.20.1",
-    "minecraft": "~26.3",
+    "minecraft": "~26.4",
     "java": ">=25"
   }
 }

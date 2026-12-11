@@ -1,0 +1,334 @@
+# Wynncraft 奇幻 MMORPG 专属词表（仅在 Wynncraft 服务器生效，优先于历史机翻缓存）
+# ===== 省域与主要城镇 =====
+Wynn	温恩	服务器
+Wynn Province	温恩省	服务器
+Gavel	加维尔	服务器
+Gavel Province	加维尔省	服务器
+Corkus	科库斯	服务器
+Corkus Island	科库斯岛	服务器
+Fruma	弗鲁玛	服务器
+Silent Expanse	寂静荒域	服务器
+Realm of Light	圣光之境	服务器
+Ocean	海洋	服务器
+Ragni	拉格尼	服务器
+Ragni Outskirts	拉格尼郊区	服务器
+Ragni Castle	拉格尼城堡	服务器
+Detlas	德特拉斯	服务器
+Detlas Suburbs	德特拉斯郊区	服务器
+Detlas Outskirts	德特拉斯外围	服务器
+Detlas Airbase	德特拉斯空军基地	服务器
+Detlas Salt Mine	德特拉斯盐矿	服务器
+Detlas Citizen	德特拉斯市民	服务器
+Alekin	阿列金	服务器
+Alekin Village	阿列金村	服务器
+Alekin Guard	阿列金守卫	服务器
+Alekin Guard Golem	阿列金守卫魔像	服务器
+Ragni Guard	拉格尼守卫	服务器
+Ragni Guard Golem	拉格尼守卫魔像	服务器
+Detlas Guard	德特拉斯守卫	服务器
+Detlas Guard Golem	德特拉斯守卫魔像	服务器
+Guard Golem	守卫魔像	服务器
+Nemract	奈姆拉克特	服务器
+Nemract Cathedral	奈姆拉克特大教堂	服务器
+Nemract Whiskey	奈姆拉克特威士忌	服务器
+Almuj	阿尔穆杰	服务器
+Nesaak	奈萨克	服务器
+Nesaak Forest	奈萨克森林	服务器
+Troms	特罗姆斯	服务器
+Selchar	塞尔查	服务器
+Cinfras	辛弗拉斯	服务器
+Llevigar	勒维加尔	服务器
+Rodoroc	罗多罗克	服务器
+Ahmsord	阿姆索德	服务器
+Lutho	卢索	服务器
+Bremminglar	布雷明拉尔	服务器
+Ternaves	特纳维斯	服务器
+Elkurn	埃尔库恩	服务器
+Maltic	马尔蒂克	服务器
+Katoa Ranch	卡托阿牧场	服务器
+Time Valley	时光之谷	服务器
+Emerald Trail	翡翠小径	服务器
+Nivla Woods	尼夫拉森林	服务器
+Nivla Woods Outskirts	尼夫拉森林外围	服务器
+Mount Wynn	温恩山	服务器
+Mount Wynn Inn	温恩山客栈	服务器
+Ragni-Detlas Tunnel	拉格尼-德特拉斯隧道	服务器
+Entrance to Gavel	加维尔入口	服务器
+To Ragni	前往拉格尼	服务器
+To Detlas	前往德特拉斯	服务器
+To Nemract	前往奈姆拉克特	服务器
+To Alekin	前往阿列金	服务器
+To Nesaak	前往奈萨克	服务器
+To Almuj	前往阿尔穆杰	服务器
+To Troms	前往特罗姆斯	服务器
+Fast Travel	快速传送	服务器
+
+# ===== 重要 NPC 名称（与头顶名牌、任务文本完全统一） =====
+Mayor Alvin	阿尔文市长	服务器
+Alvin	阿尔文	服务器
+Admiral Aegis	埃癸斯上将	服务器
+Aegis	埃癸斯	服务器
+Captain Fenor	芬诺队长	服务器
+Fenor	芬诺	服务器
+Ope	奥普	服务器
+What's the deal with Ope?	奥普是怎么回事？	服务器
+Aledar	阿莱达尔	服务器
+Tasim	塔西姆	服务器
+King of Ragni	拉格尼国王	服务器
+Ragni King	拉格尼国王	服务器
+Enzan	恩赞	服务器
+Therck	瑟克	服务器
+Bylvis	拜尔维斯	服务器
+Dral	德拉尔	服务器
+Lari	拉莉	服务器
+Orphion	奥菲昂	服务器
+Bak'al	巴卡尔	服务器
+Bob	鲍勃	服务器
+The Seer	先知	服务器
+The Envoy	使节	服务器
+Yahya	亚哈	服务器
+Nohno	诺诺	服务器
+Gavellian	加维尔人	服务器
+
+# ===== 城镇功能 NPC / 商人 =====
+Emerald Merchant	绿宝石商人	服务器
+Liquid Merchant	液态绿宝石商人	服务器
+Item Identifier	物品鉴定师	服务器
+Blacksmith	铁匠	服务器
+Powder Master	符文粉大师	服务器
+Powder Exchange Merchant	符文粉兑换商	服务器
+Armour Merchant	护甲商人	服务器
+Armor Merchant	护甲商人	服务器
+Weapon Merchant	武器商人	服务器
+Potion Merchant	药水商人	服务器
+Scroll Merchant	卷轴商人	服务器
+Horse Merchant	马匹商人	服务器
+Bucket Merchant	铁桶商人	服务器
+Key Collector	钥匙收集者	服务器
+Dungeon Merchant	地牢商人	服务器
+Lootrun Master	寻宝跑图大师	服务器
+Trade Market	交易市场	服务器
+Banker	银行家	服务器
+Party Finder	组队大厅	服务器
+Guild Master	公会管理员	服务器
+Guild Headquarters	公会总部	服务器
+Ability Reset Master	技能重置师	服务器
+Seaskipper Captain	航海船长	服务器
+Merchant Captain	商船船长	服务器
+
+# ===== 核心玩法 / 任务追踪 / 地牢 / 团本 =====
+Dungeon	地牢	服务器
+Dungeons	地牢	服务器
+[Dungeon]	[地牢]	服务器
+Win Dungeons: #/#	通关地牢：#/#	服务器
+- Win Dungeons: #/#	- 通关地牢：#/#	服务器
+Win Dungeons	通关地牢	服务器
+Win Dungeons:	通关地牢：	服务器
+Complete Dungeon	通关地牢	服务器
+Complete Dungeons: #/#	通关地牢：#/#	服务器
+Decrepit Sewers	破败下水道	服务器
+Infested Pit	虫巢深坑	服务器
+Lost Sanctuary	失落圣殿	服务器
+Underworld Crypt	冥界地穴	服务器
+Sand-Swept Tomb	沙尘古墓	服务器
+Ice Barrows	寒冰古冢	服务器
+Undergrowth Ruins	密林遗迹	服务器
+Galleon's Graveyard	帆船墓地	服务器
+Fallen Factory	陨落工厂	服务器
+Eldritch Outlook	诡秘瞭望塔	服务器
+Timelost Sanctum	失落时光圣所	服务器
+Raid	团本	服务器
+- Raid	- 团本	服务器
+Nest of the Grootslangs	巨蛇之巢	服务器
+Orphion's Nexus of Light	奥菲昂圣光枢纽	服务器
+The Canyon Colossus	峡谷巨像	服务器
+The Nameless Anomaly	无名异象	服务器
+World Event	世界事件	服务器
+Tracked World Event:	已追踪的世界事件：	服务器
+Lootrun	寻宝跑图	服务器
+Start a Lootrun	开启寻宝跑图	服务器
+Quest	任务	服务器
+[Quest]	[任务]	服务器
+Mini-Quest	支线任务	服务器
+Secret Discovery	隐藏发现	服务器
+Territory	领地	服务器
+Boss Altar	首领祭坛	服务器
+Uth Shrine	乌斯神殿	服务器
+Cave	洞穴	服务器
+Caves	洞穴	服务器
+Recommended Combat Lv: #	推荐战斗等级：#	服务器
+Combat Level	战斗等级	服务器
+Combat Lv. Min: #	最低战斗等级：#	服务器
+Profession	副职业	服务器
+
+# ===== 职业 / 稀有度 / 元素 / 装备属性 =====
+Warrior	战士	服务器
+Knight	骑士	服务器
+Archer	弓箭手	服务器
+Hunter	猎人	服务器
+Mage	法师	服务器
+Dark Wizard	黑魔法师	服务器
+Assassin	刺客	服务器
+Ninja	忍者	服务器
+Shaman	萨满	服务器
+Skyseer	观星者	服务器
+Archetype	流派	服务器
+Ability Tree	技能树	服务器
+Ability Point	技能点	服务器
+Ability Points	技能点	服务器
+Ability Shard	技能碎片	服务器
+Soul Point	灵魂点数	服务器
+Soul Points	灵魂点数	服务器
+Mythic	神话	服务器
+Fabled	传说	服务器
+Legendary	传奇	服务器
+Rare	稀有	服务器
+Unique	独特	服务器
+Set	套装	服务器
+Normal	普通	服务器
+Crafted	锻造	服务器
+Unidentified	未鉴定	服务器
+Identified	已鉴定	服务器
+Identifications:	鉴定词条：	服务器
+Powder	符文粉	服务器
+Powder Slots	符文槽位	服务器
+Air Powder I	风系符文粉 I	服务器
+Air Powder II	风系符文粉 II	服务器
+Air Powder III	风系符文粉 III	服务器
+Air Powder IV	风系符文粉 IV	服务器
+Air Powder V	风系符文粉 V	服务器
+Air Powder VI	风系符文粉 VI	服务器
+Earth Powder I	地系符文粉 I	服务器
+Earth Powder II	地系符文粉 II	服务器
+Earth Powder III	地系符文粉 III	服务器
+Earth Powder IV	地系符文粉 IV	服务器
+Earth Powder V	地系符文粉 V	服务器
+Earth Powder VI	地系符文粉 VI	服务器
+Thunder Powder I	雷系符文粉 I	服务器
+Thunder Powder II	雷系符文粉 II	服务器
+Thunder Powder III	雷系符文粉 III	服务器
+Thunder Powder IV	雷系符文粉 IV	服务器
+Thunder Powder V	雷系符文粉 V	服务器
+Thunder Powder VI	雷系符文粉 VI	服务器
+Water Powder I	水系符文粉 I	服务器
+Water Powder II	水系符文粉 II	服务器
+Water Powder III	水系符文粉 III	服务器
+Water Powder IV	水系符文粉 IV	服务器
+Water Powder V	水系符文粉 V	服务器
+Water Powder VI	水系符文粉 VI	服务器
+Fire Powder I	火系符文粉 I	服务器
+Fire Powder II	火系符文粉 II	服务器
+Fire Powder III	火系符文粉 III	服务器
+Fire Powder IV	火系符文粉 IV	服务器
+Fire Powder V	火系符文粉 V	服务器
+Fire Powder VI	火系符文粉 VI	服务器
+Spell Damage	法术伤害	服务器
+Main Attack Damage	普攻伤害	服务器
+Melee Damage	近战伤害	服务器
+Mana Regen	魔力回复	服务器
+Mana Steal	魔力偷取	服务器
+Life Steal	生命偷取	服务器
+Health Regen	生命回复	服务器
+Walk Speed	移动速度	服务器
+Attack Speed	攻击速度	服务器
+Loot Bonus	掉宝加成	服务器
+Loot Quality	战利品品质	服务器
+XP Bonus	经验加成	服务器
+Stealing	偷窃几率	服务器
+Reflection	伤害反弹	服务器
+Thorns	荆棘反伤	服务器
+Exploding	击杀爆炸	服务器
+Soul Point Regen	灵魂点回复	服务器
+Emerald	绿宝石	服务器
+Emeralds	绿宝石	服务器
+Emerald Block	绿宝石块	服务器
+Liquid Emerald	液态绿宝石	服务器
+Emerald Pouch	绿宝石袋	服务器
+Tome	典籍	服务器
+Charm	护符	服务器
+Aspect	星相	服务器
+Ingredient	原料	服务器
+Golem	魔像	服务器
+Grook	咕噜鸟	服务器
+Grooks	咕噜鸟	服务器
+Corruption	腐化	服务器
+Decay	腐朽	服务器
+Party Queue	组队队列	服务器
+Party:	队伍：	服务器
++# Combat XP	+# 战斗经验	服务器
++# Emeralds	+# 绿宝石	服务器
++# Emeralds per hour	每小时 +# 绿宝石	服务器
+#/# Emeralds stored	已存放 #/# 绿宝石	服务器
+Durability #/#	耐久度 #/#	服务器
+Not enough mana to cast this spell!	魔力不足，无法施放该法术！	服务器
+Elemental Exercise	元素试炼	服务器
+Arachnids' Ascent	蛛影攀升	服务器
+The Sewers of Ragni	拉格尼下水道	服务器
+Maltic's Well	马尔蒂克古井	服务器
+Underwater	深水秘境	服务器
+Supply and Delivery	补给与运送	服务器
+Supply	补给	服务器
+Delivery	运送	服务器
+Hold Crouch to dismount	按住潜行键下马	服务器
+Hold Shift to dismount	按住 Shift 下马	服务器
+Crouch to dismount	按潜行键下马	服务器
+Press Shift to dismount	按 Shift 下马	服务器
+# ===== 常见 NPC 开场白与短句（0ms 本地秒出，减少“正在翻译…”停顿） =====
+Hey!	嘿！	服务器
+Hey there!	嘿，你好呀！	服务器
+Ah, hello!	啊，你好！	服务器
+Hello!	你好！	服务器
+Hello there!	你好呀！	服务器
+Alright.	好吧。	服务器
+Alright!	好的！	服务器
+Wait!	等等！	服务器
+Wait...	等等……	服务器
+Hold on!	等一下！	服务器
+Oh, dear...	哎呀……	服务器
+Well...	嗯……	服务器
+Hmm...	嗯……	服务器
+Listen.	听我说。	服务器
+Listen!	听着！	服务器
+Watch out!	小心！	服务器
+Be careful!	小心点！	服务器
+Thank you!	谢谢你！	服务器
+Thanks!	多谢！	服务器
+Of course!	当然！	服务器
+Indeed.	确实如此。	服务器
+Welcome!	欢迎！	服务器
+Good luck!	祝你好运！	服务器
+Not so fast!	没那么快！	服务器
+Excuse me!	打扰一下！	服务器
+Just passing through.	只是路过。	服务器
+# ===== 阵亡横幅 / 大标题 / 副标题与常见掉落物 =====
+YOU DIED	你已阵亡	服务器
+You Died	你已阵亡	服务器
+{{0}}'s nonsense was ended by Zombie	{{0}} 的胡闹被僵尸终结了	服务器
+{{0}} was killed by Zombie	{{0}} 被僵尸击杀了	服务器
+{{0}} was slain by Zombie	{{0}} 死于僵尸之手	服务器
+Old Bone	陈旧骨头	服务器
+Quest Completed	任务完成	服务器
+Quest Started	任务开始	服务器
+Quest Updated	任务更新	服务器
+Mini-Quest Completed	支线任务完成	服务器
+Mini-Quest Started	支线任务开始	服务器
+Discovery Found	发现秘境	服务器
+Secret Discovery Found	发现隐藏秘境	服务器
+Territory Discovery	领地发现	服务器
+World Discovery	世界发现	服务器
+Lootrun Completed!	寻宝跑图完成！	服务器
+Lootrun Failed!	寻宝跑图失败！	服务器
+Challenge Completed	挑战完成	服务器
+Challenge Failed!	挑战失败！	服务器
+Prepare to Lootrun	准备开始寻宝跑图	服务器
+Raid Completed!	团本通关！	服务器
+Raid Failed!	团本失败！	服务器
+Mount Ready	坐骑就绪	服务器
+Race Resumed	竞速继续	服务器
+Time Trial Cleared!	计时赛通关！	服务器
+Time Trial Failed	计时赛失败	服务器
+Territory Captured	领地已占领	服务器
+Territory Lost	领地已失守	服务器
+
+
+

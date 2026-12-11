@@ -177,6 +177,23 @@ public final class BossBarOverlay {
         PARSE_CACHE.put(key, value);
     }
 
+    /** 判断组件是否含 Origin Realms 专用 boss_bar_1/2/3 字体（若是，交由 BossBarOverlay 零偏移接管）。 */
+    public static boolean containsBossBarFont(Component component) {
+        if (component == null) {
+            return false;
+        }
+        boolean[] found = {false};
+        component.visitUnbounded((style, part) -> {
+            if (part != null && !part.isEmpty()
+                    && bossBarAscent(style == null ? null : style.getFont()) != Integer.MIN_VALUE) {
+                found[0] = true;
+                return java.util.Optional.of(Boolean.TRUE);
+            }
+            return java.util.Optional.empty();
+        }, Style.EMPTY);
+        return found[0];
+    }
+
     private static boolean containsBossBarFont(FormattedCharSequence seq) {
         boolean[] found = {false};
         seq.accept((index, style, cp) -> {

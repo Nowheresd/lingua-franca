@@ -17,9 +17,10 @@ public abstract class WynnDialogueTextDrawerMixin {
     @Inject(
             method = "accept(ILnet/minecraft/network/chat/Style;Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;)Z",
             at = @At("HEAD"),
-            cancellable = true
+            cancellable = true,
+            require = 0
     )
-    private void translate_allinone$hideMaskedGlyph(
+    private void lingua$hideMaskedGlyph(
             int index,
             Style style,
             BakedGlyph glyph,

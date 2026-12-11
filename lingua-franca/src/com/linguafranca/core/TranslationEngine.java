@@ -15,8 +15,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * 翻译主流程：先本地（缓存 / 词表），兜不住才走机器翻译。
@@ -29,8 +27,6 @@ public final class TranslationEngine implements Closeable {
     public record Result(String original, String text, Source source, long millis, boolean pending) {
     }
 
-    private static final Pattern NUMBERS = Pattern.compile("\\d+(?:[.,]\\d+)?");
-
     private final Glossary glossary;
     private volatile Glossary serverGlossary;
 
@@ -40,6 +36,23 @@ public final class TranslationEngine implements Closeable {
 
     public void setServerGlossary(Glossary g) {
         this.serverGlossary = g;
+    }
+
+    public boolean hasBackend() {
+        return backend != null;
+    }
+
+    public TranslationCache cache() {
+        return cache;
+    }
+
+    /** 每次有新译文写入缓存或热重载时递增，用于让 ResultCache / SEQ_CACHE 中的半翻译条目零延迟重算。 */
+    public long revision() {
+        return revision.get();
+    }
+
+    public void bumpRevision() {
+        revision.incrementAndGet();
     }
     private final TranslationCache cache;
     private final Backend backend;
@@ -60,6 +73,7 @@ public final class TranslationEngine implements Closeable {
     /** 同时在途请求上限：防止极端情况（大量新文本）把内存和队列堆爆。 */
     private static final int MAX_INFLIGHT = 400;
     private final ConcurrentHashMap<String, CompletableFuture<Result>> inflight = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<String, CompletableFuture<String>> rawInflight = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Long> failedUntil = new ConcurrentHashMap<>();
     private final Set<String> batchInflight = ConcurrentHashMap.newKeySet();
 
@@ -68,6 +82,7 @@ public final class TranslationEngine implements Closeable {
     private final AtomicLong glossaryHits = new AtomicLong();
     private final AtomicLong machineHits = new AtomicLong();
     private final AtomicLong pendingCount = new AtomicLong();
+    private final AtomicLong revision = new AtomicLong();
 
     public TranslationEngine(Glossary glossary, TranslationCache cache, Backend backend, double glossaryThreshold) {
         this.glossary = glossary;
@@ -233,7 +248,9 @@ public final class TranslationEngine implements Closeable {
         final ExecutorService target = lane;
         target.submit(() -> {
             try {
-                String machine = backend.translate(key);
+                // 保留原始大小写送往翻译接口（避免 "Captain Fenor" 变小写 "fenor队长"），缓存仍按归一化 key 存
+                String sourceText = quick.original() == null || quick.original().isBlank() ? key : quick.original();
+                String machine = backend.translate(sourceText);
                 if (machine == null) {
                     failedUntil.put(key, System.currentTimeMillis() + 60_000L);
                     created.complete(new Result(quick.original(), null, Source.NONE, millis(t0), false));
@@ -243,8 +260,10 @@ public final class TranslationEngine implements Closeable {
                 cache.put(key, machine, backend.id());
                 saveTemplateIfAligned(key, machine, backend.id());
                 machineHits.incrementAndGet();
+                revision.incrementAndGet();
                 created.complete(new Result(quick.original(), machine, Source.MACHINE, millis(t0), false));
             } catch (Exception e) {
+                failedUntil.put(key, System.currentTimeMillis() + 30_000L);
                 created.complete(new Result(quick.original(), null, Source.NONE, millis(t0), false));
             } finally {
                 inflight.remove(key, created);
@@ -304,14 +323,24 @@ public final class TranslationEngine implements Closeable {
             try {
                 Map<String, String> done = backend.translateBatch(batch);
                 if (done != null) {
+                    int written = 0;
                     for (Map.Entry<String, String> e : done.entrySet()) {
                         String val = e.getValue();
                         if (val != null && !val.isBlank()) {
-                            String k = Normalizer.cacheKey(e.getKey());
-                            cache.put(k, val, backend.id());
-                            saveTemplateIfAligned(k, val, backend.id());
+                            String trimmedVal = val.trim();
+                            String src = e.getKey();
+                            if (src != null && trimmedVal.equalsIgnoreCase(src.trim()) && Normalizer.hasLatinLetter(src)) {
+                                continue;
+                            }
+                            String k = Normalizer.cacheKey(src);
+                            cache.put(k, trimmedVal, backend.id());
+                            saveTemplateIfAligned(k, trimmedVal, backend.id());
                             machineHits.incrementAndGet();
+                            written++;
                         }
+                    }
+                    if (written > 0) {
+                        revision.incrementAndGet();
                     }
                 }
             } catch (Exception ignored) {
@@ -352,13 +381,23 @@ public final class TranslationEngine implements Closeable {
             try {
                 java.util.Map<String, String> translated = backend.translateBatch(batch);
                 if (translated != null) {
+                    int written = 0;
                     for (java.util.Map.Entry<String, String> e : translated.entrySet()) {
                         String val = e.getValue();
                         if (val != null && !val.isBlank()) {
-                            String k = Normalizer.cacheKey(e.getKey());
-                            cache.put(k, val, backend.id());
+                            String trimmedVal = val.trim();
+                            String src = e.getKey();
+                            if (src != null && trimmedVal.equalsIgnoreCase(src.trim()) && Normalizer.hasLatinLetter(src)) {
+                                continue;
+                            }
+                            String k = Normalizer.cacheKey(src);
+                            cache.put(k, trimmedVal, backend.id());
                             machineHits.incrementAndGet();
+                            written++;
                         }
+                    }
+                    if (written > 0) {
+                        revision.incrementAndGet();
                     }
                 }
             } catch (Exception ignored) {
@@ -399,6 +438,55 @@ public final class TranslationEngine implements Closeable {
 
     public ExecutorService worldLane() {
         return worldPool;
+    }
+
+    /**
+     * 在指定车道上直接调用后端翻译带行内标记的文本（不直接把 {@code <c1>} 标记写进持久 TSV 缓存，
+     * 由调用方拆分干净原文/高亮词对后落盘）。
+     */
+    public CompletableFuture<String> translateRawOnLane(String text, ExecutorService lane) {
+        if (backend == null || text == null || text.isBlank()) {
+            return CompletableFuture.completedFuture(null);
+        }
+        String key = Normalizer.cacheKey(Normalizer.clean(text));
+        if (key.isEmpty()) {
+            return CompletableFuture.completedFuture(null);
+        }
+        Long backoff = failedUntil.get(key);
+        if (backoff != null) {
+            if (System.currentTimeMillis() < backoff) {
+                return CompletableFuture.completedFuture(null);
+            }
+            failedUntil.remove(key);
+        }
+        if (rawInflight.size() >= MAX_INFLIGHT) {
+            return CompletableFuture.completedFuture(null);
+        }
+        CompletableFuture<String> created = new CompletableFuture<>();
+        CompletableFuture<String> existing = rawInflight.putIfAbsent(key, created);
+        if (existing != null) {
+            return existing;
+        }
+        ExecutorService target = lane == null ? pool : lane;
+        target.submit(() -> {
+            try {
+                String out = backend.translate(text);
+                if (out == null || out.isBlank()) {
+                    failedUntil.put(key, System.currentTimeMillis() + 60_000L);
+                    created.complete(null);
+                    return;
+                }
+                failedUntil.remove(key);
+                machineHits.incrementAndGet();
+                created.complete(out);
+            } catch (Exception e) {
+                failedUntil.put(key, System.currentTimeMillis() + 60_000L);
+                created.complete(null);
+            } finally {
+                rawInflight.remove(key, created);
+            }
+        });
+        return created;
     }
 
     /** 各车道排队情况，调试用。 */
@@ -467,37 +555,20 @@ public final class TranslationEngine implements Closeable {
         }
     }
 
-    /** 仅当原文与译文的数字个数一致（1~3 个）时写入 # 模板，避免错位污染。 */
+    /** 仅当原文与译文的数字个数一致（1~3 个，跳过 {{0}} 占位符内数字）时写入 # 模板，避免错位污染。 */
     private void saveTemplateIfAligned(String key, String translated, String source) {
         String tplKey = Normalizer.templateKey(key);
         if (tplKey.equals(key)) {
             return;
         }
-        int srcNums = countNumbers(key);
-        if (srcNums >= 1 && srcNums <= 3 && srcNums == countNumbers(translated)) {
-            cache.put(tplKey, asTemplate(translated), source);
+        int srcNums = Normalizer.countNumbersOutsidePlaceholders(key);
+        if (srcNums >= 1 && srcNums <= 3 && srcNums == Normalizer.countNumbersOutsidePlaceholders(translated)) {
+            cache.put(tplKey, Normalizer.replaceNumbersOutsidePlaceholders(translated), source);
         }
-    }
-
-    private static int countNumbers(String text) {
-        int count = 0;
-        Matcher m = NUMBERS.matcher(text);
-        while (m.find()) {
-            count++;
-        }
-        return count;
-    }
-
-    private static String asTemplate(String text) {
-        return NUMBERS.matcher(text).replaceAll("#");
     }
 
     private static String fill(String template, String source) {
-        List<String> numbers = new ArrayList<>();
-        Matcher m = NUMBERS.matcher(source);
-        while (m.find()) {
-            numbers.add(m.group());
-        }
+        List<String> numbers = Normalizer.extractNumbersOutsidePlaceholders(source);
         if (numbers.isEmpty()) {
             return template;
         }
