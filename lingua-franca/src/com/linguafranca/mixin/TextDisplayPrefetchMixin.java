@@ -36,18 +36,19 @@ public abstract class TextDisplayPrefetchMixin {
         if (accessor != DATA_TEXT_ID) {
             return;
         }
-        lingua$prefetchComponent(this.getText());
+        lingua$prefetchComponent((Display.TextDisplay) (Object) this, this.getText());
     }
 
     @Inject(method = "setText", at = @At("TAIL"), require = 0)
     private void lingua$prefetch(Component text, CallbackInfo ci) {
-        lingua$prefetchComponent(text);
+        lingua$prefetchComponent((Display.TextDisplay) (Object) this, text);
     }
 
     @Unique
-    private static void lingua$prefetchComponent(Component text) {
+    private static void lingua$prefetchComponent(Display.TextDisplay entity, Component text) {
         if (text == null || !TextTranslator.textDisplayEnabled()
-                || DialogueFonts.isLayoutLockedHudFont(text)) {
+                || DialogueFonts.isLayoutLockedHudFont(text)
+                || TextTranslator.shouldSkipEntityNametag(entity, text)) {
             return;
         }
         try {

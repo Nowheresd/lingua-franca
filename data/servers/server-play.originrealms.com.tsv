@@ -99,7 +99,8 @@ Spawn Token	生成代币	服务器
 Spawn Tokens	生成代币	服务器
 Event Token	活动代币	服务器
 Event Tokens	活动代币	服务器
-Auction History	拍卖历史	服务器
+Auction History	拍卖记录	服务器
+My Auctions	我的拍卖	服务器
 Archeology Table	考古台	服务器
 Archaeology Table	考古台	服务器
 Capture Net	捕捉网	服务器
@@ -108,3 +109,260 @@ Visit Realm	访问领域	服务器
 Left-click to visit realm	左键点击访问领域	服务器
 View Cosmetic	查看外观	服务器
 Journal	日志	服务器
+0R-Bit	0R-Bit	服务器
+0R-Bit Balloon	0R-Bit 气球	服务器
+Badger	老獾	服务器
+Fabrick	法布里克	服务器
+Fabrick's Furniture	法布里克家具店	服务器
+Fabrick Furniture	法布里克家具	服务器
+Back Swag	背饰	服务器
+Back Swags	背饰	服务器
+Select Back Swag	选择背饰	服务器
+Back Swag Cosmetic Slot	背饰外观槽位	服务器
+Planter Box	种植箱	服务器
+Planter Boxes	种植箱	服务器
+Museum of Artifacts	文物博物馆	服务器
+Incomplete - Put together fragments in an	未完成 — 请在考古台上拼合碎片	服务器
+Archeology Table to complete this Artifact.	以复原这件文物。	服务器
+Restore into Artifacts	复原为文物	服务器
+To assemble Artifacts	以拼合文物	服务器
+Relic Upgrade	遗物升级	服务器
+Relic Armor	遗物盔甲	服务器
+Relic Armors	遗物盔甲	服务器
+Gravitite	重力矿	服务器
+Gravitite Ore	重力矿石	服务器
+Gravitite Ingot	重力矿锭	服务器
+Gravitite Helmet	重力矿头盔	服务器
+Gravitite Chestplate	重力矿胸甲	服务器
+Gravitite Leggings	重力矿护腿	服务器
+Gravitite Boots	重力矿靴子	服务器
+Gravitite Sword	重力矿剑	服务器
+Gravitite Pickaxe	重力矿镐	服务器
+Gravitite Axe	重力矿斧	服务器
+Gravitite Shovel	重力矿锹	服务器
+Gravitite Repulsor	重力矿斥力器	服务器
+Platinum	铂金	服务器
+Block of Platinum	铂金块	服务器
+Platinum Ingot	铂金锭	服务器
+Platinum Pillar	铂金柱	服务器
+Platinum Spear	铂金长矛	服务器
+Blighted Badlands	枯疫恶地	服务器
+Depths	深渊	服务器
+Strata	层岩	服务器
+Strata Bricks	层岩砖	服务器
+Polished Strata	磨制层岩	服务器
+Chiseled Strata	雕纹层岩	服务器
+Strata Pillar	层岩柱	服务器
+Grimrock	幽暗岩	服务器
+Grimrock Bricks	幽暗岩砖	服务器
+Polished Grimrock	磨制幽暗岩	服务器
+Cracked Grimrock Bricks	裂纹幽暗岩砖	服务器
+Pale Grimweed	苍白幽暗草	服务器
+Tall Pale Grimweed	高苍白幽暗草	服务器
+Ashen Sand	灰烬沙	服务器
+Ashen Sandstone	灰烬砂岩	服务器
+Smooth Ashen Sandstone	平滑灰烬砂岩	服务器
+Chiseled Ashen Sandstone	雕纹灰烬砂岩	服务器
+Ashen Gauntlet	灰烬护手	服务器
+Mistral Staff	凛风法杖	服务器
+Frost Core	霜核	服务器
+Paracloud	滑翔云	服务器
+Gleaming Paracloud	闪耀滑翔云	服务器
+Azure Paracloud	蔚蓝滑翔云	服务器
+Marauder	掠夺者	服务器
+Marauder Helmet	掠夺者头盔	服务器
+Marauder Augments	掠夺者强化	服务器
+Marauder Exclusive Loot	掠夺者专属战利品	服务器
+Wrangler	套索匪徒	服务器
+Wranglers	套索匪徒	服务器
+Wrangler Bandit	套索匪徒	服务器
+Wrangler Bandits	套索匪徒	服务器
+Wraith	怨灵	服务器
+Wraiths	怨灵	服务器
+Wraith Ribs	怨灵之肋	服务器
+Gullet	吞噬怪	服务器
+Gullets	吞噬怪	服务器
+Mangler	撕裂者	服务器
+Toxic Sporent	剧毒孢子怪	服务器
+Strata Golem	层岩傀儡	服务器
+Ashen Golem	灰烬傀儡	服务器
+Tuff Golem	凝灰岩傀儡	服务器
+Copper Golem	铜傀儡	服务器
+Pumpkin Spirit	南瓜灵	服务器
+Moa	恐鸟	服务器
+Moa Egg	恐鸟蛋	服务器
+Odd Moa Egg	奇异恐鸟蛋	服务器
+Moa Plushie	恐鸟毛绒玩偶	服务器
+Swet	史维特	服务器
+Swetball	史维特球	服务器
+Gummy Swet	软糖史维特	服务器
+Gleaming Gummy Swet	闪亮软糖史维特	服务器
+Sheepuff	蓬蓬羊	服务器
+Sheepuff Plushie	蓬蓬羊毛绒玩偶	服务器
+Aerbunny	天境兔	服务器
+Aerbunny Plushie	天境兔毛绒玩偶	服务器
+Skyak	天境牦牛	服务器
+Moobloom	哞花	服务器
+Iceologer	冰术师	服务器
+Glare	怒目怪	服务器
+Rascal	淘气鬼	服务器
+Learn more about Streaks	了解更多关于连签	服务器
+Current Streak Score:	当前连签积分：	服务器
+Days until Streak resets:	距离连签重置还有：	服务器
+ROTM	本月最佳领域	服务器
+Realm of the Month	本月最佳领域	服务器
+Spooky Crate	惊悚补给箱	服务器
+Aether Crate	天境补给箱	服务器
+Aether Research Board	天境研究板	服务器
+Ruby Exchange	红宝石兑换	服务器
+Slot Rune	槽位符文	服务器
+Protection Rune Applied	保护符文已生效	服务器
+Ashes o' Enchantment	附魔灰烬	服务器
+Heart of Origin Isles	起源群岛之心	服务器
+Notes: #/#	音符：#/#	服务器
+# note	# 个音符	服务器
+# notes	# 个音符	服务器
+# note, muted	# 个音符，已静音	服务器
+# notes, muted	# 个音符，已静音	服务器
+Copy Notes	复制音符	服务器
+Note Length	音符长度	服务器
+Songbook	歌本	服务器
+Music Crate	音乐补给箱	服务器
+Music Crate Exclusive	音乐补给箱专属	服务器
+sheet is finished.	乐谱已完成。	服务器
+tab to mute it.	标签页即可将其静音。	服务器
+Wooden Crate	木箱	服务器
+Framed Wooden Crate	带框木箱	服务器
+Closed Wooden Crate	封闭木箱	服务器
+Enforced Wooden Crate	加固木箱	服务器
+Slatted Wooden Crate	板条木箱	服务器
+Open Wooden Crate	敞口木箱	服务器
+Chilli Crate	辣椒箱	服务器
+Eggplant Crate	茄子箱	服务器
+Beet Crate	甜菜箱	服务器
+Corn Crate	玉米箱	服务器
+Lettuce Crate	生菜箱	服务器
+Apple Crate	苹果箱	服务器
+Carrot Crate	胡萝卜箱	服务器
+Potato Crate	马铃薯箱	服务器
+Tomato Crate	番茄箱	服务器
+Mango Crate	芒果箱	服务器
+Banana Crate	香蕉箱	服务器
+Turnip Crate	芜菁箱	服务器
+Radish Crate	萝卜箱	服务器
+Onion Crate	洋葱箱	服务器
+Cabbage Crate	卷心菜箱	服务器
+Pumpkin Crate	南瓜箱	服务器
+Melon Crate	西瓜箱	服务器
+Stalk Bundle	茎秆捆	服务器
+Dried Bamboo Bundle	干竹捆	服务器
+In bundle:	礼包内含：	服务器
+Morph Bundle Exclusive	变形礼包专属	服务器
+May Day Bundle Exclusive	五月节礼包专属	服务器
+Buy #x or more of this bundle to increase your finish chance from #% to #%	购买 # 份及以上此礼包，炫彩几率可从 #% 提升至 #%	服务器
+Floral Bow Skin	繁花弓皮肤	服务器
+Blitz Bow Skin	疾风弓皮肤	服务器
+Glacial Bow Skin	冰川弓皮肤	服务器
+Knight Shield Skin	骑士盾皮肤	服务器
+Flower Shield Skin	繁花盾皮肤	服务器
+Spooky Axe Skin	惊悚斧皮肤	服务器
++ Spooky Skin	+ 惊悚皮肤	服务器
+Apply this skin to any	将此皮肤应用于任意	服务器
+Apply to Platinum gear via	可通过以下方式应用于铂金装备：	服务器
+Spooky Crate Exclusive	惊悚补给箱专属	服务器
+Aquatic Crate	海洋补给箱	服务器
+Aquatic Crate Exclusive	海洋补给箱专属	服务器
+Muerte Crate	亡灵节补给箱	服务器
+Muerte Crate Exclusive	亡灵节补给箱专属	服务器
+Lunar Crate	新春补给箱	服务器
+Lunar Crate Exclusive	新春补给箱专属	服务器
+Zodiac Crate	生肖补给箱	服务器
+Zodiac Crate Exclusive	生肖补给箱专属	服务器
+Lovely Crate	浪漫补给箱	服务器
+Lovely Crate Exclusive	浪漫补给箱专属	服务器
+Paradise Crate	热带天堂补给箱	服务器
+Paradise Crate Exclusive	热带天堂补给箱专属	服务器
+Bathroom Crate	卫浴补给箱	服务器
+Bathroom Crate Exclusive	卫浴补给箱专属	服务器
+Construction Crate	建筑补给箱	服务器
+Construction Crate Exclusive	建筑补给箱专属	服务器
+Harvest Crate	丰收补给箱	服务器
+Harvest Crate Exclusive	丰收补给箱专属	服务器
+Winter Crate	凛冬补给箱	服务器
+Winter Crate Exclusive	凛冬补给箱专属	服务器
+Aether Crate Exclusive	天境补给箱专属	服务器
+Waters planter boxes in	自动灌溉种植箱，覆盖	服务器
+a # x # square area	# × # 格方形区域	服务器
+Obtained by completing Badger	完成老獾挑战获取，可用于	服务器
+challenges to trade with Russell	与拉塞尔交易兑换奖励	服务器
+Find Badger at his cabin on	前往以下地点的小屋寻找老獾：	服务器
+This cosmetic is obtained by putting	该外观需在文物博物馆中	服务器
+together fragments at the museum	拼合碎片复原获得	服务器
+Insert fragments to	放入碎片	服务器
+planter box to grow higher	种植箱，可培育更高	服务器
+star quality crops.	星级品质的作物。	服务器
+Redeem this gesture at	前往此处兑换该动作：	服务器
+Redeem this finish at	前往此处兑换该炫彩：	服务器
+Redeem this cosmetic at	前往此处兑换该外观：	服务器
+Blight Essence	枯疫精华	服务器
+Crouch to exit	按 Shift 退出	服务器
+Remove and collect item	下架并取回物品	服务器
+from Fabricks	来自法布里克家具店	服务器
+Task Complete! You have progressed your streak! + # Rubies and # Badger Coins	任务完成！你的连签进度已推进！+ # 红宝石与 # 獾币	服务器
+Streak Highscore:	最高连签纪录：	服务器
+No active streak	当前无连签记录	服务器
++ Yielding I	+ 丰产 I	服务器
++ Yielding II	+ 丰产 II	服务器
++ Yielding III	+ 丰产 III	服务器
+Iron Sprinkler	铁洒水器	服务器
+Wooden Sprinkler	木制洒水器	服务器
+Gold Sprinkler	金洒水器	服务器
+Golden Sprinkler	金洒水器	服务器
+Diamond Sprinkler	钻石洒水器	服务器
+Platinum Sprinkler	铂金洒水器	服务器
+Gravitite Sprinkler	重力矿洒水器	服务器
+No Water	缺水	服务器
+Low Water	水量不足	服务器
+Watered	已浇水	服务器
+Not Watered	未浇水	服务器
+Water:	水量：	服务器
+Water Level:	水量：	服务器
+Waters a	灌溉	服务器
+Waters	灌溉	服务器
+Waters #x# area	灌溉 #×# 区域	服务器
+Waters a #x# area	灌溉 #×# 区域	服务器
+- Right-click with water bucket to	- 手持水桶右键点击以	服务器
+- Right-click with watering can to	- 手持洒水壶右键点击以	服务器
+refill	加满	服务器
+No Soil	无土壤	服务器
+No Crop	未种植	服务器
+No Crops	未种植	服务器
+No Fertilizer	未施肥	服务器
+Ready to harvest	可收获	服务器
+Growth:	生长进度：	服务器
+Soil:	土壤：	服务器
+Moisture:	湿度：	服务器
+Watered:	已浇水：	服务器
+Bag o' Soil	一袋土壤	服务器
+Large Bag o' Soil	大袋土壤	服务器
+Wooden Watering Can	木制洒水壶	服务器
+Your planter box must be	你的种植箱必须	服务器
+watered in order for your crop	保持浇水，作物才会在	服务器
+to grow each day at # AM.	每天上午 # 点生长。	服务器
+Watering can be done with	可使用以下工具浇水：	服务器
+buckets, watering cans and	水桶、洒水壶以及	服务器
+even sprinklers.	洒水器。	服务器
+Soil is consumed when the	当作物开始生长时会消耗	服务器
+crop begins to grow, and is	土壤，且每次收获只需	服务器
+only required once per harvest.	使用一次即可。	服务器
+Using soil will allow your	使用土壤可让你的	服务器
+Sun's Grace Mace	日曜恩典重锤	服务器
+Sun's Grace	日曜恩典	服务器
+Highblock Mace	高堡重锤	服务器
+Crude Mace	粗制重锤	服务器
+Conductor Mace	导雷重锤	服务器
+Heavy Core	沉重核心	服务器
+Pennants	彩旗	服务器
+Pennant	三角旗	服务器
+Spire	尖塔	服务器
+Spires	尖塔	服务器

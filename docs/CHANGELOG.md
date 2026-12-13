@@ -1,5 +1,46 @@
 # 更新日志 / Changelog
 
+## v0.0.4-beta — 公开测试版 (Public Beta)
+
+### 中文
+**重点更新**
+- **跨服玩家用户名保护全面重构（起源领域 + Wynncraft）**：
+  - 拦截挂在玩家身上或紧贴玩家头顶的 `TextDisplay` / `ArmorStand` 名牌（彻底修复 `[PLAYER] LlamiLatte → 羊驼拿铁`、`[WC12] 玩家名` 等头顶误翻，且不误伤 NPC/怪物与聊天气泡）；
+  - `NameGuard` 同步采集 `mc.level.players()` 世界实体与 Tab 显示名（打通 Wynncraft 假 Tab UUID 盲区），在线/视野人数变动即时刷新；新增驼峰玩家 ID 识别（零误伤英文游戏术语）；
+  - 玩家名保护前置到内存/磁盘缓存之前，自动绕过旧缓存误翻；补齐容器预取玩家头颅过滤、聊天 `/msg` 点击事件与发言人自动学习、Tab 玩家行与领域 BossBar 属格保护。
+- **起源领域（Origin Realms）专属术语语境升级（368 条专属词条）**：
+  - 统一世界观、NPC 与原创生物译名（`Cosmo 外观店 / 0R-Bit / 老獾 / 法布里克 / 套索匪徒 / 怨灵之肋 / 重力矿 / 滑翔云 / 文物博物馆 / 遗物 / 背饰 / 种植箱 / 尖塔 / 连签 / 本月最佳领域 / 炫彩 / 虹彩`），按服隔离不串味；
+  - 区分抽奖主题 `Crate`（补给箱，35 款主题箱与 UI 贴图完全对齐）与木箱/果蔬箱家具（`带框木箱 / 加固木箱 / 辣椒箱 / 玉米箱`）、商店 `Bundle`（礼包）与植物捆（`茎秆捆 / 干竹捆`）、武器 `Skin`（`繁花弓皮肤` 等）；
+  - 同步适配起源领域 `2026-12-12` 更新：洒水器/种植箱方块悬浮提示（`缺水 / 灌溉 7x7 区域 / 生长进度：/ 加满`）与 4 把新文物重锤（`日曜恩典重锤 / 高堡重锤 / 粗制重锤 / 导雷重锤 / 沉重核心`）；
+  - 根源修复 `Glossary.compose()` 用 `No / Old / On / Off` 等短 UI 词硬拼导致 `No Water → 否水`、`Old Bone → 旧版骨头` 的问题。
+- **乐谱作曲台（`DialogOverlay`）深度优化**：
+  - 作曲台改用严格白名单，完整保留架子鼓鼓件名（`Splash / Crash / Hi-Hat / F. Tom / R. Tom / Snare / Kick`）、音高与采样名原英文；
+  - 按上方控件标题自动区分 `Medium`：`音符长度` 下译 **`中`**（`短 / 中 / 长`），`速度` 下译 **`中速`**（`慢速 / 中速 / 快速`）；
+  - 支持动态标点按钮（`Confirm? → 确认？`、`Playing... → 播放中…`），并修正乐谱悬停提示（`Notes: #/# → 音符：#/#`、`# notes → # 个音符`、`Copy Notes → 复制音符`）。
+- **界面排版与本地 UI 汉化生成脚本同步**：
+  - 修复拍卖行「我的拍卖」弹窗标题居中对齐；
+  - `tools/build_ui_pack.py` 扩展至 188 张 2× 贴图（同步 `2026-12-12` 官方菜单格底色更新、修复商店顶栏居中与「传送点」统一，并移除 45 张内联小徽章贴图还原清晰原版像素标签）。
+
+### English
+**Highlights**
+- **Cross-Server Player Username Protection Overhaul (Origin Realms & Wynncraft)**:
+  - Skip and learn player-attached overhead `TextDisplay` / `ArmorStand` nametags (fixing `[PLAYER] LlamiLatte` and Wynncraft `[WC12]` player tags without affecting NPCs, mobs, or chat bubbles);
+  - Expanded `NameGuard` to scan loaded `mc.level.players()` entities and Tab display names (bridging Wynncraft's fake-UUID Tab grid), with instant refresh on player-count changes and zero-false-positive CamelCase handle detection;
+  - Checked player-name guards *before* memory/disk cache lookups so previously poisoned cache entries are bypassed automatically, plus player-head filtering in `prefetchContainer`, chat `/msg` `ClickEvent` & speaker learning, Tab player-row protection, and BossBar possessive owner learning.
+- **Origin Realms Dedicated Terminology & 2026-12-12 Content Sync (368 Curated Entries)**:
+  - Unified Origin Realms lore, NPC, mob, and gameplay terminology with strict per-server isolation from Wynncraft;
+  - Distinguished cosmetic Crates vs wooden/produce furniture crates, store Bundles vs plant bundles, and weapon Skins; aligned all 35 themed crate names;
+  - Added full support for newly enabled Sprinkler & Planter Box block tooltips (`No Water → 缺水`, `Waters a 7x7 area → 灌溉 7x7 区域`, `Growth:`, `refill`) and the new Artifact Maces (`Sun's Grace / Highblock / Crude / Conductor Mace`, `Heavy Core`);
+  - Fixed `Glossary.compose()` root cause that stitched short GUI words (`No`, `Old`, `On`, `Off`, etc.) into broken compounds like `No Water → 否水` and `Old Bone → 旧版骨头`.
+- **Music Sheet Composer (`DialogOverlay`) Fixes**:
+  - Switched composer PUA spans to a strict whitelist so drum-part labels (`Splash`, `Crash`, `Hi-Hat`, `F. Tom`, `R. Tom`, `Snare`, `Kick`), notes, and sample names stay crisp in English;
+  - Context-aware `Medium` translation (`中` under `Note Length` vs `中速` under `Tempo`) and dynamic punctuated button support (`Confirm? → 确认？`), plus fixed music-sheet tooltip terms (`Notes: #/#`, `# notes`, `Copy Notes`).
+- **UI Alignment & Local Companion Pack Generator (`tools/build_ui_pack.py`)**:
+  - Fixed centered title alignment on Auction House modals (`My Auctions`);
+  - Updated `tools/build_ui_pack.py` to 188 full-scale 2× textures synced with Origin Realms' `2026-12-12` opaque slot update, fixed topbar centering, unified `Homes → 传送点`, and removed 45 downscaled inline pixel-art badges so native English tags stay crisp.
+
+---
+
 ## v0.0.3-beta — 公开测试版 (Public Beta)
 
 ### 中文

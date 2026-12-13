@@ -41,6 +41,59 @@ public final class TermFix {
         ORIGIN_REALMS_TERMS.put("联动手势", "已关联动作");
         ORIGIN_REALMS_TERMS.put("你领地的访客", "你领域的访客");
         ORIGIN_REALMS_TERMS.put("黑獾箱子", "獾补给箱");
+        ORIGIN_REALMS_TERMS.put("神器博物馆", "文物博物馆");
+        ORIGIN_REALMS_TERMS.put("完成这件神器", "复原这件文物");
+        ORIGIN_REALMS_TERMS.put("修复为神器", "复原为文物");
+        ORIGIN_REALMS_TERMS.put("组装神器", "拼合文物");
+        ORIGIN_REALMS_TERMS.put("神器十分脆弱", "文物十分脆弱");
+        ORIGIN_REALMS_TERMS.put("神器升级", "遗物升级");
+        ORIGIN_REALMS_TERMS.put("牧马盗贼", "套索匪徒");
+        ORIGIN_REALMS_TERMS.put("牧马人", "套索匪徒");
+        ORIGIN_REALMS_TERMS.put("幽灵肋排", "怨灵之肋");
+        ORIGIN_REALMS_TERMS.put("幽灵之肋", "怨灵之肋");
+        ORIGIN_REALMS_TERMS.put("软糖甜心", "软糖史维特");
+        ORIGIN_REALMS_TERMS.put("闪亮软糖史莱姆", "闪亮软糖史维特");
+        ORIGIN_REALMS_TERMS.put("绵羊 puff", "蓬蓬羊");
+        ORIGIN_REALMS_TERMS.put("绵羊puff", "蓬蓬羊");
+        ORIGIN_REALMS_TERMS.put("帕拉云", "滑翔云");
+        ORIGIN_REALMS_TERMS.put("闪耀副云", "闪耀滑翔云");
+        ORIGIN_REALMS_TERMS.put("蔚蓝天云", "蔚蓝滑翔云");
+        ORIGIN_REALMS_TERMS.put("炫彩法术书炫彩代币", "虹彩法术书炫彩代币");
+        ORIGIN_REALMS_TERMS.put("炫彩蒸汽朋克飞艇炫彩代币", "虹彩蒸汽朋克飞艇炫彩代币");
+        ORIGIN_REALMS_TERMS.put("关于连击", "关于连签");
+        ORIGIN_REALMS_TERMS.put("轮换地图画作", "本月最佳领域地图画作");
+        ORIGIN_REALMS_TERMS.put("重力轮胎", "重力矿");
+        ORIGIN_REALMS_TERMS.put("重力石", "重力矿");
+        ORIGIN_REALMS_TERMS.put("引力石", "重力矿");
+        ORIGIN_REALMS_TERMS.put("重力岩", "重力矿");
+        ORIGIN_REALMS_TERMS.put("背部饰品", "背饰");
+        ORIGIN_REALMS_TERMS.put("背部挂饰", "背饰");
+        ORIGIN_REALMS_TERMS.put("背部外观", "背饰");
+        ORIGIN_REALMS_TERMS.put("种植盆", "种植箱");
+        ORIGIN_REALMS_TERMS.put("模组们", "管理员们");
+        ORIGIN_REALMS_TERMS.put("模组管理员", "管理员");
+        ORIGIN_REALMS_TERMS.put("mistral 法杖", "凛风法杖");
+        ORIGIN_REALMS_TERMS.put("mistral法杖", "凛风法杖");
+        ORIGIN_REALMS_TERMS.put("枯萎精华", "枯疫精华");
+        ORIGIN_REALMS_TERMS.put("枯萎生物群系", "枯疫生物群系");
+        ORIGIN_REALMS_TERMS.put("器官家具", "管风琴家具");
+        ORIGIN_REALMS_TERMS.put("村民器官", "村民管风琴");
+        ORIGIN_REALMS_TERMS.put("强制木质补给箱", "加固木箱");
+        ORIGIN_REALMS_TERMS.put("带框木制补给箱", "带框木箱");
+        ORIGIN_REALMS_TERMS.put("已关闭的木制补给箱", "封闭木箱");
+        ORIGIN_REALMS_TERMS.put("幽灵补给箱", "惊悚补给箱");
+        ORIGIN_REALMS_TERMS.put("幽灵斧外观", "惊悚斧皮肤");
+        ORIGIN_REALMS_TERMS.put("潜行套装", "茎秆捆");
+        ORIGIN_REALMS_TERMS.put("繁花蝴蝶结皮肤", "繁花弓皮肤");
+        ORIGIN_REALMS_TERMS.put("獾币区域", "老獾区域");
+        ORIGIN_REALMS_TERMS.put("獾币任务", "老獾任务");
+        ORIGIN_REALMS_TERMS.put("该捆绑包", "此礼包");
+        ORIGIN_REALMS_TERMS.put("使用锤矛", "使用重锤");
+        ORIGIN_REALMS_TERMS.put("否水", "缺水");
+        ORIGIN_REALMS_TERMS.put("水域 7x7", "灌溉 7x7");
+        ORIGIN_REALMS_TERMS.put("水域 5x5", "灌溉 5x5");
+        ORIGIN_REALMS_TERMS.put("水域 3x3", "灌溉 3x3");
+        ORIGIN_REALMS_TERMS.put("天塔", "尖塔");
 
         // 通用多人服会员等级名保留大写英文（Wynncraft 排除，因其 MYTHIC=神话品质、ELITE=精英怪）
         COMMON_RANK_TERMS.put("必须是精英", "必须是 ELITE");
@@ -170,7 +223,9 @@ public final class TermFix {
         for (int i = 0; i < n; i++) {
             char c = text.charAt(i);
             switch (c) {
-                case 'o', 'O', '或', '完', '炫', '皮', '生', '段', '宇', '联', '你', '黑' -> {
+                case 'o', 'O', 'm', 'M', '或', '完', '炫', '皮', '生', '段', '宇', '联', '你', '黑',
+                        '神', '修', '组', '牧', '幽', '软', '闪', '绵', '帕', '蔚', '关', '轮', '重', '背', '种', '模',
+                        '引', '枯', '器', '村', '强', '带', '已', '潜', '繁', '獾', '该', '使', '否', '水', '天' -> {
                     return true;
                 }
                 default -> {

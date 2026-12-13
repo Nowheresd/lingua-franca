@@ -11,10 +11,14 @@ import java.util.regex.Pattern;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.PlayerInfo;
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.network.chat.Component;
 
 /**
  * 玩家名保护：翻译前把已知玩家名换成 {{0}} 占位符，翻完再还原。
- * 名字来源：自己 + Tab 列表 + 配置里 protectedNames + 从拍卖/寄售等标签行学习到的名字。
+ * 名字来源：自己 + 世界内已加载玩家实体 + Tab 列表（含 Wynncraft 假 UUID 槽位的显示名）
+ * + 配置里 protectedNames + 聊天发言人/点击命令/拍卖标签/头颅名片学习到的名字
+ * + 驼峰/下划线/含数字玩家 ID 规则。
  */
 public final class NameGuard {
     private record NameSnapshot(List<String> names, List<String> lowerNames, Set<String> lowerSet) {
@@ -23,6 +27,8 @@ public final class NameGuard {
 
     private static volatile NameSnapshot snapshot = NameSnapshot.EMPTY;
     private static volatile long refreshedAt;
+    private static volatile int lastOnlineCount = -1;
+    private static volatile int lastWorldPlayerCount = -1;
 
     /** 从“卖家: xxx / 由 xxx 制作”这类行里学到的名字。 */
     private static final Set<String> LEARNED = ConcurrentHashMap.newKeySet();
@@ -81,20 +87,53 @@ public final class NameGuard {
     private static NameSnapshot currentSnapshot() {
         long now = System.currentTimeMillis();
         NameSnapshot cached = snapshot;
-        if (now - refreshedAt < 5000 && !cached.names().isEmpty()) {
+        Minecraft mc = null;
+        ClientPacketListener conn = null;
+        int onlineCount = -1;
+        int worldCount = -1;
+        try {
+            mc = Minecraft.getInstance();
+            conn = mc == null ? null : mc.getConnection();
+            if (conn != null) {
+                onlineCount = conn.getOnlinePlayers().size();
+            }
+            if (mc != null && mc.level != null) {
+                worldCount = mc.level.players().size();
+            }
+        } catch (Throwable ignored) {
+        }
+        boolean countsChanged = (onlineCount >= 0 && onlineCount != lastOnlineCount)
+                || (worldCount >= 0 && worldCount != lastWorldPlayerCount);
+        if (!countsChanged && now - refreshedAt < 1500 && !cached.names().isEmpty()) {
             return cached;
         }
         LinkedHashSet<String> set = new LinkedHashSet<>();
         try {
-            Minecraft mc = Minecraft.getInstance();
             if (mc != null && mc.player != null) {
-                set.add(mc.player.getGameProfile().name());
+                addRealProfileName(set, mc.player.getGameProfile().name());
             }
-            ClientPacketListener conn = mc == null ? null : mc.getConnection();
+            if (mc != null && mc.level != null) {
+                for (AbstractClientPlayer p : mc.level.players()) {
+                    if (p != null && p.getGameProfile() != null) {
+                        addRealProfileName(set, p.getGameProfile().name());
+                    }
+                }
+            }
             if (conn != null) {
                 for (PlayerInfo info : conn.getOnlinePlayers()) {
-                    if (info != null && info.getProfile() != null) {
-                        set.add(info.getProfile().name());
+                    if (info == null) {
+                        continue;
+                    }
+                    if (info.getProfile() != null) {
+                        addRealProfileName(set, info.getProfile().name());
+                    }
+                    // Wynncraft 的 Tab 列表常使用假 UUID/排序键作为 profile.name，真玩家名在 tabListDisplayName 里
+                    Component tabName = info.getTabListDisplayName();
+                    if (tabName != null) {
+                        String extracted = extractTabDisplayHandle(tabName.getString());
+                        if (extracted != null) {
+                            set.add(extracted);
+                        }
                     }
                 }
             }
@@ -132,7 +171,69 @@ public final class NameGuard {
                 Set.copyOf(lowerSet));
         snapshot = built;
         refreshedAt = now;
+        lastOnlineCount = onlineCount;
+        lastWorldPlayerCount = worldCount;
         return built;
+    }
+
+    /** 过滤 Wynncraft Tab 排序假名（如 !00001 / 000001）与普通菜单词，只收真实 MC 玩家 ID。 */
+    public static boolean isLikelyRealProfileName(String name) {
+        if (name == null) {
+            return false;
+        }
+        String t = name.trim();
+        if (t.length() < 3 || t.length() > 16 || !HANDLE_CHARS.matcher(t).matches()) {
+            return false;
+        }
+        boolean hasLetter = false;
+        for (int i = 0; i < t.length(); i++) {
+            char c = t.charAt(i);
+            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) {
+                hasLetter = true;
+                break;
+            }
+        }
+        return hasLetter && !isCommonNonNameWord(t);
+    }
+
+    private static void addRealProfileName(Set<String> out, String name) {
+        if (isLikelyRealProfileName(name)) {
+            out.add(name.trim());
+        }
+    }
+
+    private static String extractTabDisplayHandle(String raw) {
+        if (raw == null || raw.isEmpty()) {
+            return null;
+        }
+        String s = raw.indexOf('\u00a7') >= 0 ? net.minecraft.ChatFormatting.stripFormatting(raw) : raw;
+        if (s == null || s.isEmpty()) {
+            return null;
+        }
+        Matcher mRank = LEADING_RANK_HANDLE.matcher(s);
+        if (mRank.find()) {
+            String cand = mRank.group(1);
+            if (!isCommonNonNameWord(cand)) {
+                return cand;
+            }
+        }
+        // 去除前后 PUA 徽章图标后，若是单个带下划线/数字/驼峰的 ID（如 LlamiLatte、Sir_Goatking），直接提取
+        String stripped = LEADING_LABEL_PREFIX.matcher(s).replaceFirst("").trim();
+        int end = stripped.length();
+        while (end > 0) {
+            int cp = stripped.codePointBefore(end);
+            if (Character.isWhitespace(cp) || (cp >= 0xE000 && cp <= 0xF8FF) || cp >= 0xF0000
+                    || (cp >= 0xA000 && cp <= 0xD7FF) || cp == 0x200B || cp == 0x200C || cp == 0x200D) {
+                end -= Character.charCount(cp);
+            } else {
+                break;
+            }
+        }
+        if (end < 3 || end > 16) {
+            return null;
+        }
+        String core = stripped.substring(0, end);
+        return isLikelyHandle(core) ? core : null;
     }
 
     /**
@@ -150,8 +251,15 @@ public final class NameGuard {
             "^[\\s\\uE000-\\uF8FF\\uA000-\\uD7FF\\u200B-\\u200D•·▪▸►*-]*由\\s*(?:[\\uE000-\\uF8FF\\uA000-\\uD7FF\\u200B-\\u200D]+\\s*|\\[[A-Za-z0-9_+\\s-]{1,12}\\]\\s*)?([A-Za-z0-9_]{3,16})\\s*(?:制作|出售|打造|创建|编写|持有)\\s*$");
     private static final Pattern LEADING_LABEL_PREFIX = Pattern.compile(
             "^(?:[\\s\\uE000-\\uF8FF\\uA000-\\uD7FF\\u200B-\\u200D]+|\\[[A-Za-z0-9_+\\s-]{1,12}\\])+");
+    private static final Pattern LEADING_RANK_HANDLE = Pattern.compile(
+            "(?i)^[\\s\\uE000-\\uF8FF\\uA000-\\uD7FF\\u200B-\\u200D]*\\[(?:player|vip|pro|mvp|elite|ultra|mythic|hero|champion|media|youtube|yt|twitch|guide|helper|mod|staff|admin|owner|dev|builder|(?:wc|na|eu|as|oc)\\d+)\\+?\\]\\s+([A-Za-z0-9_]{3,16})(?=\\s|$|[:：])");
+    private static final Pattern POSSESSIVE_OWNER_HANDLE = Pattern.compile(
+            "(?i)^[\\s\\uE000-\\uF8FF\\uA000-\\uD7FF\\u200B-\\u200D]*([A-Za-z0-9_]{3,16})['\\u2019]s\\s+(?:realm|island|home|plot|shop|world|guild|party)\\b");
     private static final Pattern FIRST_HANDLE_TOKEN = Pattern.compile("^([A-Za-z0-9_]{3,16})(.*)$");
     private static final Pattern LOWER_PROSE_WORD = Pattern.compile("^[a-z]{2,16}$");
+    private static final Set<String> CAMEL_TRANSLATABLE_EXCEPTIONS = Set.of(
+            "skyblock", "bedwars", "skywars", "oneblock", "minecraft", "wynncraft", "originrealms", "overworld"
+    );
 
     private static final Set<String> COMMON_NON_NAME_WORDS = Set.of(
             "settings", "setting", "toggle", "toggles", "toggleable", "options", "option",
@@ -257,6 +365,20 @@ public final class NameGuard {
                 out.add(h);
             }
         }
+        Matcher mRank = LEADING_RANK_HANDLE.matcher(line);
+        if (mRank.find()) {
+            String h = mRank.group(1);
+            if (!isCommonNonNameWord(h)) {
+                out.add(h);
+            }
+        }
+        Matcher mPoss = POSSESSIVE_OWNER_HANDLE.matcher(line);
+        if (mPoss.find()) {
+            String h = mPoss.group(1);
+            if (!isCommonNonNameWord(h)) {
+                out.add(h);
+            }
+        }
         if (!out.isEmpty()) {
             if (LEARNED.size() > 4096) {
                 LEARNED.clear();
@@ -271,6 +393,107 @@ public final class NameGuard {
     private static final Pattern NON_ASCII_LETTER = Pattern.compile("[^A-Za-z]");
     private static final Pattern HANDLE_CHARS = Pattern.compile("[A-Za-z0-9_]+");
     private static final Pattern WHITESPACE = Pattern.compile("\\s+");
+
+    /** 大小写无关地检查某词是否在当前行的保护集合内。 */
+    public static boolean isProtectedToken(Set<String> protect, String token) {
+        if (protect == null || protect.isEmpty() || token == null || token.isEmpty()) {
+            return false;
+        }
+        if (protect.contains(token)) {
+            return true;
+        }
+        for (String p : protect) {
+            if (p != null && p.equalsIgnoreCase(token)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * 驼峰式玩家 ID 识别（如 {@code LlamiLatte}、{@code SoapyNebula}、{@code ButterFries}、{@code ASuitedTotem}、{@code darkWolf}）：
+     * 正常英文词汇与 MC 术语几乎不出现词内小写接大写，同时排除 CapsLock 误按（如 {@code hEllo} / {@code wHat}）。
+     */
+    public static boolean isCamelCaseHandle(String tok) {
+        if (tok == null) {
+            return false;
+        }
+        int len = tok.length();
+        if (len < 4 || len > 16) {
+            return false;
+        }
+        char first = tok.charAt(0);
+        boolean startsUpper = first >= 'A' && first <= 'Z';
+        boolean startsLower = first >= 'a' && first <= 'z';
+        if (!startsUpper && !startsLower) {
+            return false;
+        }
+        int upperCount = startsUpper ? 1 : 0;
+        int lowerRun = startsLower ? 1 : 0;
+        boolean hasLowerToUpper = false;
+        boolean hasMultiLowerToUpper = false;
+        for (int i = 1; i < len; i++) {
+            char c = tok.charAt(i);
+            if (c >= 'A' && c <= 'Z') {
+                upperCount++;
+                if (lowerRun >= 1) {
+                    hasLowerToUpper = true;
+                    if (lowerRun >= 2) {
+                        hasMultiLowerToUpper = true;
+                    }
+                }
+                lowerRun = 0;
+            } else if (c >= 'a' && c <= 'z') {
+                lowerRun++;
+            } else if (c >= '0' && c <= '9' || c == '_') {
+                lowerRun = 0;
+            } else {
+                return false;
+            }
+        }
+        if (!hasLowerToUpper) {
+            return false;
+        }
+        if (startsLower && !hasMultiLowerToUpper && upperCount < 2) {
+            return false; // 避免误伤 hEllo / wHat / tHanks 这类单次大小写误按
+        }
+        String low = tok.toLowerCase(Locale.ROOT);
+        return !CAMEL_TRANSLATABLE_EXCEPTIONS.contains(low) && !isCommonNonNameWord(low);
+    }
+
+    /** 判断单个 token 是否具有明显玩家 ID 形态（含下划线、字母+数字混合、或驼峰拼合）。 */
+    public static boolean isLikelyHandle(String tok) {
+        if (tok == null) {
+            return false;
+        }
+        int len = tok.length();
+        if (len < 3 || len > 16 || !HANDLE_CHARS.matcher(tok).matches()) {
+            return false;
+        }
+        boolean hasUnderscore = tok.indexOf('_') >= 0;
+        boolean hasLetter = false;
+        boolean hasDigit = false;
+        for (int i = 0; i < len; i++) {
+            char c = tok.charAt(i);
+            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) {
+                hasLetter = true;
+            } else if (c >= '0' && c <= '9') {
+                hasDigit = true;
+            }
+        }
+        if (!hasLetter) {
+            return false;
+        }
+        if (hasUnderscore) {
+            return true;
+        }
+        char first = tok.charAt(0);
+        boolean startsWithLetter = (first >= 'A' && first <= 'Z') || (first >= 'a' && first <= 'z');
+        if (startsWithLetter && len >= 4 && hasDigit && !GAME_CODE_TOKEN.matcher(tok).matches()) {
+            return true;
+        }
+        return isCamelCaseHandle(tok);
+    }
 
     /** 主动学习一个玩家名（如离线好友头颅），立即刷新 knownNames 缓存。 */
     public static boolean learn(String name) {
@@ -634,26 +857,8 @@ public final class NameGuard {
         int last = 0;
         while (m.find()) {
             String tok = m.group(1);
-            boolean hasUnderscore = tok.indexOf('_') >= 0;
-            boolean hasLetter = false;
-            boolean hasDigit = false;
-            for (int i = 0; i < tok.length(); i++) {
-                char c = tok.charAt(i);
-                if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z')) {
-                    hasLetter = true;
-                } else if (c >= '0' && c <= '9') {
-                    hasDigit = true;
-                }
-            }
-            if (!hasLetter) {
+            if (!isLikelyHandle(tok)) {
                 continue;
-            }
-            if (!hasUnderscore) {
-                char first = tok.charAt(0);
-                boolean startsWithLetter = (first >= 'A' && first <= 'Z') || (first >= 'a' && first <= 'z');
-                if (!startsWithLetter || tok.length() < 4 || !hasDigit || GAME_CODE_TOKEN.matcher(tok).matches()) {
-                    continue;
-                }
             }
             int start = m.start(1);
             int end = m.end(1);

@@ -9,10 +9,15 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 /** 本地术语表：英文 -> 中文，最长短语优先（线程安全，支持后台热重载）。 */
 public final class Glossary {
+    /** 仅适合整串精确匹配的短 UI/状态词，禁止在 compose() 中拆词硬拼（避免 No Water → 否水、Old Bone → 旧版骨头）。 */
+    private static final Set<String> COMPOSE_SKIP_WORDS = Set.of(
+            "no", "yes", "ok", "on", "off", "up", "old", "all", "afk"
+    );
     public record Composition(String text, double coverage) {
     }
 
@@ -110,7 +115,11 @@ public final class Glossary {
                     if (end < lenTotal && Character.isLetterOrDigit(s.charAt(end))) {
                         continue;
                     }
-                    String zh = map.get(lower.substring(i, end));
+                    String candidate = lower.substring(i, end);
+                    if (COMPOSE_SKIP_WORDS.contains(candidate)) {
+                        continue;
+                    }
+                    String zh = map.get(candidate);
                     if (zh != null) {
                         best = zh;
                         bestLen = len;

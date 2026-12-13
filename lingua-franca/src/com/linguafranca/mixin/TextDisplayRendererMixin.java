@@ -31,7 +31,9 @@ public abstract class TextDisplayRendererMixin {
         }
         try {
             Component current = state.textRenderState.text();
-            if (current == null || DialogueFonts.isLayoutLockedHudFont(current)) {
+            if (current == null
+                    || DialogueFonts.isLayoutLockedHudFont(current)
+                    || TextTranslator.shouldSkipEntityNametag(entity, current)) {
                 return;
             }
             Component zh = TextTranslator.safeWorld(current);

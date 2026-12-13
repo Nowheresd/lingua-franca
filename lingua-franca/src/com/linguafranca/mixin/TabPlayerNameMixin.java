@@ -25,7 +25,9 @@ public abstract class TabPlayerNameMixin {
             return;
         }
         Component original = cir.getReturnValue();
-        if (original == null || DialogueFonts.isLayoutLockedHudFont(original)) {
+        if (original == null
+                || DialogueFonts.isLayoutLockedHudFont(original)
+                || TextTranslator.shouldSkipTabEntry((PlayerInfo) (Object) this, original)) {
             return;
         }
         Component translated = TextTranslator.safeHud(original);

@@ -25,7 +25,8 @@ public final class TextTranslator {
     private static final java.util.concurrent.atomic.AtomicBoolean CHAT_FLUSHER = new java.util.concurrent.atomic.AtomicBoolean();
     private static final java.util.regex.Pattern NAME_TOKEN = java.util.regex.Pattern.compile("[A-Za-z0-9_]{3,16}");
     private static final java.util.regex.Pattern DIGIT = java.util.regex.Pattern.compile("\\d");
-    private static final java.util.regex.Pattern RANK_NAME = java.util.regex.Pattern.compile("^\\[[A-Za-z0-9]{2,12}\\]\\s+[A-Za-z0-9_]{2,16}$");
+    private static final java.util.regex.Pattern RANK_NAME = java.util.regex.Pattern.compile(
+            "^\\[[A-Za-z0-9_+\u2605\u2606\u2726-]{1,14}\\]\\s+[A-Za-z0-9_]{3,16}$");
     private static final java.util.concurrent.ConcurrentHashMap<String, String> HIT = new java.util.concurrent.ConcurrentHashMap<>();
     private static final java.util.concurrent.ConcurrentHashMap<String, String> DIALOGUE_TAGGED_HIT = new java.util.concurrent.ConcurrentHashMap<>();
     private static final java.util.Set<String> SKIP = java.util.concurrent.ConcurrentHashMap.newKeySet();
@@ -33,7 +34,9 @@ public final class TextTranslator {
     private static final java.util.regex.Pattern DIALOGUE_COLOR_TAG = java.util.regex.Pattern.compile("</?c\\d+>");
 
     private static final java.util.regex.Pattern SPEAKER = java.util.regex.Pattern.compile(
-            "^(?:(?:WC|NA|EU|AS|OC)\\d+\\s+)?(?:\\d{1,3}\\s+)?([A-Za-z0-9_]{2,16})\\s*[:：]\\s*(.+)$");
+            "^(?:\\[[A-Za-z0-9_+\u2605\u2606\u2726-]{1,14}\\]\\s+)?(?:(?:WC|NA|EU|AS|OC)\\d+\\s+)?(?:\\d{1,3}\\s+)?([A-Za-z0-9_]{3,16})\\s*[:：]\\s*(.+)$");
+    private static final java.util.regex.Pattern CHAT_CMD_PLAYER_ARG = java.util.regex.Pattern.compile(
+            "(?i)^/(?:msg|tell|w|whisper|pm|dm|profile|stats|tpa|tpahere|trade|realm\\s+visit|party\\s+invite|friend\\s+add)\\s+([A-Za-z0-9_]{3,16})(?:\\s|$)");
     private static final java.util.regex.Pattern SINGLE_LINE_SPEAKER_HEAD = java.util.regex.Pattern.compile(
             "^(?:\\[[A-Za-z0-9_+\\s-]{1,12}\\]\\s+)?([A-Za-z0-9_]{3,16})$");
     private static final java.util.regex.Pattern WORLD_PLAYER_TAG = java.util.regex.Pattern.compile(
@@ -140,7 +143,7 @@ public final class TextTranslator {
     }
 
     private static final java.util.regex.Pattern LEADING_ASCII_RANK_TAG = java.util.regex.Pattern.compile(
-            "(?i)^\\[(?:player|vip|pro|mvp|elite|ultra|mythic|media|youtube|yt|twitch|staff|helper|mod|admin|owner|dev|builder)\\+?]\\s+");
+            "(?i)^\\[(?:player|vip|pro|mvp|elite|ultra|mythic|hero|champion|media|youtube|yt|twitch|guide|staff|helper|mod|admin|owner|dev|builder|(?:wc|na|eu|as|oc)\\d+)\\+?]\\s+");
 
     private static final Set<String> NON_PLAYER_HEAD_WORDS = Set.of(
             "rank", "ranks", "tier", "level", "badge", "badges",
@@ -176,7 +179,7 @@ public final class TextTranslator {
             "\u89e3\u9664\u5c01\u7981"
     };
 
-    private record ExtractedHandle(String token, boolean hasBadge) {
+    private record ExtractedHandle(String token, boolean hasBadge, boolean hasAsciiRankTag) {
     }
 
     private static boolean isServerBadgeGlyph(int cp) {
@@ -253,15 +256,17 @@ public final class TextTranslator {
             return null;
         }
         String core = raw.substring(start, end);
+        boolean hasAsciiRankTag = false;
         java.util.regex.Matcher tagMatcher = LEADING_ASCII_RANK_TAG.matcher(core);
         if (tagMatcher.find()) {
             hasBadge = true;
+            hasAsciiRankTag = true;
             core = core.substring(tagMatcher.end()).trim();
         }
         if (core.length() < 3 || core.length() > 16 || !NAME_TOKEN.matcher(core).matches()) {
             return null;
         }
-        return new ExtractedHandle(core, hasBadge);
+        return new ExtractedHandle(core, hasBadge, hasAsciiRankTag);
     }
 
     static boolean learnPlayerName(String name) {
@@ -269,6 +274,195 @@ public final class TextTranslator {
             String t = name.trim();
             HIT.remove(t);
             HIT.remove(t.toLowerCase(java.util.Locale.ROOT));
+            if (!HIT.isEmpty()) {
+                HIT.keySet().removeIf(k -> containsWholeWordIgnoreCase(k, t));
+            }
+            RESULTS.clear();
+            SEQ_CACHE.clear();
+            return true;
+        }
+        return false;
+    }
+
+    /** 见到真实玩家实体时立刻学入 NameGuard（消除 5 秒刷新窗口与 Wynncraft 假 Tab UUID 盲区）。 */
+    public static void learnPlayerEntity(net.minecraft.world.entity.player.Player player) {
+        if (player == null) {
+            return;
+        }
+        try {
+            if (player.getGameProfile() != null) {
+                String name = player.getGameProfile().name();
+                if (NameGuard.isLikelyRealProfileName(name)) {
+                    learnPlayerName(name);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * 判断世界内实体名牌 / TextDisplay 是否属于玩家头顶名牌（覆盖 Origin Realms 与 Wynncraft）：
+     * <ol>
+     *   <li>骑乘在 {@code Player} 上的 TextDisplay / ArmorStand（如 Origin Realms {@code [PLAYER] LlamiLatte}、
+     *       Wynncraft {@code [TAG] PlayerName}）直接学习玩家名并跳过翻译；</li>
+     *   <li>紧贴已加载玩家头顶悬浮的非骑乘全息名牌，若含该玩家名或为单行玩家标牌也直接学习并跳过；</li>
+     *   <li>独立出现的明确玩家标牌（ASCII 会员/世界号前缀、已知玩家名、或驼峰/下划线/含数字 ID）同样保护，
+     *       同时确保普通 NPC/怪物名牌（如 {@code Badger}、{@code Zombie LV 17}）不受影响。</li>
+     * </ol>
+     */
+    public static boolean shouldSkipEntityNametag(net.minecraft.world.entity.Entity entity, Component tag) {
+        if (tag == null) {
+            return false;
+        }
+        String attachedPlayer = null;
+        boolean ridingPlayer = false;
+        if (entity != null) {
+            try {
+                net.minecraft.world.entity.Entity v = entity.getVehicle();
+                for (int hop = 0; hop < 4 && v != null; hop++) {
+                    if (v instanceof net.minecraft.world.entity.player.Player p) {
+                        ridingPlayer = true;
+                        if (p.getGameProfile() != null && NameGuard.isLikelyRealProfileName(p.getGameProfile().name())) {
+                            attachedPlayer = p.getGameProfile().name().trim();
+                            learnPlayerName(attachedPlayer);
+                        }
+                        break;
+                    }
+                    v = v.getVehicle();
+                }
+                if (!ridingPlayer && (entity instanceof net.minecraft.world.entity.Display.TextDisplay
+                        || entity instanceof net.minecraft.world.entity.decoration.ArmorStand)) {
+                    Minecraft mc = Minecraft.getInstance();
+                    if (mc != null && mc.level != null) {
+                        double ex = entity.getX();
+                        double ey = entity.getY();
+                        double ez = entity.getZ();
+                        for (net.minecraft.client.player.AbstractClientPlayer p : mc.level.players()) {
+                            if (p == null) {
+                                continue;
+                            }
+                            double dx = Math.abs(ex - p.getX());
+                            double dz = Math.abs(ez - p.getZ());
+                            double dy = ey - p.getY();
+                            if (dx <= 0.75 && dz <= 0.75 && dy >= -0.3 && dy <= 3.3) {
+                                if (p.getGameProfile() != null && NameGuard.isLikelyRealProfileName(p.getGameProfile().name())) {
+                                    attachedPlayer = p.getGameProfile().name().trim();
+                                    learnPlayerName(attachedPlayer);
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+        return shouldSkipNametagText(tag, attachedPlayer, ridingPlayer);
+    }
+
+    static boolean shouldSkipNametagText(Component tag, String attachedPlayer, boolean ridingPlayer) {
+        if (tag == null) {
+            return false;
+        }
+        String raw = tag.getString();
+        if (raw == null || raw.isBlank()) {
+            return false;
+        }
+        if (raw.indexOf('\u00a7') >= 0) {
+            raw = net.minecraft.ChatFormatting.stripFormatting(raw);
+            if (raw == null || raw.isBlank()) {
+                return false;
+            }
+        }
+        if (attachedPlayer != null && !attachedPlayer.isEmpty()) {
+            learnPlayerName(attachedPlayer);
+            if (containsWholeWordIgnoreCase(raw, attachedPlayer)) {
+                return true;
+            }
+        }
+        if (raw.indexOf('\n') < 0) {
+            ExtractedHandle handle = extractSingleUsernameToken(tag);
+            if (handle != null) {
+                String tok = handle.token();
+                String low = tok.toLowerCase(java.util.Locale.ROOT);
+                if (!NON_PLAYER_HEAD_WORDS.contains(low)) {
+                    if (ridingPlayer || handle.hasAsciiRankTag()
+                            || NameGuard.isKnownName(tok)
+                            || NameGuard.isLikelyHandle(tok)) {
+                        learnPlayerName(tok);
+                        return true;
+                    }
+                }
+            }
+            if (ridingPlayer) {
+                // 骑在玩家头顶的短名牌（例如带公会标签/状态徽章的昵称）不翻，长句聊天气泡照常翻译
+                String cleaned = Normalizer.clean(raw).trim();
+                if (!cleaned.isEmpty() && cleaned.length() <= 24 && cleaned.indexOf(' ') < 0) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        // 多行 TextDisplay：若挂在玩家头上且任意一行包含玩家名或玩家名牌行，先把其中玩家 ID 学入并视情况跳过
+        String[] lines = raw.split("\n", -1);
+        int nonBlank = 0;
+        boolean hasPlayerLine = false;
+        for (String line : lines) {
+            String trimmed = Normalizer.clean(line).trim();
+            if (trimmed.isEmpty()) {
+                continue;
+            }
+            nonBlank++;
+            if (attachedPlayer != null && containsWholeWordIgnoreCase(trimmed, attachedPlayer)) {
+                hasPlayerLine = true;
+            }
+            ExtractedHandle lineHandle = extractSingleUsernameToken(Component.literal(line));
+            if (lineHandle != null && !NON_PLAYER_HEAD_WORDS.contains(lineHandle.token().toLowerCase(java.util.Locale.ROOT))) {
+                if (ridingPlayer || lineHandle.hasAsciiRankTag()
+                        || NameGuard.isKnownName(lineHandle.token())
+                        || NameGuard.isLikelyHandle(lineHandle.token())) {
+                    learnPlayerName(lineHandle.token());
+                    hasPlayerLine = true;
+                }
+            }
+        }
+        return ridingPlayer && hasPlayerLine && nonBlank <= 3;
+    }
+
+    /** 判断 Tab 列表条目是否为玩家名行：学入真实玩家 ID 并原样保留，不翻译玩家用户名。 */
+    public static boolean shouldSkipTabEntry(net.minecraft.client.multiplayer.PlayerInfo info, Component displayName) {
+        String profileName = null;
+        if (info != null && info.getProfile() != null) {
+            profileName = info.getProfile().name();
+        }
+        return shouldSkipTabText(profileName, displayName);
+    }
+
+    static boolean shouldSkipTabText(String profileName, Component displayName) {
+        String realProfile = NameGuard.isLikelyRealProfileName(profileName) ? profileName.trim() : null;
+        if (realProfile != null) {
+            learnPlayerName(realProfile);
+        }
+        if (displayName == null) {
+            return false;
+        }
+        ExtractedHandle handle = extractSingleUsernameToken(displayName);
+        if (handle == null) {
+            if (realProfile != null) {
+                String plain = Normalizer.clean(displayName.getString()).trim();
+                if (!plain.isEmpty() && plain.length() <= 32 && containsWholeWordIgnoreCase(plain, realProfile)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+        String tok = handle.token();
+        if (realProfile != null && realProfile.equalsIgnoreCase(tok)) {
+            return true;
+        }
+        if (!NON_PLAYER_HEAD_WORDS.contains(tok.toLowerCase(java.util.Locale.ROOT))
+                && (handle.hasAsciiRankTag() || NameGuard.isKnownName(tok) || NameGuard.isLikelyHandle(tok))) {
+            learnPlayerName(tok);
             return true;
         }
         return false;
@@ -1990,9 +2184,8 @@ public final class TextTranslator {
                 continue;
             }
             if (NameGuard.isOnlyName(cleaned)
-                    || RANK_NAME.matcher(cleaned).matches()
-                    || (NAME_TOKEN.matcher(cleaned).matches()
-                    && (cleaned.indexOf('_') >= 0 || DIGIT.matcher(cleaned).find()))) {
+                    || NameGuard.isLikelyHandle(cleaned)
+                    || RANK_NAME.matcher(cleaned).matches()) {
                 continue;
             }
             if (HIT.containsKey(cleaned) || SKIP.contains(cleaned)) {
@@ -2187,7 +2380,10 @@ public final class TextTranslator {
                 String piece = run.substring(k, j);
                 if (ascii) {
                     String trimmedPiece = piece.trim();
-                    if (!trimmedPiece.isEmpty() && (protect.contains(trimmedPiece) || NameGuard.isKnownName(trimmedPiece))) {
+                    if (!trimmedPiece.isEmpty()
+                            && (NameGuard.isProtectedToken(protect, trimmedPiece)
+                            || NameGuard.isKnownName(trimmedPiece)
+                            || NameGuard.isLikelyHandle(trimmedPiece))) {
                         parts.add(net.minecraft.util.FormattedCharSequence.forward(piece, style));
                         k = j;
                         continue;
@@ -2978,6 +3174,16 @@ public final class TextTranslator {
         if (source.isBlank()) {
             return null;
         }
+        String trimmed = source.trim();
+        // 玩家名/保护词/ID 形态必须在查 HIT 内存缓存之前拦截，彻底避免旧缓存里的误翻（如 LlamiLatte → 羊驼拿铁）复活
+        if (!Boolean.TRUE.equals(EXPLICIT.get())) {
+            if (NameGuard.isProtectedToken(protect, trimmed)
+                    || NameGuard.isOnlyName(trimmed)
+                    || NameGuard.isLikelyHandle(trimmed)
+                    || (trimmed.charAt(0) == '[' && RANK_NAME.matcher(trimmed).matches())) {
+                return null;
+            }
+        }
         String memo = HIT.get(source);
         if (memo != null) {
             return memo;
@@ -2988,7 +3194,6 @@ public final class TextTranslator {
         if (e == null || !Normalizer.hasLatinLetter(source)) {
             return null;
         }
-        String trimmed = source.trim();
         // 单/双字母 token（罗盘 S/NW、单位 m、快捷键）绝对不要翻
         if (trimmed.length() <= 2) {
             if (SKIP.size() < 40000) {
@@ -3014,12 +3219,8 @@ public final class TextTranslator {
             }
             return null;
         }
-        if (!Boolean.TRUE.equals(EXPLICIT.get()) && NameGuard.isOnlyName(source)
-                || (NAME_TOKEN.matcher(trimmed).matches() && (trimmed.indexOf('_') >= 0 || DIGIT.matcher(trimmed).find()))
-                || RANK_NAME.matcher(trimmed).matches()
-                || Normalizer.isMostlyCjk(source)
-                || looksLikeCommandOrUrl(source)
-                || (protect != null && protect.contains(trimmed))) {
+        if (Normalizer.isMostlyCjk(source)
+                || looksLikeCommandOrUrl(source)) {
             if (SKIP.size() < 40000) {
                 SKIP.add(source);
             }
@@ -3054,13 +3255,20 @@ public final class TextTranslator {
         if (raw == null || raw.isBlank() || looksLikeCommandOrUrl(raw)) {
             return;
         }
-        NameGuard.Masked masked = NameGuard.mask(raw);
+        String cleaned = Normalizer.clean(raw).trim();
+        if (cleaned.length() <= 2
+                || NameGuard.isOnlyName(cleaned)
+                || NameGuard.isLikelyHandle(cleaned)
+                || (cleaned.charAt(0) == '[' && RANK_NAME.matcher(cleaned).matches())) {
+            return;
+        }
+        NameGuard.Masked masked = NameGuard.mask(cleaned);
         if (!NameGuard.isOnlyPlaceholders(masked.text())) {
             batch.add(masked.text());
         }
     }
 
-    /** 打开容器时预取整屏物品的文本，鼠标移过去时基本已经翻好。 */
+    /** 打开容器时预取整屏物品的文本，鼠标移过去时基本已经翻好；同时先学习玩家头颅/名片，绝不把离线好友名送去机翻。 */
     public static void prefetchContainer(net.minecraft.world.inventory.AbstractContainerMenu menu) {
         LinguaConfig cfg = config;
         TranslationEngine e = engine;
@@ -3076,13 +3284,40 @@ public final class TextTranslator {
                 if (stack == null || stack.isEmpty()) {
                     continue;
                 }
-                addPrefetchCandidate(batch, stack.getHoverName().getString());
-                try {
-                    for (Component line : stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.EMPTY,
-                            player, net.minecraft.world.item.TooltipFlag.NORMAL)) {
-                        addPrefetchCandidate(batch, line.getString());
+                Component hoverName = stack.getHoverName();
+                boolean isPlayerHead = stack.is(net.minecraft.world.item.Items.PLAYER_HEAD);
+                String profileName = null;
+                if (isPlayerHead) {
+                    net.minecraft.world.item.component.ResolvableProfile profile =
+                            stack.get(net.minecraft.core.component.DataComponents.PROFILE);
+                    if (profile != null) {
+                        profileName = profile.name().orElse(null);
+                        if (profileName == null && profile.partialProfile() != null) {
+                            profileName = profile.partialProfile().name();
+                        }
                     }
+                }
+                boolean skipTitle = shouldSkipPlayerHeadName(isPlayerHead, profileName, hoverName);
+                java.util.List<Component> tooltipLines = null;
+                try {
+                    tooltipLines = stack.getTooltipLines(net.minecraft.world.item.Item.TooltipContext.EMPTY,
+                            player, net.minecraft.world.item.TooltipFlag.NORMAL);
+                    learnPlayerCardFromTooltip(tooltipLines);
                 } catch (Throwable ignored) {
+                }
+                if (!skipTitle && hoverName != null) {
+                    addPrefetchCandidate(batch, hoverName.getString());
+                }
+                if (tooltipLines != null) {
+                    for (int li = 0; li < tooltipLines.size(); li++) {
+                        if (li == 0 && skipTitle) {
+                            continue;
+                        }
+                        Component line = tooltipLines.get(li);
+                        if (line != null) {
+                            addPrefetchCandidate(batch, line.getString());
+                        }
+                    }
                 }
             }
         } finally {
@@ -3098,9 +3333,11 @@ public final class TextTranslator {
     public static void onChat(ChatComponent target, Component message) {
         LinguaConfig cfg = config;
         TranslationEngine e = engine;
-        if (reposting || cfg == null || e == null || !cfg.enabled || !cfg.translateChat || message == null) {
+        if (reposting || cfg == null || !cfg.enabled || message == null) {
             return;
         }
+        // 即使关闭聊天翻译，也从聊天组件的 ClickEvent 与发言人里学习玩家名，保护头顶名牌/拍卖行/菜单
+        learnPlayersFromClickEvents(message);
         // 服务器常把换行写成字面量 "\n"，前面还夹着画头像用的生僻字，先拆行再逐行清洗
         StringBuilder plain = new StringBuilder();
         appendWithoutButtons(message, plain);
@@ -3114,6 +3351,17 @@ public final class TextTranslator {
         }
         ChatSplit split = parseChatSpeakerAndBody(lines);
         String speaker = split.speaker();
+        if (speaker != null && !speaker.isBlank()) {
+            ExtractedHandle sh = extractSingleUsernameToken(Component.literal(speaker));
+            if (sh != null && !NON_SPEAKER_LABELS.contains(sh.token().toLowerCase(java.util.Locale.ROOT))) {
+                learnPlayerName(sh.token());
+            } else {
+                learnPlayerName(speaker);
+            }
+        }
+        if (e == null || !cfg.translateChat) {
+            return;
+        }
         String body = split.body();
         for (int i = 0; i < 3; i++) {
             String trimmed = TRAILING_UI.matcher(body).replaceAll("").trim();
@@ -3155,6 +3403,37 @@ public final class TextTranslator {
         }
         if (CHAT_QUEUE.size() < 64) {
             CHAT_QUEUE.add(new PendingChat(target, raw, NameGuard.mask(raw), speaker));
+        }
+    }
+
+    /** 遍历聊天组件中的点击事件（如 /msg <Name>、/profile <Name>），精准学习跨服/跨线发言玩家的真实 ID。 */
+    static void learnPlayersFromClickEvents(Component message) {
+        if (message == null) {
+            return;
+        }
+        try {
+            message.visitUnbounded((style, part) -> {
+                if (style != null && style.getClickEvent() != null) {
+                    net.minecraft.network.chat.ClickEvent ev = style.getClickEvent();
+                    String cmd = null;
+                    if (ev instanceof net.minecraft.network.chat.ClickEvent.SuggestCommand sc) {
+                        cmd = sc.command();
+                    } else if (ev instanceof net.minecraft.network.chat.ClickEvent.RunCommand rc) {
+                        cmd = rc.command();
+                    }
+                    if (cmd != null && !cmd.isEmpty()) {
+                        java.util.regex.Matcher m = CHAT_CMD_PLAYER_ARG.matcher(cmd.trim());
+                        if (m.find()) {
+                            String cand = m.group(1);
+                            if (NameGuard.isLikelyRealProfileName(cand)) {
+                                learnPlayerName(cand);
+                            }
+                        }
+                    }
+                }
+                return java.util.Optional.empty();
+            }, net.minecraft.network.chat.Style.EMPTY);
+        } catch (Throwable ignored) {
         }
     }
 

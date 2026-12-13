@@ -38,7 +38,7 @@ DEFAULT_ICON_SRC = Path(__file__).resolve().parent.parent / "docs" / "brand" / "
 
 PACK_MCMETA = {
     "pack": {
-        "description": "§aLingua Franca §7· 起源领域 UI 汉化\n§82x 高清界面贴图 (v0.0.3-beta)",
+        "description": "§aLingua Franca §7· 起源领域 UI 汉化\n§82x 高清界面贴图 (v0.0.4-beta)",
         "min_format": [75, 0],
         "max_format": [199, 99],
     }
@@ -148,13 +148,22 @@ class EraseRule:
 
 
 @dataclass(frozen=True)
+class RectRule:
+    """Fill a 1x pixel rectangle (optionally with 1px rounded corners) after erases."""
+
+    box: Box
+    fill: RGBA
+    rounded: bool = False
+
+
+@dataclass(frozen=True)
 class LabelRule:
     """Render crisp 1-bit Chinese text onto the upscaled image."""
 
     text: str
     box_1x: Box
     color: RGBA
-    align: str = "center"  # "center" | "left"
+    align: str = "center"  # "center" | "left" | "right"
     valign: str = "center"  # "center" | "top"
     offset_2x: Tuple[int, int] = (0, 0)
     outline_color: Optional[RGBA] = None
@@ -164,6 +173,7 @@ class LabelRule:
     shadow_offset_2x: Tuple[int, int] = (2, 2)
     letter_spacing_2x: int = 2
     bold_2x: bool = False
+    glyph_scale: int = 1
     divider_y_1x: Optional[int] = None
     divider_end_x_1x: Optional[int] = None
     divider_color: Optional[RGBA] = None
@@ -175,9 +185,12 @@ class TexturePatch:
     source: str
     scale: int = 2
     erases: Tuple[EraseRule, ...] = field(default_factory=tuple)
+    rects: Tuple[RectRule, ...] = field(default_factory=tuple)
     labels: Tuple[LabelRule, ...] = field(default_factory=tuple)
     preview_name: str = ""
     preview_crop_1x: Box = (0, 12, 176, 172)
+    preserve_bbox_anchors: bool = False
+    check_bbox: bool = True
 
 
 RulePair = Tuple[List[EraseRule], List[LabelRule]]
@@ -207,8 +220,12 @@ def menu_patch(
 def asset_patch(
     source: str,
     *items: RulePair,
+    rects: Sequence[RectRule] = (),
     preview_crop_1x: Box = (0, 0, 176, 128),
     preview_name: str = "",
+    scale: int = 2,
+    preserve_bbox_anchors: bool = False,
+    check_bbox: bool = True,
 ) -> TexturePatch:
     erases: List[EraseRule] = []
     labels: List[LabelRule] = []
@@ -218,10 +235,169 @@ def asset_patch(
     pname = preview_name or source.split("textures/")[-1].replace("/", "_").replace(".png", "")
     return TexturePatch(
         source=source,
+        scale=scale,
         erases=tuple(erases),
+        rects=tuple(rects),
         labels=tuple(labels),
         preview_name=pname,
         preview_crop_1x=preview_crop_1x,
+        preserve_bbox_anchors=preserve_bbox_anchors,
+        check_bbox=check_bbox,
+    )
+
+
+def custom_ui_patch(
+    rel: str,
+    *items: RulePair,
+    rects: Sequence[RectRule] = (),
+    preview_crop_1x: Box = (0, 0, 176, 144),
+    preview_name: str = "",
+    scale: int = 2,
+    preserve_bbox_anchors: bool = False,
+    check_bbox: bool = True,
+) -> TexturePatch:
+    return asset_patch(
+        f"assets/minecraft/textures/custom_ui/{rel}",
+        *items,
+        rects=rects,
+        preview_crop_1x=preview_crop_1x,
+        preview_name=preview_name or rel.replace("/", "_").replace(".png", ""),
+        scale=scale,
+        preserve_bbox_anchors=preserve_bbox_anchors,
+        check_bbox=check_bbox,
+    )
+
+
+def nameplate_sheet_patch(
+    rel: str,
+    rows: int,
+    cols: int,
+    entries: Sequence[Tuple[int, int, str, str]],
+) -> TexturePatch:
+    """Patch 64x23 cyan-masked nameplate sprite sheets (bundles/nameplates, crate_store/nameplates)."""
+    cyan: RGBA = (0, 255, 255, 255)
+    pill_bg: RGBA = (0, 0, 0, 128)
+    erases: List[EraseRule] = []
+    rects: List[RectRule] = []
+    labels: List[LabelRule] = []
+    for r, c, line1, line2 in entries:
+        cx0 = c * 64
+        cy0 = r * 23
+        erases.append(
+            EraseRule(
+                box=(cx0, cy0, cx0 + 63, cy0 + 22),
+                colors=(pill_bg, WHITE),
+                fill=cyan,
+            )
+        )
+        for idx, line in enumerate((line1, line2)):
+            py0 = cy0 + (0 if idx == 0 else 12)
+            py1 = py0 + 10
+            pw = min(62, max(28, int(len(line) * 10) + 8))
+            px0 = cx0 + (64 - pw) // 2
+            px1 = px0 + pw - 1
+            rects.append(RectRule(box=(px0, py0, px1, py1), fill=pill_bg, rounded=True))
+            labels.append(
+                LabelRule(
+                    text=line,
+                    box_1x=(px0, py0, px1, py1),
+                    color=WHITE,
+                    align="center",
+                    valign="center",
+                    letter_spacing_2x=2,
+                )
+            )
+    return custom_ui_patch(
+        rel,
+        (erases, labels),
+        rects=rects,
+        preview_crop_1x=(0, 0, cols * 64, rows * 23),
+    )
+
+
+def crate_collect_patch(
+    stem: str,
+    text: str,
+    cream_box: Box,
+    preview_crop: Box,
+) -> TexturePatch:
+    x0, y0, x1, y1 = cream_box
+    cream_bg: RGBA = (240, 229, 197, 255)
+    fg: RGBA = (130, 106, 76, 255)
+    sh: RGBA = (186, 165, 134, 255)
+    return custom_ui_patch(
+        f"crates/{stem}_collect.png",
+        (
+            [EraseRule(box=(x0 + 2, y0 + 1, x1 - 2, y1 - 1), colors=(fg, sh), fill=cream_bg)],
+            [
+                LabelRule(
+                    text=text,
+                    box_1x=(x0 + 2, y0 + 1, x1 - 2, y1 - 1),
+                    color=fg,
+                    align="center",
+                    valign="center",
+                    shadow_color=sh,
+                    shadow_offset_2x=(2, 2),
+                    letter_spacing_2x=2,
+                )
+            ],
+        ),
+        preview_crop_1x=preview_crop,
+    )
+
+
+def menu_titles_patch() -> TexturePatch:
+    """Patch all 27 20px-tall station/container title bars in custom_ui/menu_titles.png."""
+    titles = (
+        "红宝石存入",      # 0  RUBY REPOSIT
+        "附魔",            # 1  ENCHANTING
+        "涂色",            # 2  PAINTING
+        "小型箱子",        # 3  SMALL CHEST
+        "大型箱子",        # 4  LARGE CHEST
+        "合成",            # 5  CRAFTING
+        "熔炉",            # 6  FURNACE
+        "铁砧",            # 7  REPAIR ANVIL
+        "砂轮",            # 8  GRINDSTONE
+        "织布机",          # 9  LOOM BENCH
+        "烟熏炉",          # 10 SMOKER BLOCK
+        "高炉",            # 11 BLAST FURNACE
+        "制图台",          # 12 CARTOGRAPHY
+        "切石机",          # 13 STONECUTTER
+        "领域菜单",        # 14 REALMS MENU
+        "重置领域",        # 15 RESET REALM
+        "漏斗",            # 16 HOPPER
+        "发射器",          # 17 DISPENSER
+        "投掷器",          # 18 DROPPER
+        "木桶",            # 19 BARREL
+        "酿造台",          # 20 BREWING STAND
+        "末影箱",          # 21 ENDERCHEST
+        "潜影盒",          # 22 SHULKER BOX
+        "热气球传送",      # 23 BALLOON TRANSPORT
+        "种植箱",          # 24 PLANTER BOX
+        "垃圾桶",          # 25 TRASH CAN
+        "Cosmo 外观店",    # 26 COSMO'S COSMETICS
+    )
+    bg: RGBA = (198, 198, 197, 255)
+    fg: RGBA = (43, 43, 43, 255)
+    erases: List[EraseRule] = []
+    labels: List[LabelRule] = []
+    for r, title in enumerate(titles):
+        ry = r * 20
+        erases.append(EraseRule(box=(35, ry + 4, 140, ry + 12), colors=(fg,), fill=bg))
+        labels.append(
+            LabelRule(
+                text=title,
+                box_1x=(25, ry + 3, 151, ry + 13),
+                color=fg,
+                align="center",
+                valign="center",
+                letter_spacing_2x=2,
+            )
+        )
+    return custom_ui_patch(
+        "menu_titles.png",
+        (erases, labels),
+        preview_crop_1x=(0, 0, 176, 540),
     )
 
 
@@ -234,11 +410,11 @@ def topbar(
     spacing: int = 2,
     dy: int = 0,
 ) -> RulePair:
-    rx = 133 if has_coin else 151
+    erase_rx = 133 if has_coin else 151
     return (
         [
             EraseRule(
-                box=(25, 20 + dy, rx - 1, 36 + dy),
+                box=(25, 20 + dy, erase_rx - 1, 36 + dy),
                 colors=(TOPBAR_TEXT_GRAY, WHITE, BLACK, TOPBAR_SHADOW_DARK),
                 fill=TOPBAR_BG,
             )
@@ -246,7 +422,7 @@ def topbar(
         [
             LabelRule(
                 text=text,
-                box_1x=(24, 18 + dy, rx, 38 + dy),
+                box_1x=(24, 18 + dy, 151, 38 + dy),
                 color=color,
                 align="center",
                 valign="center",
@@ -548,7 +724,7 @@ PATCHES: Tuple[TexturePatch, ...] = (
     # ======================== 3. Profile, Settings & Utility (14) ========================
     menu_patch(
         "profile/homes/background.png",
-        modal_title("我的家", 59, 70),
+        modal_title("传送点", 59, 70),
         preview_crop_1x=(16, 48, 160, 168),
     ),
     menu_patch(
@@ -1091,34 +1267,1429 @@ PATCHES: Tuple[TexturePatch, ...] = (
         modal_title("重置维度", 59, 70),
         preview_crop_1x=(16, 48, 160, 128),
     ),
+    # ======================== 13. Badges & Enchanting Sidebar (4) ========================
+    custom_ui_patch(
+        "badges/streaks_button_accept_on.png",
+        (
+            [EraseRule(box=(66, 30, 109, 40), colors=(WHITE,), fill=BTN_GREEN)],
+            [LabelRule(text="接受", box_1x=(64, 30, 111, 40), color=WHITE, letter_spacing_2x=4)],
+        ),
+        preview_crop_1x=(50, 17, 126, 47),
+    ),
+    custom_ui_patch(
+        "badges/streaks_button_accept_off.png",
+        (
+            [EraseRule(box=(66, 30, 109, 40), colors=((135, 135, 135, 255),), fill=(61, 81, 60, 255))],
+            [
+                LabelRule(
+                    text="接受",
+                    box_1x=(64, 30, 111, 41),
+                    color=(135, 135, 135, 255),
+                    letter_spacing_2x=4,
+                )
+            ],
+        ),
+        preview_crop_1x=(50, 17, 126, 47),
+    ),
+    custom_ui_patch(
+        "badges/main_menu.png",
+        (
+            [EraseRule(box=(55, 4, 145, 12), colors=((43, 43, 43, 255),), fill=(198, 198, 197, 255))],
+            [LabelRule(text="玩家徽章", box_1x=(37, 3, 160, 13), color=(43, 43, 43, 255), letter_spacing_2x=2)],
+        ),
+        preview_crop_1x=(0, 0, 196, 99),
+    ),
+    custom_ui_patch(
+        "sidebar_enchant_gui.png",
+        (
+            [
+                EraseRule(
+                    box=(8, 13, 90, 122),
+                    colors=(
+                        (122, 114, 110, 255),
+                        (217, 202, 195, 255),
+                        (224, 80, 80, 255),
+                        (230, 184, 104, 255),
+                        (79, 179, 84, 255),
+                        (7, 7, 7, 255),
+                    ),
+                    fill=(33, 33, 33, 255),
+                )
+            ],
+            [
+                LabelRule(
+                    text="使用附魔书",
+                    box_1x=(8, 15, 90, 22),
+                    color=(230, 184, 104, 255),
+                    shadow_color=(7, 7, 7, 255),
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="为你的工具和",
+                    box_1x=(8, 25, 90, 32),
+                    color=(122, 114, 110, 255),
+                    shadow_color=(7, 7, 7, 255),
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="护甲附魔！",
+                    box_1x=(8, 35, 90, 42),
+                    color=(122, 114, 110, 255),
+                    shadow_color=(7, 7, 7, 255),
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="需要红宝石",
+                    box_1x=(8, 52, 90, 59),
+                    color=(224, 80, 80, 255),
+                    shadow_color=(7, 7, 7, 255),
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="与经验等级",
+                    box_1x=(8, 62, 90, 69),
+                    color=(79, 179, 84, 255),
+                    shadow_color=(7, 7, 7, 255),
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="才可进行附魔。",
+                    box_1x=(8, 72, 90, 79),
+                    color=(122, 114, 110, 255),
+                    shadow_color=(7, 7, 7, 255),
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="使用铁砧将",
+                    box_1x=(8, 91, 90, 98),
+                    color=(217, 202, 195, 255),
+                    shadow_color=(7, 7, 7, 255),
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="附魔应用到",
+                    box_1x=(8, 101, 90, 108),
+                    color=(217, 202, 195, 255),
+                    shadow_color=(7, 7, 7, 255),
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="你的物品上。",
+                    box_1x=(8, 111, 90, 118),
+                    color=(217, 202, 195, 255),
+                    shadow_color=(7, 7, 7, 255),
+                    letter_spacing_2x=1,
+                ),
+            ],
+        ),
+        preview_crop_1x=(0, 4, 99, 138),
+    ),
+    # ======================== 14. 27 Container & Station Title Bars (1 sheet) ========================
+    menu_titles_patch(),
+    # ======================== 15. Player Trading (10) ========================
+    custom_ui_patch(
+        "trading/trading_main.png",
+        (
+            [
+                EraseRule(box=(6, 48, 30, 57), colors=((84, 84, 84, 255),), fill=BG_LIGHT),
+                EraseRule(box=(134, 48, 170, 57), colors=((84, 84, 84, 255),), fill=BG_LIGHT),
+            ],
+            [
+                LabelRule(text="你", box_1x=(7, 48, 55, 56), color=(84, 84, 84, 255), align="left"),
+                LabelRule(text="对方", box_1x=(120, 48, 168, 56), color=(84, 84, 84, 255), align="right"),
+            ],
+        ),
+        preview_crop_1x=(0, 15, 176, 144),
+    ),
+    custom_ui_patch(
+        "trading/trading_confirm.png",
+        (
+            [EraseRule(box=(68, 28, 107, 36), colors=(WHITE,), fill=BTN_GREEN)],
+            [LabelRule(text="确认", box_1x=(64, 27, 111, 37), color=WHITE, letter_spacing_2x=4)],
+        ),
+        preview_crop_1x=(56, 17, 120, 41),
+    ),
+    *(
+        custom_ui_patch(
+            f"trading/{fname}",
+            (
+                [
+                    EraseRule(box=(68, 28, 107, split_y), colors=(WHITE,), fill=(191, 74, 74, 255))
+                    for split_y in (top_end,)
+                    if split_y >= 28
+                ]
+                + [
+                    EraseRule(box=(68, max(28, top_end + 1), 107, 36), colors=(WHITE,), fill=(223, 165, 165, 255))
+                    for _ in (0,)
+                    if top_end < 36
+                ],
+                [LabelRule(text="取消", box_1x=(64, 27, 111, 37), color=WHITE, letter_spacing_2x=4)],
+            ),
+            preview_crop_1x=(56, 17, 120, 41),
+        )
+        for fname, top_end in (
+            ("trading_cancel.png", 36),
+            ("trading_cancel_1.png", 36),
+            ("trading_cancel_2.png", 35),
+            ("trading_cancel_3.png", 33),
+            ("trading_cancel_4.png", 30),
+            ("trading_cancel_5.png", 29),
+            ("trading_cancel_6.png", 27),
+            ("trading_cancel_7.png", 26),
+        )
+    ),
+    # ======================== 16. Dungeons & Bosses (22) ========================
+    custom_ui_patch(
+        "dungeons/dungeon_party_confirm.png",
+        (
+            [
+                EraseRule(box=(45, 9, 130, 17), colors=((43, 43, 43, 255),), fill=(198, 198, 197, 255)),
+                EraseRule(box=(29, 57, 74, 68), colors=(WHITE,), fill=(108, 185, 73, 255)),
+                EraseRule(box=(101, 57, 146, 68), colors=(WHITE,), fill=(183, 72, 72, 255)),
+            ],
+            [
+                LabelRule(text="地牢队伍", box_1x=(24, 8, 150, 18), color=(43, 43, 43, 255)),
+                LabelRule(text="确认", box_1x=(28, 57, 75, 68), color=WHITE, letter_spacing_2x=4),
+                LabelRule(text="解散", box_1x=(100, 57, 147, 68), color=WHITE, letter_spacing_2x=4),
+            ],
+        ),
+        preview_crop_1x=(0, 5, 176, 79),
+    ),
+    custom_ui_patch(
+        "dungeons/dungeon_party_create.png",
+        (
+            [
+                EraseRule(box=(45, 9, 130, 17), colors=((43, 43, 43, 255),), fill=(198, 198, 197, 255)),
+                EraseRule(box=(29, 57, 74, 68), colors=(WHITE,), fill=(108, 185, 73, 255)),
+                EraseRule(box=(101, 57, 146, 68), colors=((84, 84, 84, 255),), fill=(105, 105, 105, 255)),
+            ],
+            [
+                LabelRule(text="地牢队伍", box_1x=(24, 8, 150, 18), color=(43, 43, 43, 255)),
+                LabelRule(text="创建", box_1x=(28, 57, 75, 68), color=WHITE, letter_spacing_2x=4),
+                LabelRule(text="解散", box_1x=(100, 57, 147, 68), color=(84, 84, 84, 255), letter_spacing_2x=4),
+            ],
+        ),
+        preview_crop_1x=(0, 5, 176, 79),
+    ),
+    custom_ui_patch(
+        "dungeons/dungeon_party_disband.png",
+        (
+            [
+                EraseRule(box=(45, 9, 130, 17), colors=((43, 43, 43, 255),), fill=(198, 198, 197, 255)),
+                EraseRule(box=(29, 57, 74, 68), colors=((84, 84, 84, 255),), fill=(105, 105, 105, 255)),
+                EraseRule(box=(101, 57, 146, 68), colors=(WHITE,), fill=(183, 72, 72, 255)),
+            ],
+            [
+                LabelRule(text="地牢队伍", box_1x=(24, 8, 150, 18), color=(43, 43, 43, 255)),
+                LabelRule(text="确认", box_1x=(28, 57, 75, 68), color=(84, 84, 84, 255), letter_spacing_2x=4),
+                LabelRule(text="解散", box_1x=(100, 57, 147, 68), color=WHITE, letter_spacing_2x=4),
+            ],
+        ),
+        preview_crop_1x=(0, 5, 176, 79),
+    ),
+    custom_ui_patch(
+        "dungeons/dungeon_party_leave.png",
+        (
+            [
+                EraseRule(box=(45, 9, 130, 17), colors=((43, 43, 43, 255),), fill=(198, 198, 197, 255)),
+                EraseRule(box=(29, 57, 74, 68), colors=((84, 84, 84, 255),), fill=(105, 105, 105, 255)),
+                EraseRule(box=(101, 57, 146, 68), colors=(WHITE,), fill=(183, 72, 72, 255)),
+            ],
+            [
+                LabelRule(text="地牢队伍", box_1x=(24, 8, 150, 18), color=(43, 43, 43, 255)),
+                LabelRule(text="确认", box_1x=(28, 57, 75, 68), color=(84, 84, 84, 255), letter_spacing_2x=4),
+                LabelRule(text="离开", box_1x=(100, 57, 147, 68), color=WHITE, letter_spacing_2x=4),
+            ],
+        ),
+        preview_crop_1x=(0, 5, 176, 79),
+    ),
+    custom_ui_patch(
+        "dungeons/dungeon_reward_collection.png",
+        (
+            [EraseRule(box=(36, 9, 140, 17), colors=((43, 43, 43, 255),), fill=(198, 198, 197, 255))],
+            [LabelRule(text="地牢奖励领取", box_1x=(24, 8, 150, 18), color=(43, 43, 43, 255))],
+        ),
+        preview_crop_1x=(0, 5, 176, 118),
+    ),
+    custom_ui_patch(
+        "dungeons/dungeon_rewards/base.png",
+        (
+            [
+                EraseRule(box=(72, 52, 104, 61), colors=((135, 135, 135, 255),), fill=(105, 88, 74, 255)),
+                EraseRule(box=(8, 67, 94, 75), colors=((105, 105, 105, 255),), fill=BG_LIGHT),
+            ],
+            [
+                LabelRule(
+                    text="跳过",
+                    box_1x=(64, 51, 111, 62),
+                    color=(135, 135, 135, 255),
+                    letter_spacing_2x=4,
+                ),
+                LabelRule(
+                    text="选择一项奖励",
+                    box_1x=(10, 67, 130, 75),
+                    color=(105, 105, 105, 255),
+                    align="left",
+                ),
+            ],
+        ),
+        preview_crop_1x=(0, 14, 176, 126),
+    ),
+    *(
+        custom_ui_patch(
+            f"dungeons/dungeon_rewards/{fname}",
+            (
+                [
+                    EraseRule(
+                        box=(75, 52, 100, 61),
+                        colors=(WHITE,),
+                        fill=(234, 160, 31, 255),
+                        inpaint=True,
+                    )
+                ],
+                [LabelRule(text="跳过", box_1x=(64, 51, 111, 61), color=WHITE, letter_spacing_2x=4)],
+            ),
+            preview_crop_1x=(56, 46, 120, 65),
+        )
+        for fname in (
+            "skip.png",
+            *(f"skip_{i}.png" for i in range(1, 15)),
+        )
+    ),
+    custom_ui_patch(
+        "dungeons/boss_title.png",
+        (
+            [EraseRule(box=(15, 0, 90, 13), colors=(WHITE, (29, 29, 29, 255)), fill=(0, 0, 0, 0))],
+            [
+                LabelRule(
+                    text="掠夺者",
+                    box_1x=(16, 0, 89, 13),
+                    color=WHITE,
+                    shadow_color=(29, 29, 29, 255),
+                    shadow_offset_2x=(2, 2),
+                    bold_2x=True,
+                    letter_spacing_2x=4,
+                )
+            ],
+        ),
+        preview_crop_1x=(0, 0, 91, 14),
+        preserve_bbox_anchors=True,
+    ),
+    # ======================== 17. Store, Bundles, Crates & Event Pass (31) ========================
+    custom_ui_patch(
+        "store/main.png",
+        (
+            [
+                EraseRule(box=(126, 148, 158, 157), colors=(WHITE,), fill=BTN_GREEN),
+                EraseRule(
+                    box=(12, 171, 162, 214),
+                    colors=((249, 249, 249, 255), (157, 195, 237, 255)),
+                    fill=(31, 17, 30, 255),
+                ),
+            ],
+            [
+                LabelRule(text="购买", box_1x=(118, 147, 165, 157), color=WHITE, letter_spacing_2x=4),
+                LabelRule(
+                    text="使用 OR币",
+                    box_1x=(14, 172, 162, 181),
+                    color=(249, 249, 249, 255),
+                    align="left",
+                ),
+                LabelRule(
+                    text="OR币 可用于前往起源群岛",
+                    box_1x=(14, 184, 162, 193),
+                    color=(157, 195, 237, 255),
+                    align="left",
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="喷泉精灵处购买各种",
+                    box_1x=(14, 194, 162, 203),
+                    color=(157, 195, 237, 255),
+                    align="left",
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="主题补给箱！",
+                    box_1x=(14, 204, 162, 213),
+                    color=(157, 195, 237, 255),
+                    align="left",
+                    letter_spacing_2x=1,
+                ),
+            ],
+        ),
+        preview_crop_1x=(0, 140, 176, 227),
+    ),
+    custom_ui_patch(
+        "store/checkout_button_off.png",
+        (
+            [EraseRule(box=(126, 148, 158, 157), colors=((135, 135, 135, 255),), fill=(61, 81, 60, 255))],
+            [
+                LabelRule(
+                    text="购买",
+                    box_1x=(118, 147, 165, 158),
+                    color=(135, 135, 135, 255),
+                    letter_spacing_2x=4,
+                )
+            ],
+        ),
+        preview_crop_1x=(110, 144, 176, 161),
+    ),
+    custom_ui_patch(
+        "bundles/main.png",
+        (
+            [
+                EraseRule(box=(126, 148, 158, 157), colors=(WHITE,), fill=BTN_GREEN),
+                EraseRule(
+                    box=(12, 171, 164, 214),
+                    colors=(
+                        WHITE,
+                        (75, 63, 74, 255),
+                        (157, 195, 237, 255),
+                        (56, 53, 71, 255),
+                    ),
+                    fill=(31, 17, 30, 255),
+                ),
+            ],
+            [
+                LabelRule(text="购买", box_1x=(118, 147, 165, 157), color=WHITE, letter_spacing_2x=4),
+                LabelRule(
+                    text="提升炫彩获取几率！",
+                    box_1x=(14, 172, 162, 181),
+                    color=WHITE,
+                    shadow_color=(75, 63, 74, 255),
+                    align="left",
+                ),
+                LabelRule(
+                    text="单次购买 3 份及以上本组合包，",
+                    box_1x=(14, 184, 164, 193),
+                    color=(157, 195, 237, 255),
+                    shadow_color=(56, 53, 71, 255),
+                    align="left",
+                    letter_spacing_2x=0,
+                ),
+                LabelRule(
+                    text="炫彩获取几率将从 2%",
+                    box_1x=(14, 194, 164, 203),
+                    color=(157, 195, 237, 255),
+                    shadow_color=(56, 53, 71, 255),
+                    align="left",
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="提升至 4%！",
+                    box_1x=(14, 204, 164, 213),
+                    color=(157, 195, 237, 255),
+                    shadow_color=(56, 53, 71, 255),
+                    align="left",
+                    letter_spacing_2x=1,
+                ),
+            ],
+        ),
+        preview_crop_1x=(0, 140, 176, 227),
+    ),
+    custom_ui_patch(
+        "bundles/buy_button_off.png",
+        (
+            [EraseRule(box=(126, 148, 158, 157), colors=((135, 135, 135, 255),), fill=(61, 81, 60, 255))],
+            [
+                LabelRule(
+                    text="购买",
+                    box_1x=(118, 147, 165, 158),
+                    color=(135, 135, 135, 255),
+                    letter_spacing_2x=4,
+                )
+            ],
+        ),
+        preview_crop_1x=(110, 144, 176, 161),
+    ),
+    nameplate_sheet_patch(
+        "bundles/nameplates.png",
+        rows=2,
+        cols=4,
+        entries=(
+            (0, 0, "复古像素", "组合包"),
+            (0, 1, "朋克摇滚", "组合包"),
+            (0, 2, "五一盛典", "组合包"),
+            (0, 3, "天境", "先驱者"),
+            (1, 0, "春日", "组合包"),
+            (1, 1, "夏日", "组合包"),
+            (1, 2, "苍白花园", "组合包"),
+            (1, 3, "扭曲泰坦", "组合包"),
+        ),
+    ),
+    custom_ui_patch(
+        "crate_store/package.png",
+        (
+            [EraseRule(box=(104, 117, 160, 125), colors=(WHITE,), fill=BTN_GREEN)],
+            [LabelRule(text="购买", box_1x=(100, 116, 165, 126), color=WHITE, letter_spacing_2x=4)],
+        ),
+        preview_crop_1x=(0, 18, 176, 144),
+    ),
+    custom_ui_patch(
+        "crate_store/purchase_contents.png",
+        (
+            [EraseRule(box=(48, 46, 132, 56), colors=(TEXT_DARK_85,), fill=BG_LIGHT)],
+            [LabelRule(text="补给箱内容", box_1x=(42, 46, 140, 56), color=TEXT_DARK_85)],
+        ),
+        preview_crop_1x=(0, 40, 176, 144),
+    ),
+    custom_ui_patch(
+        "crate_store/store_insufficient_button.png",
+        (
+            [EraseRule(box=(102, 117, 163, 126), colors=((135, 135, 135, 255),), fill=(61, 81, 60, 255))],
+            [
+                LabelRule(
+                    text="余额不足",
+                    box_1x=(100, 116, 165, 127),
+                    color=(135, 135, 135, 255),
+                    letter_spacing_2x=2,
+                )
+            ],
+        ),
+        preview_crop_1x=(96, 112, 176, 130),
+    ),
+    nameplate_sheet_patch(
+        "crate_store/nameplates.png",
+        rows=9,
+        cols=4,
+        entries=(
+            (0, 0, "西部", "补给箱"),
+            (0, 1, "动物", "补给箱"),
+            (0, 2, "卫浴", "补给箱"),
+            (0, 3, "商务", "补给箱"),
+            (1, 0, "快餐", "补给箱"),
+            (1, 1, "游乐园", "补给箱"),
+            (1, 2, "花园", "补给箱"),
+            (1, 3, "中世纪", "补给箱"),
+            (2, 0, "太空", "补给箱"),
+            (2, 1, "巫师", "补给箱"),
+            (2, 2, "海洋", "补给箱"),
+            (2, 3, "海滩", "补给箱"),
+            (3, 0, "亚特兰蒂斯", "补给箱"),
+            (3, 1, "惊悚", "补给箱"),
+            (3, 2, "哥特", "补给箱"),
+            (3, 3, "亡灵节", "补给箱"),
+            (4, 0, "采矿", "补给箱"),
+            (4, 1, "建筑", "补给箱"),
+            (4, 2, "厨房", "补给箱"),
+            (4, 3, "露营", "补给箱"),
+            (5, 0, "丰收", "补给箱"),
+            (5, 1, "玩具", "补给箱"),
+            (5, 2, "凛冬", "补给箱"),
+            (5, 3, "节日", "补给箱"),
+            (6, 0, "新春", "补给箱"),
+            (6, 1, "宫殿", "补给箱"),
+            (6, 2, "生肖", "补给箱"),
+            (6, 3, "浪漫", "补给箱"),
+            (7, 0, "花卉", "补给箱"),
+            (7, 1, "复活节", "补给箱"),
+            (7, 2, "三叶草", "补给箱"),
+            (7, 3, "音乐", "补给箱"),
+            (8, 0, "热带天堂", "补给箱"),
+            (8, 1, "天境", "补给箱"),
+            (8, 2, "外观", "补给箱"),
+        ),
+    ),
+    crate_collect_patch("badger", "恭喜获得！", (51, 94, 122, 107), (0, 22, 176, 116)),
+    crate_collect_patch("christmas", "圣诞快乐！", (37, 92, 137, 105), (0, 3, 176, 114)),
+    crate_collect_patch("cosmetic", "恭喜获得！", (52, 92, 123, 105), (0, 0, 176, 114)),
+    crate_collect_patch("easter", "恭喜获得！", (52, 92, 123, 105), (0, 0, 176, 114)),
+    crate_collect_patch("gesture", "恭喜获得！", (51, 94, 122, 107), (0, 6, 176, 116)),
+    crate_collect_patch("halloween", "万圣节快乐！", (37, 92, 137, 105), (0, 1, 176, 114)),
+    crate_collect_patch("legendary", "恭喜获得！", (52, 77, 123, 90), (0, 0, 176, 99)),
+    crate_collect_patch("lunar", "新春快乐！", (25, 94, 149, 107), (0, 0, 176, 116)),
+    crate_collect_patch("rare", "恭喜获得！", (52, 77, 123, 90), (0, 3, 176, 99)),
+    crate_collect_patch("st_patricks", "恭喜获得！", (52, 77, 123, 90), (0, 5, 176, 99)),
+    crate_collect_patch("summer", "恭喜获得！", (52, 92, 123, 105), (0, 4, 176, 114)),
+    crate_collect_patch("valentines", "情人节快乐！", (37, 77, 137, 90), (0, 5, 176, 99)),
+    custom_ui_patch(
+        "legacy_crate_opener/opening.png",
+        (
+            [EraseRule(box=(60, 94, 114, 103), colors=((135, 135, 135, 255),), fill=(105, 88, 74, 255))],
+            [
+                LabelRule(
+                    text="开启中...",
+                    box_1x=(57, 93, 116, 104),
+                    color=(135, 135, 135, 255),
+                    letter_spacing_2x=2,
+                )
+            ],
+        ),
+        preview_crop_1x=(52, 88, 124, 107),
+    ),
+    custom_ui_patch(
+        "legacy_crate_opener/reroll_0.png",
+        (
+            [EraseRule(box=(60, 94, 114, 103), colors=((135, 135, 135, 255),), fill=(105, 88, 74, 255))],
+            [
+                LabelRule(
+                    text="重抽",
+                    box_1x=(57, 93, 116, 104),
+                    color=(135, 135, 135, 255),
+                    letter_spacing_2x=4,
+                )
+            ],
+        ),
+        preview_crop_1x=(52, 88, 124, 107),
+    ),
+    custom_ui_patch(
+        "legacy_crate_opener/reroll_1.png",
+        (
+            [EraseRule(box=(60, 94, 114, 103), colors=(WHITE,), fill=(234, 160, 31, 255))],
+            [LabelRule(text="重抽", box_1x=(57, 93, 116, 103), color=WHITE, letter_spacing_2x=4)],
+        ),
+        preview_crop_1x=(52, 88, 124, 107),
+    ),
+    custom_ui_patch(
+        "legacy_crate_opener/reroll_2.png",
+        (
+            [EraseRule(box=(60, 94, 114, 103), colors=(WHITE,), fill=(234, 160, 31, 255))],
+            [LabelRule(text="重抽 (2)", box_1x=(57, 93, 116, 103), color=WHITE, letter_spacing_2x=2)],
+        ),
+        preview_crop_1x=(52, 88, 124, 107),
+    ),
+    custom_ui_patch(
+        "legacy_crate_opener/reroll_3.png",
+        (
+            [EraseRule(box=(60, 94, 114, 103), colors=(WHITE,), fill=(234, 160, 31, 255))],
+            [LabelRule(text="重抽 (3)", box_1x=(57, 93, 116, 103), color=WHITE, letter_spacing_2x=2)],
+        ),
+        preview_crop_1x=(52, 88, 124, 107),
+    ),
+    custom_ui_patch(
+        "event_pass/event_pass.png",
+        (
+            [
+                EraseRule(
+                    box=(5, 7, 170, 41),
+                    colors=(WHITE, (80, 69, 80, 255), (157, 195, 237, 255), (56, 54, 75, 255)),
+                    fill=(22, 7, 21, 255),
+                )
+            ],
+            [
+                LabelRule(
+                    text="活动通行证",
+                    box_1x=(6, 8, 168, 17),
+                    color=WHITE,
+                    shadow_color=(80, 69, 80, 255),
+                    align="left",
+                ),
+                LabelRule(
+                    text="击败万圣节活动怪物即可",
+                    box_1x=(6, 20, 168, 28),
+                    color=(157, 195, 237, 255),
+                    shadow_color=(56, 54, 75, 255),
+                    align="left",
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="获取经验并解锁丰厚奖励！",
+                    box_1x=(6, 31, 168, 39),
+                    color=(157, 195, 237, 255),
+                    shadow_color=(56, 54, 75, 255),
+                    align="left",
+                    letter_spacing_2x=1,
+                ),
+            ],
+        ),
+        preview_crop_1x=(0, 3, 176, 110),
+    ),
+    custom_ui_patch(
+        "purchase_collect_menu.png",
+        (
+            [EraseRule(box=(62, 6, 114, 16), colors=((130, 106, 76, 255),), fill=(240, 229, 197, 255))],
+            [LabelRule(text="感谢支持！", box_1x=(60, 5, 116, 16), color=(130, 106, 76, 255))],
+        ),
+        preview_crop_1x=(0, 0, 176, 96),
+    ),
+    asset_patch(
+        "assets/minecraft/textures/custom/ui/bundles/blizzard_wizard/nameplate.png",
+        (
+            [EraseRule(box=(0, 0, 87, 22), colors=(WHITE, (0, 0, 0, 128)), fill=(0, 0, 0, 0))],
+            [
+                LabelRule(text="暴雪法师", box_1x=(18, 0, 69, 10), color=WHITE),
+                LabelRule(text="组合包", box_1x=(24, 12, 63, 22), color=WHITE),
+            ],
+        ),
+        rects=(
+            RectRule(box=(18, 0, 69, 10), fill=(0, 0, 0, 128), rounded=True),
+            RectRule(box=(24, 12, 63, 22), fill=(0, 0, 0, 128), rounded=True),
+        ),
+        preview_crop_1x=(0, 0, 88, 23),
+        check_bbox=False,
+    ),
+    asset_patch(
+        "assets/minecraft/textures/custom/ui/bundles/steampunk_sailor/nameplate.png",
+        (
+            [EraseRule(box=(0, 0, 87, 22), colors=(WHITE, (0, 0, 0, 128)), fill=(0, 0, 0, 0))],
+            [
+                LabelRule(text="蒸汽朋克水手", box_1x=(8, 0, 79, 10), color=WHITE, letter_spacing_2x=1),
+                LabelRule(text="组合包", box_1x=(24, 12, 63, 22), color=WHITE),
+            ],
+        ),
+        rects=(
+            RectRule(box=(8, 0, 79, 10), fill=(0, 0, 0, 128), rounded=True),
+            RectRule(box=(24, 12, 63, 22), fill=(0, 0, 0, 128), rounded=True),
+        ),
+        preview_crop_1x=(0, 0, 88, 23),
+        check_bbox=False,
+    ),
+    asset_patch(
+        "assets/minecraft/textures/custom/ui/disable_shaders.png",
+        (
+            [],
+            [
+                LabelRule(
+                    text="此功能与光影不兼容",
+                    box_1x=(4, 20, 123, 31),
+                    color=WHITE,
+                    shadow_color=(63, 63, 63, 255),
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="请关闭光影后再试 :(",
+                    box_1x=(4, 33, 123, 44),
+                    color=WHITE,
+                    shadow_color=(63, 63, 63, 255),
+                    letter_spacing_2x=1,
+                ),
+            ],
+        ),
+        rects=(RectRule(box=(0, 0, 127, 63), fill=(0, 0, 0, 0)),),
+        preview_crop_1x=(0, 0, 128, 64),
+        check_bbox=False,
+    ),
+    # ======================== 18. Menus, Navigation, Settings & Realms (16) ========================
+    custom_ui_patch(
+        "orbit_menu.png",
+        (
+            [
+                EraseRule(box=(20, 96, 82, 107), colors=(TEXT_GRAY_139,), fill=BG_LIGHT),
+                EraseRule(box=(102, 26, 163, 35), colors=(TEXT_GRAY_139,), fill=BG_LIGHT),
+                EraseRule(box=(102, 44, 163, 53), colors=(TEXT_GRAY_139,), fill=BG_LIGHT),
+                EraseRule(box=(102, 62, 163, 71), colors=(TEXT_GRAY_139,), fill=BG_LIGHT),
+                EraseRule(box=(102, 98, 163, 107), colors=(TEXT_GRAY_139,), fill=BG_LIGHT),
+            ],
+            [
+                LabelRule(text="需要帮助？", box_1x=(18, 95, 84, 107), color=TEXT_GRAY_139),
+                LabelRule(text="个人资料", box_1x=(100, 25, 165, 35), color=TEXT_GRAY_139),
+                LabelRule(text="规则", box_1x=(100, 43, 165, 53), color=TEXT_GRAY_139, letter_spacing_2x=4),
+                LabelRule(text="好友", box_1x=(100, 61, 165, 71), color=TEXT_GRAY_139, letter_spacing_2x=4),
+                LabelRule(text="设置", box_1x=(100, 97, 165, 107), color=TEXT_GRAY_139, letter_spacing_2x=4),
+            ],
+        ),
+        preview_crop_1x=(0, 11, 176, 126),
+    ),
+    custom_ui_patch(
+        "ui_tutorial.png",
+        (
+            [
+                EraseRule(
+                    box=(12, 10, 144, 46),
+                    colors=((217, 202, 195, 255), (248, 184, 155, 255), (14, 14, 14, 255)),
+                    fill=(33, 33, 33, 255),
+                ),
+                EraseRule(
+                    box=(12, 47, 91, 59),
+                    colors=((217, 202, 195, 255), (248, 184, 155, 255), (14, 14, 14, 255)),
+                    fill=(33, 33, 33, 255),
+                ),
+                EraseRule(
+                    box=(31, 69, 125, 75),
+                    colors=((89, 89, 89, 255), (86, 86, 86, 255), TEXT_DARK_85),
+                    fill=(181, 181, 181, 255),
+                ),
+            ],
+            [
+                LabelRule(
+                    text="开始冒险前，随时可",
+                    box_1x=(16, 11, 140, 20),
+                    color=(217, 202, 195, 255),
+                    shadow_color=(14, 14, 14, 255),
+                    align="left",
+                ),
+                LabelRule(
+                    text="跟随任务栏上的箭头",
+                    box_1x=(16, 23, 140, 32),
+                    color=(217, 202, 195, 255),
+                    shadow_color=(14, 14, 14, 255),
+                    align="left",
+                ),
+                LabelRule(
+                    text="指引你的前进方向！",
+                    box_1x=(16, 36, 140, 45),
+                    color=(217, 202, 195, 255),
+                    shadow_color=(14, 14, 14, 255),
+                    align="left",
+                ),
+                LabelRule(
+                    text="留意此箭头：",
+                    box_1x=(16, 48, 90, 57),
+                    color=(248, 184, 155, 255),
+                    shadow_color=(14, 14, 14, 255),
+                    align="right",
+                ),
+                LabelRule(
+                    text="按潜行键继续",
+                    box_1x=(29, 68, 127, 76),
+                    color=TEXT_DARK_85,
+                    letter_spacing_2x=2,
+                ),
+            ],
+        ),
+        preview_crop_1x=(0, 0, 156, 91),
+    ),
+    custom_ui_patch(
+        "mimic_inventory/background.png",
+        (
+            [EraseRule(box=(95, 5, 140, 14), colors=(TEXT_DARK,), fill=BG_LIGHT)],
+            [LabelRule(text="合成", box_1x=(97, 5, 145, 14), color=TEXT_DARK, align="left")],
+        ),
+        preview_crop_1x=(0, 0, 203, 102),
+    ),
+    custom_ui_patch(
+        "invsee/invsee.png",
+        (
+            [EraseRule(box=(5, 10, 60, 20), colors=(TEXT_DARK_85,), fill=BG_LIGHT)],
+            [LabelRule(text="物品栏", box_1x=(6, 10, 70, 20), color=TEXT_DARK_85, align="left")],
+        ),
+        preview_crop_1x=(0, 6, 176, 144),
+    ),
+    custom_ui_patch(
+        "invsee/enderchest.png",
+        (
+            [EraseRule(box=(5, 10, 68, 20), colors=(TEXT_DARK_85,), fill=BG_LIGHT)],
+            [LabelRule(text="末影箱", box_1x=(6, 10, 70, 20), color=TEXT_DARK_85, align="left")],
+        ),
+        preview_crop_1x=(0, 6, 176, 144),
+    ),
+    custom_ui_patch(
+        "gesture/favorites.png",
+        (
+            [EraseRule(box=(102, 25, 145, 35), colors=(TEXT_GRAY_139,), fill=BG_LIGHT)],
+            [LabelRule(text="查看全部", box_1x=(100, 25, 147, 35), color=TEXT_GRAY_139)],
+        ),
+        preview_crop_1x=(0, 15, 176, 126),
+    ),
+    custom_ui_patch(
+        "wardrobe_menu/scrap_menu.png",
+        (
+            [EraseRule(box=(6, 25, 114, 36), colors=((84, 84, 84, 255),), fill=BG_LIGHT_199)],
+            [LabelRule(text="回收功能即将结束！", box_1x=(7, 25, 150, 36), color=(84, 84, 84, 255), align="left")],
+        ),
+        preview_crop_1x=(0, 19, 176, 126),
+    ),
+    custom_ui_patch(
+        "settings/settings_1.png",
+        (
+            [EraseRule(box=(46, 26, 145, 127), colors=(WHITE,), fill=(61, 61, 61, 255))],
+            [
+                LabelRule(text="私聊消息", box_1x=(47, 27, 145, 36), color=WHITE, align="left"),
+                LabelRule(text="领域邀请", box_1x=(47, 45, 145, 54), color=WHITE, align="left"),
+                LabelRule(text="传送请求", box_1x=(47, 63, 145, 72), color=WHITE, align="left"),
+                LabelRule(text="提及音效", box_1x=(47, 81, 145, 90), color=WHITE, align="left"),
+                LabelRule(text="红宝石转账", box_1x=(47, 99, 145, 108), color=WHITE, align="left"),
+                LabelRule(text="Discord 可见性", box_1x=(47, 117, 145, 126), color=WHITE, align="left"),
+            ],
+        ),
+        preview_crop_1x=(0, 11, 176, 144),
+    ),
+    custom_ui_patch(
+        "settings/settings_2.png",
+        (
+            [EraseRule(box=(46, 26, 146, 109), colors=(WHITE,), fill=(61, 61, 61, 255))],
+            [
+                LabelRule(text="好友申请", box_1x=(47, 27, 145, 36), color=WHITE, align="left"),
+                LabelRule(text="好友传送", box_1x=(47, 45, 145, 54), color=WHITE, align="left"),
+                LabelRule(text="广告显示", box_1x=(47, 63, 145, 72), color=WHITE, align="left"),
+                LabelRule(text="喇叭显示", box_1x=(47, 81, 145, 90), color=WHITE, align="left"),
+                LabelRule(text="丢弃物品确认", box_1x=(47, 99, 145, 108), color=WHITE, align="left"),
+            ],
+        ),
+        preview_crop_1x=(0, 11, 176, 144),
+    ),
+    custom_ui_patch(
+        "navigation/menu.png",
+        card_label(
+            "领域",
+            (24, 28, 61, 38),
+            (14, 28, 71, 38),
+            outline=(36, 72, 122, 255),
+            fill=(60, 141, 195, 255),
+            around_only=True,
+            inpaint=True,
+            align="center",
+            spacing=4,
+        ),
+        card_label(
+            "开放世界",
+            (14, 82, 70, 93),
+            (12, 82, 73, 93),
+            outline=(38, 94, 38, 255),
+            fill=(89, 179, 71, 255),
+            around_only=True,
+            inpaint=True,
+            align="center",
+            spacing=1,
+        ),
+        card_label(
+            "出生点",
+            (84, 34, 117, 45),
+            (86, 34, 125, 45),
+            outline=(110, 38, 55, 255),
+            fill=(191, 74, 74, 255),
+            around_only=True,
+            inpaint=True,
+            align="left",
+            spacing=2,
+        ),
+        card_label(
+            "传送点",
+            (84, 71, 117, 81),
+            (86, 71, 125, 81),
+            outline=(176, 94, 17, 255),
+            fill=(234, 160, 31, 255),
+            around_only=True,
+            inpaint=True,
+            align="left",
+            spacing=2,
+        ),
+        card_label(
+            "城镇",
+            (84, 106, 118, 117),
+            (86, 106, 125, 117),
+            outline=(45, 45, 45, 255),
+            fill=(99, 99, 99, 255),
+            fg=(132, 132, 132, 255),
+            around_only=True,
+            inpaint=True,
+            align="left",
+            spacing=2,
+        ),
+        preview_crop_1x=(0, 15, 176, 144),
+    ),
+    custom_ui_patch(
+        "navigation/menu_no_realm.png",
+        card_label(
+            "领域",
+            (24, 28, 61, 38),
+            (14, 28, 71, 38),
+            outline=(36, 72, 122, 255),
+            fill=(60, 141, 195, 255),
+            around_only=True,
+            inpaint=True,
+            align="center",
+            spacing=4,
+        ),
+        card_label(
+            "开放世界",
+            (14, 82, 70, 93),
+            (12, 82, 73, 93),
+            outline=(12, 19, 12, 255),
+            fill=(50, 75, 47, 255),
+            fg=(153, 153, 153, 255),
+            around_only=True,
+            inpaint=True,
+            align="center",
+            spacing=1,
+        ),
+        card_label(
+            "出生点",
+            (84, 34, 117, 45),
+            (86, 34, 125, 45),
+            outline=(27, 16, 17, 255),
+            fill=(82, 51, 51, 255),
+            fg=(153, 153, 153, 255),
+            around_only=True,
+            inpaint=True,
+            align="left",
+            spacing=2,
+        ),
+        card_label(
+            "传送点",
+            (84, 71, 117, 81),
+            (86, 71, 125, 81),
+            outline=(69, 45, 37, 255),
+            fill=(95, 78, 52, 255),
+            fg=(153, 153, 153, 255),
+            around_only=True,
+            inpaint=True,
+            align="left",
+            spacing=2,
+        ),
+        card_label(
+            "城镇",
+            (84, 106, 118, 117),
+            (86, 106, 125, 117),
+            outline=(45, 45, 45, 255),
+            fill=(99, 99, 99, 255),
+            fg=(132, 132, 132, 255),
+            around_only=True,
+            inpaint=True,
+            align="left",
+            spacing=2,
+        ),
+        preview_crop_1x=(0, 15, 176, 144),
+    ),
+    custom_ui_patch(
+        "navigation/balloon_menu.png",
+        card_label(
+            "红色",
+            (13, 51, 32, 61),
+            (14, 51, 46, 61),
+            outline=(110, 38, 55, 255),
+            fill=(191, 74, 74, 255),
+            around_only=True,
+            inpaint=True,
+            align="left",
+            spacing=3,
+        ),
+        card_label(
+            "黄色",
+            (94, 51, 125, 61),
+            (95, 51, 128, 61),
+            outline=(144, 82, 24, 255),
+            fill=(234, 160, 31, 255),
+            around_only=True,
+            inpaint=True,
+            align="left",
+            spacing=3,
+        ),
+        card_label(
+            "蓝色",
+            (13, 87, 35, 97),
+            (14, 87, 46, 97),
+            outline=(36, 72, 122, 255),
+            fill=(60, 141, 195, 255),
+            around_only=True,
+            inpaint=True,
+            align="left",
+            spacing=3,
+        ),
+        card_label(
+            "绿色",
+            (94, 87, 125, 97),
+            (95, 87, 128, 97),
+            outline=(38, 94, 38, 255),
+            fill=(89, 179, 71, 255),
+            around_only=True,
+            inpaint=True,
+            align="left",
+            spacing=3,
+        ),
+        preview_crop_1x=(0, 18, 176, 126),
+    ),
+    custom_ui_patch(
+        "navigation/button_menu_main.png",
+        (
+            [
+                EraseRule(box=(24, 30, 62, 45), colors=(WHITE, (38, 80, 111, 255)), fill=(64, 134, 185, 255)),
+                EraseRule(box=(15, 84, 71, 99), colors=(WHITE, (113, 31, 31, 255)), fill=(188, 52, 52, 255)),
+                EraseRule(box=(106, 32, 140, 47), colors=(WHITE, (50, 49, 120, 255)), fill=(84, 82, 200, 255)),
+                EraseRule(box=(123, 68, 155, 83), colors=(WHITE, (125, 82, 14, 255)), fill=(208, 137, 23, 255)),
+                EraseRule(box=(107, 105, 139, 120), colors=(WHITE, (67, 104, 28, 255)), fill=(112, 174, 47, 255)),
+            ],
+            [
+                LabelRule(
+                    text="领域菜单",
+                    box_1x=(12, 31, 73, 44),
+                    color=WHITE,
+                    shadow_color=(38, 80, 111, 255),
+                    shadow_offset_2x=(-2, 2),
+                ),
+                LabelRule(
+                    text="冒险世界",
+                    box_1x=(12, 85, 73, 98),
+                    color=WHITE,
+                    shadow_color=(113, 31, 31, 255),
+                    shadow_offset_2x=(-2, 2),
+                ),
+                LabelRule(
+                    text="起源群岛",
+                    box_1x=(92, 33, 155, 46),
+                    color=WHITE,
+                    shadow_color=(50, 49, 120, 255),
+                    shadow_offset_2x=(-2, 2),
+                ),
+                LabelRule(
+                    text="传送点",
+                    box_1x=(120, 69, 160, 82),
+                    color=WHITE,
+                    shadow_color=(125, 82, 14, 255),
+                    shadow_offset_2x=(-2, 2),
+                ),
+                LabelRule(
+                    text="城镇菜单",
+                    box_1x=(92, 106, 155, 119),
+                    color=WHITE,
+                    shadow_color=(67, 104, 28, 255),
+                    shadow_offset_2x=(-2, 2),
+                ),
+            ],
+        ),
+        preview_crop_1x=(4, 20, 172, 134),
+    ),
+    custom_ui_patch(
+        "transport_realms_menu/button_home.png",
+        card_label(
+            "传送",
+            (4, 6, 48, 15),
+            (4, 5, 42, 16),
+            outline=(44, 88, 150, 255),
+            fill=(54, 142, 201, 255),
+            around_only=True,
+            inpaint=True,
+            align="center",
+            spacing=4,
+        ),
+        preview_crop_1x=(0, 0, 60, 22),
+    ),
+    custom_ui_patch(
+        "transport_realms_menu/role_select.png",
+        (
+            [
+                EraseRule(box=(28, 44, 75, 54), colors=(TEXT_GRAY_139,), fill=BG_LIGHT),
+                EraseRule(box=(102, 44, 149, 54), colors=(TEXT_GRAY_139,), fill=BG_LIGHT),
+            ],
+            [
+                LabelRule(text="常驻成员", box_1x=(26, 44, 77, 54), color=TEXT_GRAY_139),
+                LabelRule(text="信任成员", box_1x=(100, 44, 151, 54), color=TEXT_GRAY_139),
+            ],
+        ),
+        preview_crop_1x=(0, 18, 176, 72),
+    ),
+    custom_ui_patch(
+        "menu_realms_roles.png",
+        (
+            [
+                EraseRule(box=(64, 26, 111, 36), colors=(TEXT_GRAY_139,), fill=BG_LIGHT),
+                EraseRule(box=(64, 44, 111, 54), colors=(TEXT_GRAY_139,), fill=BG_LIGHT),
+                EraseRule(box=(64, 62, 111, 72), colors=(TEXT_GRAY_139,), fill=BG_LIGHT),
+            ],
+            [
+                LabelRule(text="访客", box_1x=(62, 26, 113, 36), color=TEXT_GRAY_139, letter_spacing_2x=4),
+                LabelRule(text="常驻成员", box_1x=(62, 44, 113, 54), color=TEXT_GRAY_139),
+                LabelRule(text="信任成员", box_1x=(62, 62, 113, 72), color=TEXT_GRAY_139),
+            ],
+        ),
+        preview_crop_1x=(0, 9, 176, 108),
+    ),
+    # ======================== 19. HUD Prompts & Realm Creation / Reset (15) ========================
+    # Intentionally NOT patched (keep native pixel-art English badges crisp & proportional):
+    # - custom_ui/rank_*.png (VIP/PRO/MVP/ELITE/ULTRA/MYTHIC/PLAYER)
+    # - custom_ui/chat_tags/*.png & generated:block_tooltip copies (COMMON/RARE/EPIC/LEGENDARY/...)
+    # - custom_ui/lore_*.png & generated:block_tooltip copies (PAINTABLE/CROP/FRAGMENT/RELIC/NOT OWNED)
+    # - custom_ui/tooltip_tags/*.png (+12%..+50% BONUS, MOST POPULAR, TOP VALUE)
+    # - custom_ui/role_*.png (OWNER/RESIDENT/TRUSTED/VISITOR)
+    # - custom_ui/tag_*.png, title_chatroom.png, type_discord.png (AFK/PARTY/CHATROOM/STAFF)
+    # These are authored at 2x resolution and rendered at half/quarter height (font_h=4..9),
+    # where native pixel-art English plaques look vastly sharper and avoid empty colored wings.
+    custom_ui_patch(
+        "actionbar_setspawn.png",
+        (
+            [
+                EraseRule(box=(2, 2, 109, 11), colors=((252, 252, 252, 255), TEXT_DARK_62), fill=(0, 0, 0, 128)),
+                EraseRule(box=(14, 18, 97, 27), colors=((252, 252, 252, 255), TEXT_DARK_62), fill=(0, 0, 0, 128)),
+            ],
+            [
+                LabelRule(
+                    text="左键点击确认",
+                    box_1x=(2, 2, 109, 11),
+                    color=(252, 252, 252, 255),
+                    shadow_color=TEXT_DARK_62,
+                ),
+                LabelRule(
+                    text="按潜行键取消",
+                    box_1x=(14, 18, 97, 27),
+                    color=(252, 252, 252, 255),
+                    shadow_color=TEXT_DARK_62,
+                ),
+            ],
+        ),
+        preview_crop_1x=(0, 0, 112, 30),
+    ),
+    custom_ui_patch(
+        "need_help_text.png",
+        (
+            [
+                EraseRule(
+                    box=(8, 7, 143, 31),
+                    colors=((254, 211, 119, 255), (217, 202, 195, 255), (16, 16, 16, 255)),
+                    fill=(33, 33, 33, 255),
+                )
+            ],
+            [
+                LabelRule(
+                    text="嗨，朋友，需要帮助吗？",
+                    box_1x=(10, 8, 142, 17),
+                    color=(254, 211, 119, 255),
+                    shadow_color=(16, 16, 16, 255),
+                    align="left",
+                    letter_spacing_2x=1,
+                ),
+                LabelRule(
+                    text="我们随时为你效劳！",
+                    box_1x=(10, 21, 142, 30),
+                    color=(217, 202, 195, 255),
+                    shadow_color=(16, 16, 16, 255),
+                    align="left",
+                    letter_spacing_2x=1,
+                ),
+            ],
+        ),
+        preview_crop_1x=(0, 0, 152, 50),
+    ),
+    custom_ui_patch(
+        "titles/realm_reset/realm_cancel.png",
+        (
+            [EraseRule(box=(45, 5, 92, 15), colors=(WHITE,), fill=(0, 0, 0, 191))],
+            [LabelRule(text="取消", box_1x=(45, 4, 92, 16), color=WHITE, letter_spacing_2x=4)],
+        ),
+        preview_crop_1x=(0, 0, 97, 20),
+    ),
+    custom_ui_patch(
+        "titles/realm_reset/realm_confirm_text.png",
+        (
+            [
+                EraseRule(box=(10, 5, 33, 15), colors=(WHITE,), fill=(0, 0, 0, 0)),
+                EraseRule(box=(52, 5, 86, 15), colors=(WHITE,), fill=(0, 0, 0, 0)),
+            ],
+            [
+                LabelRule(text="长按", box_1x=(11, 4, 32, 15), color=WHITE, align="right", letter_spacing_2x=1),
+                LabelRule(text="选择", box_1x=(53, 4, 86, 15), color=WHITE, align="left", letter_spacing_2x=2),
+            ],
+        ),
+        preview_crop_1x=(0, 0, 97, 20),
+        preserve_bbox_anchors=True,
+    ),
+    custom_ui_patch(
+        "titles/realm_reset/realm_confirm_big_text.png",
+        (
+            [
+                EraseRule(box=(28, 5, 51, 15), colors=(WHITE,), fill=(0, 0, 0, 0)),
+                EraseRule(box=(70, 5, 106, 15), colors=(WHITE,), fill=(0, 0, 0, 0)),
+            ],
+            [
+                LabelRule(text="长按", box_1x=(29, 4, 50, 15), color=WHITE, align="right", letter_spacing_2x=1),
+                LabelRule(text="选择", box_1x=(71, 4, 105, 15), color=WHITE, align="left", letter_spacing_2x=2),
+            ],
+        ),
+        preview_crop_1x=(20, 0, 116, 20),
+        preserve_bbox_anchors=True,
+    ),
+    custom_ui_patch(
+        "titles/realm_reset/realm_created.png",
+        (
+            [EraseRule(box=(0, 0, 103, 11), colors=(WHITE,), fill=(0, 0, 0, 0))],
+            [LabelRule(text="领域已创建", box_1x=(0, 0, 103, 10), color=WHITE, bold_2x=True, letter_spacing_2x=4)],
+        ),
+        preview_crop_1x=(0, 0, 104, 12),
+        preserve_bbox_anchors=True,
+    ),
+    custom_ui_patch(
+        "titles/realm_reset/realm_traveling.png",
+        (
+            [EraseRule(box=(0, 0, 121, 11), colors=(WHITE,), fill=(0, 0, 0, 0))],
+            [LabelRule(text="正在前往领域...", box_1x=(0, 0, 121, 10), color=WHITE, bold_2x=True, letter_spacing_2x=2)],
+        ),
+        preview_crop_1x=(0, 0, 122, 12),
+        preserve_bbox_anchors=True,
+    ),
+    custom_ui_patch(
+        "titles/realm_reset/realm_guide.png",
+        (
+            [
+                EraseRule(
+                    box=(10, 10, 190, 105),
+                    colors=(WHITE, (162, 164, 169, 255)),
+                    fill=(0, 0, 0, 209),
+                ),
+                EraseRule(box=(42, 113, 77, 126), colors=(WHITE,), fill=(0, 0, 0, 209)),
+                EraseRule(box=(95, 113, 160, 126), colors=(WHITE,), fill=(0, 0, 0, 209)),
+            ],
+            [
+                LabelRule(text="创建你的领域", box_1x=(12, 11, 188, 22), color=WHITE, bold_2x=True, letter_spacing_2x=3),
+                LabelRule(
+                    text="准备好开启你的冒险了吗？",
+                    box_1x=(12, 33, 188, 42),
+                    color=(162, 164, 169, 255),
+                    align="left",
+                ),
+                LabelRule(
+                    text="先选一处心仪的风景建造领域吧！",
+                    box_1x=(12, 43, 188, 52),
+                    color=(162, 164, 169, 255),
+                    align="left",
+                ),
+                LabelRule(text="操作说明", box_1x=(12, 60, 188, 69), color=WHITE, align="left", bold_2x=True),
+                LabelRule(
+                    text="按 1-5 键可预览不同地貌风格，",
+                    box_1x=(12, 73, 188, 82),
+                    color=(162, 164, 169, 255),
+                    align="left",
+                ),
+                LabelRule(
+                    text="找到感觉像家的那一处后，",
+                    box_1x=(12, 83, 188, 92),
+                    color=(162, 164, 169, 255),
+                    align="left",
+                ),
+                LabelRule(
+                    text="长按 F 键即可选定！",
+                    box_1x=(12, 93, 188, 102),
+                    color=(162, 164, 169, 255),
+                    align="left",
+                ),
+                LabelRule(text="按", box_1x=(44, 114, 75, 125), color=WHITE, align="right"),
+                LabelRule(text="键继续", box_1x=(97, 114, 160, 125), color=WHITE, align="left"),
+            ],
+        ),
+        preview_crop_1x=(0, 0, 200, 140),
+    ),
+    *(
+        custom_ui_patch(
+            f"titles/realm_reset/realm_select_{biome}.png",
+            (
+                [
+                    EraseRule(
+                        box=(4, 4, 130, 50),
+                        colors=(WHITE, (162, 164, 169, 255)),
+                        fill=(0, 0, 0, 191),
+                    )
+                ],
+                [
+                    LabelRule(
+                        text=title,
+                        box_1x=(6, 6, 128, 16),
+                        color=WHITE,
+                        align="left",
+                        bold_2x=True,
+                        letter_spacing_2x=3,
+                    ),
+                    LabelRule(
+                        text=l1,
+                        box_1x=(6, 21, 128, 29),
+                        color=(162, 164, 169, 255),
+                        align="left",
+                        letter_spacing_2x=1,
+                    ),
+                    LabelRule(
+                        text=l2,
+                        box_1x=(6, 30, 128, 38),
+                        color=(162, 164, 169, 255),
+                        align="left",
+                        letter_spacing_2x=1,
+                    ),
+                    LabelRule(
+                        text=l3,
+                        box_1x=(6, 39, 128, 47),
+                        color=(162, 164, 169, 255),
+                        align="left",
+                        letter_spacing_2x=1,
+                    ),
+                ],
+            ),
+            preview_crop_1x=(0, 0, 135, 54),
+        )
+        for biome, title, l1, l2, l3 in (
+            ("arctic", "极地地区", "冰封森林、皑皑雪原与", "奇峻冰川交织而成的", "凛冬世界！"),
+            ("arid", "干旱地区", "沙丘连绵、旷野草原与", "岩石峡谷构成的", "荒漠风光！"),
+            ("cold", "寒带地区", "云杉林海、红枫树林与", "崎岖群山相映的", "清冷山地！"),
+            ("lush", "繁茂地区", "葱郁密林、开阔原野与", "巍峨山峦汇成的", "盎然之境！"),
+            ("tropical", "热带地区", "茂密丛林、红树沼泽与", "温暖绿洲织就的", "南国风情！"),
+        )
+    ),
+    custom_ui_patch(
+        "realm_preset_select_hud/claim_preset.png",
+        (
+            [
+                EraseRule(
+                    box=(10, 3, 126, 13),
+                    colors=(WHITE, (162, 164, 169, 255)),
+                    fill=(64, 64, 64, 255),
+                )
+            ],
+            [LabelRule(text="按住空格键领取", box_1x=(6, 2, 130, 14), color=WHITE, letter_spacing_2x=2)],
+        ),
+        preview_crop_1x=(0, 0, 136, 17),
+    ),
+    custom_ui_patch(
+        "realm_preset_select_hud/create_realm.png",
+        (
+            [
+                EraseRule(
+                    box=(0, 0, 258, 43),
+                    colors=(WHITE, (162, 164, 169, 255)),
+                    fill=(0, 0, 0, 0),
+                )
+            ],
+            [
+                LabelRule(
+                    text="创建你的领域",
+                    box_1x=(0, 0, 258, 20),
+                    color=WHITE,
+                    bold_2x=True,
+                    glyph_scale=2,
+                    letter_spacing_2x=4,
+                ),
+                LabelRule(
+                    text="按 F 键继续",
+                    box_1x=(0, 29, 258, 43),
+                    color=(162, 164, 169, 255),
+                    letter_spacing_2x=3,
+                ),
+            ],
+        ),
+        preview_crop_1x=(0, 0, 259, 44),
+        preserve_bbox_anchors=True,
+    ),
 )
 
 
-def read_zip_member(zip_path: Path, member_name: str) -> bytes:
-    """Read a member even when local file header filenames are blanked/obfuscated."""
-    with zipfile.ZipFile(zip_path, "r") as zf:
-        info = zf.getinfo(member_name)
-        try:
-            return zf.read(info)
-        except zipfile.BadZipFile:
-            pass
+class ZipMemberReader:
+    """Keeps a single handle open to read members fast, including obfuscated local headers."""
 
-    with open(zip_path, "rb") as f:
-        f.seek(info.header_offset)
-        lfh = f.read(30)
+    def __init__(self, zip_path: Path) -> None:
+        self.zip_path = zip_path
+        self._zf = zipfile.ZipFile(zip_path, "r")
+        self._fh = open(zip_path, "rb")
+        self._infos = {info.filename: info for info in self._zf.infolist()}
+
+    def __enter__(self) -> "ZipMemberReader":
+        return self
+
+    def __exit__(self, exc_type, exc, tb) -> None:
+        self.close()
+
+    def close(self) -> None:
+        self._fh.close()
+        self._zf.close()
+
+    def read(self, member_name: str) -> bytes:
+        if member_name not in self._infos:
+            raise KeyError(f"Member not found in {self.zip_path}: {member_name}")
+        info = self._infos[member_name]
+        self._fh.seek(info.header_offset)
+        lfh = self._fh.read(30)
         if len(lfh) != 30:
             raise ValueError(f"Truncated local file header for {member_name}")
         sig, _, _, _, _, _, _, _, _, fn_len, ex_len = struct.unpack("<IHHHHHIIIHH", lfh)
         if sig != 0x04034B50:
             raise ValueError(f"Invalid local file header signature {sig:#x} for {member_name}")
-        f.seek(fn_len + ex_len, os.SEEK_CUR)
-        raw = f.read(info.compress_size)
+        self._fh.seek(fn_len + ex_len, os.SEEK_CUR)
+        raw = self._fh.read(info.compress_size)
+        if info.compress_type == zipfile.ZIP_STORED:
+            return raw
+        if info.compress_type == zipfile.ZIP_DEFLATED:
+            return zlib.decompress(raw, -15)
+        raise ValueError(f"Unsupported zip compress_type {info.compress_type} for {member_name}")
 
-    if info.compress_type == zipfile.ZIP_STORED:
-        return raw
-    if info.compress_type == zipfile.ZIP_DEFLATED:
-        return zlib.decompress(raw, -15)
-    raise ValueError(f"Unsupported zip compress_type {info.compress_type} for {member_name}")
+
+def read_zip_member(zip_path: Path, member_name: str) -> bytes:
+    """Read a member even when local file header filenames are blanked/obfuscated."""
+    with ZipMemberReader(zip_path) as reader:
+        return reader.read(member_name)
 
 
 def find_origin_realms_pack(game_dir: Path) -> Path:
@@ -1382,6 +2953,18 @@ def apply_erase(im: Image.Image, rule: EraseRule) -> None:
         px[x, y] = rule.fill
 
 
+def apply_rect(im: Image.Image, rule: RectRule) -> None:
+    px = im.load()
+    w, h = im.size
+    x0, y0, x1, y1 = rule.box
+    corners = {(x0, y0), (x1, y0), (x0, y1), (x1, y1)} if rule.rounded else set()
+    for y in range(max(0, y0), min(h, y1 + 1)):
+        for x in range(max(0, x0), min(w, x1 + 1)):
+            if (x, y) in corners:
+                continue
+            px[x, y] = rule.fill
+
+
 def apply_patch(
     raw_png: bytes,
     patch: TexturePatch,
@@ -1395,6 +2978,8 @@ def apply_patch(
 
     for rule in patch.erases:
         apply_erase(im, rule)
+    for rect in patch.rects:
+        apply_rect(im, rect)
 
     s = patch.scale
     out = im.resize((orig_w * s, orig_h * s), resample=Image.Resampling.NEAREST)
@@ -1402,11 +2987,27 @@ def apply_patch(
     out_w, out_h = out.size
 
     for label in patch.labels:
-        pts, text_w, min_y, max_y = renderer.layout(
+        raw_pts, raw_w, raw_min_y, raw_max_y = renderer.layout(
             label.text, label.letter_spacing_2x, label.bold_2x
         )
-        if not pts:
+        if not raw_pts:
             continue
+        gs = max(1, label.glyph_scale)
+        if gs == 1:
+            pts = raw_pts
+            text_w = raw_w
+            min_y, max_y = raw_min_y, raw_max_y
+        else:
+            pts = [
+                (x * gs + gx, y * gs + gy)
+                for (x, y) in raw_pts
+                for gy in range(gs)
+                for gx in range(gs)
+            ]
+            text_w = raw_w * gs
+            min_y = raw_min_y * gs
+            max_y = (raw_max_y + 1) * gs - 1
+
         text_h = max_y - min_y + 1
         bx0, by0, bx1, by1 = label.box_1x
         rx0, ry0 = bx0 * s, by0 * s
@@ -1416,6 +3017,8 @@ def apply_patch(
 
         if label.align == "left":
             ox = rx0
+        elif label.align == "right":
+            ox = rx1 - text_w + 1
         else:
             ox = rx0 + (box_w - text_w) // 2
 
@@ -1461,14 +3064,27 @@ def apply_patch(
             if 0 <= tx < out_w and 0 <= ty < out_h:
                 out_px[tx, ty] = label.color
 
-    new_bbox = out.getbbox()
     expected_bbox = tuple(v * s for v in orig_bbox)
-    if new_bbox != expected_bbox:
+    if patch.preserve_bbox_anchors:
+        # Invisible alpha=1 anchor pixels (1/255 = 0.0039 < 0.01, discarded by both vanilla
+        # and Origin Realms shaders) keep BitmapProvider glyph advance width exact.
+        anchor: RGBA = (0, 0, 0, 1)
+        ex0, ey0, ex1, ey1 = expected_bbox
+        cur = out.getbbox()
+        if cur is None or cur[0] > ex0 or cur[1] > ey0:
+            if out_px[ex0, ey0][3] == 0:
+                out_px[ex0, ey0] = anchor
+        if cur is None or cur[2] < ex1 or cur[3] < ey1:
+            if out_px[ex1 - 1, ey1 - 1][3] == 0:
+                out_px[ex1 - 1, ey1 - 1] = anchor
+
+    new_bbox = out.getbbox()
+    if patch.check_bbox and new_bbox != expected_bbox:
         raise RuntimeError(
             f"Glyph bbox drift on {patch.source}: expected {expected_bbox}, got {new_bbox}. "
             "Check anchor dots / text bounds so Minecraft BitmapProvider advance stays identical."
         )
-    return out, orig_bbox, new_bbox
+    return out, orig_bbox, new_bbox or expected_bbox
 
 
 def collect_all_chars(patches: Sequence[TexturePatch]) -> str:
@@ -1483,6 +3099,7 @@ def save_preview_sheets(
     sheet_dir.mkdir(parents=True, exist_ok=True)
     cols = 4
     cell_w, cell_h = 368, 352
+    max_w, max_h = cell_w - 8, cell_h - 24
     for s_idx in range(0, len(items), per_sheet):
         chunk = items[s_idx : s_idx + per_sheet]
         rows = (len(chunk) + cols - 1) // cols
@@ -1491,14 +3108,27 @@ def save_preview_sheets(
         for i, (patch, img) in enumerate(chunk):
             cx0, cy0, cx1, cy1 = patch.preview_crop_1x
             s = patch.scale
-            crop = img.crop((cx0 * s, cy0 * s, cx1 * s, cy1 * s))
+            crop = img.crop((cx0 * s, cy0 * s, min(img.width, cx1 * s), min(img.height, cy1 * s)))
             if crop.width <= 180 and crop.height <= 120:
                 crop = crop.resize((crop.width * 2, crop.height * 2), resample=Image.Resampling.NEAREST)
+            if crop.width > max_w or crop.height > max_h:
+                ratio = min(max_w / max(1, crop.width), max_h / max(1, crop.height))
+                crop = crop.resize(
+                    (max(1, int(crop.width * ratio)), max(1, int(crop.height * ratio))),
+                    resample=Image.Resampling.NEAREST,
+                )
             r, c = divmod(i, cols)
             bx, by = c * cell_w, r * cell_h
             draw.rectangle([bx, by, bx + cell_w - 1, by + 18], fill=(45, 48, 58, 255))
-            rel = patch.source.split("custom_ui/menus/")[-1].replace("background", "bg").replace(".png", "")
-            draw.text((bx + 6, by + 4), f"{s_idx + i + 1}: {rel}", fill=(255, 240, 150, 255))
+            rel = (
+                patch.source.replace("assets/minecraft/textures/custom_ui/menus/", "m/")
+                .replace("assets/minecraft/textures/custom_ui/", "")
+                .replace("assets/minecraft/textures/custom/ui/", "c/")
+                .replace("assets/generated/textures/block_tooltip/custom_ui/", "gen/")
+                .replace("background", "bg")
+                .replace(".png", "")
+            )
+            draw.text((bx + 6, by + 4), f"{s_idx + i + 1}: {rel[:46]}", fill=(255, 240, 150, 255))
             px_x = bx + max(4, (cell_w - crop.width) // 2)
             px_y = by + 20 + max(4, (cell_h - 22 - crop.height) // 2)
             canvas.alpha_composite(crop, (px_x, px_y))
@@ -1577,7 +3207,10 @@ def main() -> int:
         args.preview_dir.mkdir(parents=True, exist_ok=True)
 
     rendered_items: List[Tuple[TexturePatch, Image.Image]] = []
-    with zipfile.ZipFile(args.out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as out_zip:
+    with (
+        ZipMemberReader(rp_path) as rp_reader,
+        zipfile.ZipFile(args.out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as out_zip,
+    ):
         meta_bytes = json.dumps(PACK_MCMETA, ensure_ascii=False, indent=2).encode("utf-8")
         out_zip.writestr("pack.mcmeta", meta_bytes)
         icon_bytes = build_pack_icon_bytes(DEFAULT_ICON_SRC)
@@ -1587,7 +3220,7 @@ def main() -> int:
         out_zip.writestr("assets/minecraft/lang/zh_cn.json", lang_bytes)
 
         for patch in patches:
-            raw = read_zip_member(rp_path, patch.source)
+            raw = rp_reader.read(patch.source)
             img, orig_bbox, new_bbox = apply_patch(raw, patch, renderer)
             buf = io.BytesIO()
             img.save(buf, format="PNG", optimize=True)

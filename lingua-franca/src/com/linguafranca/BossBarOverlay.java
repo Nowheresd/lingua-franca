@@ -365,17 +365,22 @@ public final class BossBarOverlay {
             case "world" -> "世界";
             default -> null;
         };
-        return noun == null ? null : owner + " 的" + noun;
+        if (noun == null) {
+            return null;
+        }
+        TextTranslator.learnPlayerName(owner);
+        return owner + " 的" + noun;
     }
 
     private static String translateLabel(String text) {
-        String local = TextTranslator.lookupLocalOnly(text);
-        if (local != null && !local.isBlank() && !local.equalsIgnoreCase(text)) {
-            return local;
-        }
+        // 优先保护玩家领域/岛屿属格（如 LlamiLatte's Realm → LlamiLatte 的领域），防止旧缓存把玩家名翻成中文
         String possessive = formatPossessivePlace(text);
         if (possessive != null) {
             return possessive;
+        }
+        String local = TextTranslator.lookupLocalOnly(text);
+        if (local != null && !local.isBlank() && !local.equalsIgnoreCase(text)) {
+            return local;
         }
         return TextTranslator.translateHudSegment(text);
     }

@@ -36,10 +36,16 @@ public abstract class EntityNameMixin {
             double belowNameDistance,
             CallbackInfo ci
     ) {
-        if (entity == null || state == null || state.nameTag == null
-                || entity instanceof Player
-                || !TextTranslator.textDisplayEnabled()
-                || DialogueFonts.isLayoutLockedHudFont(state.nameTag)) {
+        if (entity == null || state == null || state.nameTag == null) {
+            return;
+        }
+        if (entity instanceof Player player) {
+            TextTranslator.learnPlayerEntity(player);
+            return;
+        }
+        if (!TextTranslator.textDisplayEnabled()
+                || DialogueFonts.isLayoutLockedHudFont(state.nameTag)
+                || TextTranslator.shouldSkipEntityNametag(entity, state.nameTag)) {
             return;
         }
         try {

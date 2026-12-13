@@ -70,6 +70,7 @@ public final class MenuNoteOverlay {
             "menus/store/ranks_price",
             "menus/auction_house/title",
             "menus/auction_house/title_large",
+            "menus/auction_house/name",
             "menus/auction_house/listing_page_text",
             "menus/catalog/title",
             "menus/badges/progress_text",
@@ -79,7 +80,6 @@ public final class MenuNoteOverlay {
     );
 
     private static final Set<String> LEFT_LABEL_FONTS = Set.of(
-            "menus/auction_house/name",
             "menus/enchanting/name",
             "menus/journal/home",
             "journal",

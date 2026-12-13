@@ -10,6 +10,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.Font;
@@ -24,12 +25,15 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 
 /**
- * 翻译 MC 26.3 服务端 {@link DialogScreen}（如 Origin Realms 乐谱作曲台 {@code minecraft:dialogs/composer}）：
+ * 翻译 MC 26.4 服务端 {@link DialogScreen}（如 Origin Realms 乐谱作曲台 {@code minecraft:dialogs/composer}）：
  * <ul>
  *   <li>解码 {@code dialogs/composer} 中 5 段 PUA 映射的 ASCII 文本条（{@code text_pack} / {@code text} /
  *       {@code text_title} / {@code text_button} / {@code text_pager}），通过 {@link WynnDialogueInlineMaskStyle}
  *       零偏移掩码并用 {@code minecraft:default} 按原 {@code ascent} 与中心点重绘中文，保留全部点击热区（{@code hit_*.png}）、
  *       按钮底图、音高标签（{@code C#5..C4}）与节拍页码（{@code 1-32}）；</li>
+ *   <li>{@code dialogs/composer} 内仅按严格白名单 {@code DIALOG_TERMS} 翻译已确认的乐器标题与控件按钮，
+ *       绝不把架子鼓组件行标签（{@code Splash / Crash / Hi-Hat / F. Tom / R. Tom / Snare / Kick}）、
+ *       采样/音效名称或玩家曲目名丢给通用缓存或机器翻译，避免错译与撑爆窄列；</li>
  *   <li>在 {@link DialogScreen} 中同步翻译底部按钮（如 {@code Sign → 署名}、{@code Done → 完成}）与纯文本说明行；</li>
  *   <li>上下文专用词表隔离 {@code Sign → 署名}、{@code Fast → 快速}，不覆盖原版 {@code Sign → 告示牌} 与 {@code Fast → 流畅}。</li>
  * </ul>
@@ -66,25 +70,49 @@ public final class DialogOverlay {
             Map.entry("flute", "长笛"),
             Map.entry("trumpet", "小号"),
             Map.entry("microphone", "麦克风"),
-            // 作曲台控件与速度档位
+            // 作曲台控件、速度与音符长度档位
             Map.entry("play", "播放"),
+            Map.entry("playing", "播放中"),
             Map.entry("stop", "停止"),
+            Map.entry("stopped", "已停止"),
             Map.entry("pause", "暂停"),
+            Map.entry("paused", "已暂停"),
             Map.entry("resume", "继续"),
+            Map.entry("continue", "继续"),
             Map.entry("loop", "循环"),
+            Map.entry("loading", "加载中"),
+            Map.entry("saving", "保存中"),
+            Map.entry("saved", "已保存"),
             Map.entry("tempo", "速度"),
             Map.entry("very slow", "极慢"),
             Map.entry("slow", "慢速"),
-            Map.entry("medium", "中速"),
+            Map.entry("medium", "中等"),
+            Map.entry("normal", "正常"),
             Map.entry("fast", "快速"),
             Map.entry("very fast", "极快"),
+            Map.entry("slower", "更慢"),
+            Map.entry("faster", "更快"),
             Map.entry("octave", "八度"),
+            Map.entry("note length", "音符长度"),
+            Map.entry("very short", "极短"),
+            Map.entry("short", "短"),
+            Map.entry("long", "长"),
+            Map.entry("very long", "极长"),
+            Map.entry("extra long", "超长"),
             Map.entry("clear", "清空"),
+            Map.entry("clear page", "清空本页"),
+            Map.entry("clear all", "全部清空"),
+            Map.entry("clear track", "清空音轨"),
+            Map.entry("mute", "静音"),
+            Map.entry("unmute", "取消静音"),
+            Map.entry("muted", "已静音"),
             Map.entry("undo", "撤销"),
             Map.entry("redo", "重做"),
             Map.entry("copy", "复制"),
+            Map.entry("copy notes", "复制音符"),
             Map.entry("paste", "粘贴"),
             Map.entry("delete", "删除"),
+            Map.entry("reset", "重置"),
             Map.entry("export", "导出"),
             Map.entry("import", "导入"),
             Map.entry("volume", "音量"),
@@ -92,25 +120,65 @@ public final class DialogOverlay {
             Map.entry("track", "音轨"),
             Map.entry("pages", "页数"),
             Map.entry("page", "页"),
+            Map.entry("add page", "添加页"),
+            Map.entry("remove page", "删除页"),
+            Map.entry("delete page", "删除页"),
+            Map.entry("preview", "试听"),
+            Map.entry("settings", "设置"),
+            Map.entry("instruments", "乐器"),
+            Map.entry("instrument", "乐器"),
+            Map.entry("transpose", "移调"),
+            Map.entry("shift up", "升调"),
+            Map.entry("shift down", "降调"),
+            Map.entry("metronome", "节拍器"),
             Map.entry("music sheet", "乐谱"),
             Map.entry("blank music sheet", "空白乐谱"),
+            Map.entry("songbook", "歌本"),
             Map.entry("composer", "作曲台"),
+            Map.entry("dj turntable", "打碟机"),
+            Map.entry("turntable", "打碟机"),
+            Map.entry("soundboard", "音效板"),
             // DialogScreen 常见按钮（Sign 在此处是“署名”，不是“告示牌”）
             Map.entry("sign", "署名"),
+            Map.entry("unsign", "取消署名"),
             Map.entry("sign and close", "署名并关闭"),
             Map.entry("done", "完成"),
             Map.entry("cancel", "取消"),
+            Map.entry("discard", "放弃"),
             Map.entry("confirm", "确认"),
+            Map.entry("sure", "确定"),
+            Map.entry("are you sure", "确定吗"),
             Map.entry("save", "保存"),
             Map.entry("close", "关闭"),
             Map.entry("back", "返回"),
             Map.entry("next", "下一页"),
             Map.entry("previous", "上一页"),
+            Map.entry("rename", "重命名"),
+            Map.entry("duplicate", "复制"),
+            Map.entry("title", "标题"),
+            Map.entry("author", "作者"),
             Map.entry("help", "帮助")
+    );
+
+    /** 打击乐/音序器行标签：即便以纯文本独立出现在 DialogScreen 中也保持原英文，绝不机翻成“水花/崩溃/陷阱/踢出”。 */
+    private static final Set<String> COMPOSER_PROTECTED_LABELS = Set.of(
+            "splash", "crash", "hi-hat", "hihat", "hi hat",
+            "f. tom", "r. tom", "floor tom", "rack tom", "tom",
+            "snare", "kick", "ride", "rim", "rimshot",
+            "clap", "cowbell", "shaker", "cymbal", "percussion"
     );
 
     private static final ThreadLocal<Integer> RENDERING_DEPTH = ThreadLocal.withInitial(() -> 0);
     private static final Map<FormattedCharSequence, ParsedComposer> PARSE_CACHE = new IdentityHashMap<>();
+    /** 追踪当前帧作曲台右侧控件标题位置，以区分 Note Length 下的 Medium（中）与 Tempo 下的 Medium（中速）。 */
+    private static final float SECTION_MAX_DX = 32.0f;
+    private static final int SECTION_MIN_DY = 4;
+    private static final int SECTION_MAX_DY = 36;
+    private static int lastComposerDrawY = Integer.MIN_VALUE;
+    private static float lastNoteLengthCenterX = Float.NaN;
+    private static int lastNoteLengthY = Integer.MIN_VALUE;
+    private static float lastTempoCenterX = Float.NaN;
+    private static int lastTempoY = Integer.MIN_VALUE;
 
     private DialogOverlay() {
     }
@@ -168,7 +236,11 @@ public final class DialogOverlay {
         BitSet maskedSlots = null;
         List<OverlayDraw> draws = null;
         for (ComposerSpan span : parsed.spans) {
-            String zh = translateDialogLabel(span.text);
+            int drawY = y + (VANILLA_ASCENT - span.strip.ascent);
+            float spanCenterX = left + (span.minX + span.maxX) * 0.5f;
+            updateSectionFrame(drawY);
+            recordSectionHeader(span.text, spanCenterX, drawY);
+            String zh = translateComposerLabel(span.text, sectionContext(spanCenterX, drawY));
             if (zh == null || zh.isBlank() || zh.equalsIgnoreCase(span.text)) {
                 continue;
             }
@@ -192,7 +264,6 @@ public final class DialogOverlay {
                 maskedSlots.set(slot);
             }
             int drawX = Math.round(left + span.minX + (visualWidth - zhWidth) * 0.5f);
-            int drawY = y + (VANILLA_ASCENT - span.strip.ascent);
             draws.add(new OverlayDraw(zhComp.getVisualOrderText(), drawX, drawY));
         }
         if (draws == null || draws.isEmpty()) {
@@ -275,6 +346,104 @@ public final class DialogOverlay {
         return true;
     }
 
+    private static void updateSectionFrame(int drawY) {
+        if (lastComposerDrawY != Integer.MIN_VALUE && drawY < lastComposerDrawY - 24) {
+            lastNoteLengthCenterX = Float.NaN;
+            lastNoteLengthY = Integer.MIN_VALUE;
+            lastTempoCenterX = Float.NaN;
+            lastTempoY = Integer.MIN_VALUE;
+        }
+        lastComposerDrawY = drawY;
+    }
+
+    static void recordSectionHeader(String text, float centerX, int drawY) {
+        if (text == null) {
+            return;
+        }
+        String lower = text.trim().toLowerCase(Locale.ROOT);
+        if ("note length".equals(lower)) {
+            lastNoteLengthCenterX = centerX;
+            lastNoteLengthY = drawY;
+        } else if ("tempo".equals(lower)) {
+            lastTempoCenterX = centerX;
+            lastTempoY = drawY;
+        }
+    }
+
+    static String sectionContext(float centerX, int drawY) {
+        int dyNote = Integer.MAX_VALUE;
+        if (!Float.isNaN(lastNoteLengthCenterX) && Math.abs(centerX - lastNoteLengthCenterX) <= SECTION_MAX_DX) {
+            int dy = drawY - lastNoteLengthY;
+            if (dy >= SECTION_MIN_DY && dy <= SECTION_MAX_DY) {
+                dyNote = dy;
+            }
+        }
+        int dyTempo = Integer.MAX_VALUE;
+        if (!Float.isNaN(lastTempoCenterX) && Math.abs(centerX - lastTempoCenterX) <= SECTION_MAX_DX) {
+            int dy = drawY - lastTempoY;
+            if (dy >= SECTION_MIN_DY && dy <= SECTION_MAX_DY) {
+                dyTempo = dy;
+            }
+        }
+        if (dyNote == Integer.MAX_VALUE && dyTempo == Integer.MAX_VALUE) {
+            return null;
+        }
+        return dyTempo < dyNote ? "tempo" : "note length";
+    }
+
+    /**
+     * 作曲台 PUA 文本条专用严格白名单译法：仅翻译已确认的乐器标题与控件按钮，
+     * 不走本地通用缓存或机器翻译，从而彻底保护鼓组行标签（Splash / Crash / Hi-Hat / F. Tom / R. Tom / Snare / Kick）、
+     * 音高/人声/DJ 采样标签与玩家自拟曲目名。
+     */
+    static String translateComposerLabel(String text) {
+        return translateComposerLabel(text, null);
+    }
+
+    static String translateComposerLabel(String text, String section) {
+        if (text == null) {
+            return null;
+        }
+        String trimmed = text.trim();
+        if (trimmed.isEmpty()) {
+            return null;
+        }
+        String lower = trimmed.toLowerCase(Locale.ROOT);
+        if ("medium".equals(lower)) {
+            if ("note length".equals(section)) {
+                return "中";
+            }
+            if ("tempo".equals(section)) {
+                return "中速";
+            }
+            return "中等";
+        }
+        return lookupDialogTerm(lower);
+    }
+
+    /** 查白名单词条，并兼容按钮动态后缀标点（如 Confirm? → 确认？、Playing... → 播放中…）。 */
+    private static String lookupDialogTerm(String lower) {
+        String exact = DIALOG_TERMS.get(lower);
+        if (exact != null) {
+            return exact;
+        }
+        int len = lower.length();
+        if (len > 3 && lower.endsWith("...")) {
+            String base = DIALOG_TERMS.get(lower.substring(0, len - 3).trim());
+            return base == null ? null : base + "…";
+        }
+        if (len > 1) {
+            char last = lower.charAt(len - 1);
+            if (last == '?' || last == '!') {
+                String base = DIALOG_TERMS.get(lower.substring(0, len - 1).trim());
+                if (base != null) {
+                    return base + (last == '?' ? "？" : "！");
+                }
+            }
+        }
+        return null;
+    }
+
     static String translateDialogLabel(String text) {
         if (text == null) {
             return null;
@@ -283,7 +452,11 @@ public final class DialogOverlay {
         if (trimmed.isEmpty()) {
             return null;
         }
-        String direct = DIALOG_TERMS.get(trimmed.toLowerCase(Locale.ROOT));
+        String lower = trimmed.toLowerCase(Locale.ROOT);
+        if (COMPOSER_PROTECTED_LABELS.contains(lower)) {
+            return null;
+        }
+        String direct = lookupDialogTerm(lower);
         if (direct != null) {
             return direct;
         }
