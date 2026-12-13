@@ -178,6 +178,7 @@ class LabelRule:
     divider_end_x_1x: Optional[int] = None
     divider_color: Optional[RGBA] = None
     divider_gap_2x: int = 8
+    spans: Tuple[Tuple[str, RGBA], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -2386,6 +2387,133 @@ PATCHES: Tuple[TexturePatch, ...] = (
     # These are authored at 2x resolution and rendered at half/quarter height (font_h=4..9),
     # where native pixel-art English plaques look vastly sharper and avoid empty colored wings.
     custom_ui_patch(
+        "toasts.png",
+        (
+            [
+                # Row 0 (y=0..31): full_inventory - "Not Enough Inventory Space!"
+                EraseRule(
+                    box=(4, 4, 155, 27),
+                    colors=(WHITE,),
+                    fill=(89, 26, 26, 255),
+                ),
+                # Row 1 (y=32..63): safety_box - "You have items to collect!" / "Use /collect to access"
+                EraseRule(
+                    box=(4, 36, 155, 59),
+                    colors=(WHITE, (185, 185, 185, 255), (255, 198, 38, 255)),
+                    fill=(54, 54, 54, 255),
+                ),
+                # Row 2 (y=64..95): crate_cycle - "Crates have cycled out!" / "Use /crates to view"
+                EraseRule(
+                    box=(4, 68, 155, 91),
+                    colors=(WHITE, (185, 185, 185, 255), (255, 198, 38, 255)),
+                    fill=(29, 69, 91, 255),
+                ),
+                # Row 3 (y=96..127): event_pass_level_up - "You have leveled up!" / "Claim rewards in /event"
+                EraseRule(
+                    box=(4, 100, 155, 123),
+                    colors=(WHITE, (185, 185, 185, 255), (255, 198, 38, 255)),
+                    fill=(160, 63, 44, 255),
+                ),
+                # Row 4 (y=128..159): experience_multiplier_start - "Double Event EXP Has Started!"
+                EraseRule(
+                    box=(4, 132, 155, 155),
+                    colors=(WHITE,),
+                    fill=(160, 63, 44, 255),
+                ),
+                # Row 5 (y=160..191): experience_multiplier_stop - "Double Event EXP Has Ended!"
+                EraseRule(
+                    box=(4, 164, 155, 187),
+                    colors=(WHITE,),
+                    fill=(160, 63, 44, 255),
+                ),
+            ],
+            [
+                # Row 0: full_inventory
+                LabelRule(
+                    text="背包空间不足！",
+                    box_1x=(4, 4, 155, 27),
+                    color=WHITE,
+                    letter_spacing_2x=2,
+                ),
+                # Row 1: safety_box
+                LabelRule(
+                    text="你有物品待领取！",
+                    box_1x=(9, 38, 154, 46),
+                    color=WHITE,
+                    align="left",
+                    letter_spacing_2x=2,
+                ),
+                LabelRule(
+                    text="",
+                    box_1x=(9, 49, 154, 57),
+                    color=(185, 185, 185, 255),
+                    align="left",
+                    letter_spacing_2x=2,
+                    spans=(
+                        ("使用 ", (185, 185, 185, 255)),
+                        ("/collect", (255, 198, 38, 255)),
+                        (" 查看", (185, 185, 185, 255)),
+                    ),
+                ),
+                # Row 2: crate_cycle
+                LabelRule(
+                    text="补给箱已轮换！",
+                    box_1x=(9, 70, 154, 78),
+                    color=WHITE,
+                    align="left",
+                    letter_spacing_2x=2,
+                ),
+                LabelRule(
+                    text="",
+                    box_1x=(9, 81, 154, 89),
+                    color=(185, 185, 185, 255),
+                    align="left",
+                    letter_spacing_2x=2,
+                    spans=(
+                        ("使用 ", (185, 185, 185, 255)),
+                        ("/crates", (255, 198, 38, 255)),
+                        (" 查看", (185, 185, 185, 255)),
+                    ),
+                ),
+                # Row 3: event_pass_level_up
+                LabelRule(
+                    text="你已升级！",
+                    box_1x=(9, 102, 154, 110),
+                    color=WHITE,
+                    align="left",
+                    letter_spacing_2x=2,
+                ),
+                LabelRule(
+                    text="",
+                    box_1x=(9, 113, 154, 121),
+                    color=(185, 185, 185, 255),
+                    align="left",
+                    letter_spacing_2x=2,
+                    spans=(
+                        ("前往 ", (185, 185, 185, 255)),
+                        ("/event", (255, 198, 38, 255)),
+                        (" 领取奖励", (185, 185, 185, 255)),
+                    ),
+                ),
+                # Row 4: experience_multiplier_start
+                LabelRule(
+                    text="双倍活动经验已开启！",
+                    box_1x=(4, 132, 155, 155),
+                    color=WHITE,
+                    letter_spacing_2x=2,
+                ),
+                # Row 5: experience_multiplier_stop
+                LabelRule(
+                    text="双倍活动经验已结束！",
+                    box_1x=(4, 164, 155, 187),
+                    color=WHITE,
+                    letter_spacing_2x=2,
+                ),
+            ],
+        ),
+        preview_crop_1x=(0, 0, 160, 192),
+    ),
+    custom_ui_patch(
         "actionbar_setspawn.png",
         (
             [
@@ -2799,22 +2927,34 @@ class UnifontRenderer:
         return norm_pts, (max_x - min_x + 1)
 
     def layout(self, text: str, letter_spacing: int, bold: bool) -> Tuple[List[Tuple[int, int]], int, int, int]:
-        all_pts: set[Tuple[int, int]] = set()
+        colored, w, min_y, max_y = self.layout_spans(((text, WHITE),), letter_spacing, bold)
+        return [(x, y) for x, y, _ in colored], w, min_y, max_y
+
+    def layout_spans(
+        self,
+        spans: Sequence[Tuple[str, RGBA]],
+        letter_spacing: int,
+        bold: bool,
+    ) -> Tuple[List[Tuple[int, int, RGBA]], int, int, int]:
+        flat: List[Tuple[str, RGBA]] = [
+            (ch, color) for seg_text, color in spans for ch in seg_text
+        ]
+        all_pts: Dict[Tuple[int, int], RGBA] = {}
         cursor_x = 0
-        for idx, ch in enumerate(text):
+        for idx, (ch, color) in enumerate(flat):
             if ch == " ":
                 cursor_x += 4
                 continue
             pts = self.glyphs[ch]
             w = self.widths[ch]
             for x, y in pts:
-                all_pts.add((cursor_x + x, y))
+                all_pts[(cursor_x + x, y)] = color
                 if bold:
-                    all_pts.add((cursor_x + x + 1, y))
+                    all_pts[(cursor_x + x + 1, y)] = color
             cursor_x += w + (1 if bold else 0)
-            if idx + 1 < len(text) and text[idx + 1] != " ":
+            if idx + 1 < len(flat) and flat[idx + 1][0] != " ":
                 # Tighter spacing between adjacent ASCII letters.
-                if ord(ch) < 128 and ord(text[idx + 1]) < 128:
+                if ord(ch) < 128 and ord(flat[idx + 1][0]) < 128:
                     cursor_x += min(letter_spacing, 2)
                 else:
                     cursor_x += letter_spacing
@@ -2823,7 +2963,7 @@ class UnifontRenderer:
         max_x = max(x for x, _ in all_pts)
         min_y = min(y for _, y in all_pts)
         max_y = max(y for _, y in all_pts)
-        return sorted(all_pts), max_x + 1, min_y, max_y
+        return [(x, y, c) for (x, y), c in sorted(all_pts.items())], max_x + 1, min_y, max_y
 
 
 class TtfBitmapRenderer:
@@ -2834,9 +2974,21 @@ class TtfBitmapRenderer:
         self.threshold = threshold
 
     def layout(self, text: str, letter_spacing: int, bold: bool) -> Tuple[List[Tuple[int, int]], int, int, int]:
-        all_pts: set[Tuple[int, int]] = set()
+        colored, w, min_y, max_y = self.layout_spans(((text, WHITE),), letter_spacing, bold)
+        return [(x, y) for x, y, _ in colored], w, min_y, max_y
+
+    def layout_spans(
+        self,
+        spans: Sequence[Tuple[str, RGBA]],
+        letter_spacing: int,
+        bold: bool,
+    ) -> Tuple[List[Tuple[int, int, RGBA]], int, int, int]:
+        flat: List[Tuple[str, RGBA]] = [
+            (ch, color) for seg_text, color in spans for ch in seg_text
+        ]
+        all_pts: Dict[Tuple[int, int], RGBA] = {}
         cursor_x = 0
-        for idx, ch in enumerate(text):
+        for idx, (ch, color) in enumerate(flat):
             if ch == " ":
                 cursor_x += 4
                 continue
@@ -2851,18 +3003,18 @@ class TtfBitmapRenderer:
             min_x = min(x for x, _ in pts)
             max_x = max(x for x, _ in pts)
             for x, y in pts:
-                all_pts.add((cursor_x + (x - min_x), y - 2))
+                all_pts[(cursor_x + (x - min_x), y - 2)] = color
                 if bold:
-                    all_pts.add((cursor_x + (x - min_x) + 1, y - 2))
+                    all_pts[(cursor_x + (x - min_x) + 1, y - 2)] = color
             cursor_x += (max_x - min_x + 1) + (1 if bold else 0)
-            if idx + 1 < len(text) and text[idx + 1] != " ":
+            if idx + 1 < len(flat) and flat[idx + 1][0] != " ":
                 cursor_x += letter_spacing
         if not all_pts:
             return [], 0, 0, 0
         max_x = max(x for x, _ in all_pts)
         min_y = min(y for _, y in all_pts)
         max_y = max(y for _, y in all_pts)
-        return sorted(all_pts), max_x + 1, min_y, max_y
+        return [(x, y, c) for (x, y), c in sorted(all_pts.items())], max_x + 1, min_y, max_y
 
 
 def outline_offsets(radius: int, shape: str) -> List[Tuple[int, int]]:
@@ -2987,8 +3139,9 @@ def apply_patch(
     out_w, out_h = out.size
 
     for label in patch.labels:
-        raw_pts, raw_w, raw_min_y, raw_max_y = renderer.layout(
-            label.text, label.letter_spacing_2x, label.bold_2x
+        spans = label.spans if label.spans else ((label.text, label.color),)
+        raw_pts, raw_w, raw_min_y, raw_max_y = renderer.layout_spans(
+            spans, label.letter_spacing_2x, label.bold_2x
         )
         if not raw_pts:
             continue
@@ -2999,8 +3152,8 @@ def apply_patch(
             min_y, max_y = raw_min_y, raw_max_y
         else:
             pts = [
-                (x * gs + gx, y * gs + gy)
-                for (x, y) in raw_pts
+                (x * gs + gx, y * gs + gy, c)
+                for (x, y, c) in raw_pts
                 for gy in range(gs)
                 for gx in range(gs)
             ]
@@ -3045,7 +3198,7 @@ def apply_patch(
 
         if label.outline_color is not None and label.outline_radius_2x > 0:
             offs = outline_offsets(label.outline_radius_2x, label.outline_shape)
-            for x, y in pts:
+            for x, y, _ in pts:
                 gx, gy = ox + x, oy + y
                 for dx, dy in offs:
                     tx, ty = gx + dx, gy + dy
@@ -3054,15 +3207,15 @@ def apply_patch(
 
         if label.shadow_color is not None:
             sdx, sdy = label.shadow_offset_2x
-            for x, y in pts:
+            for x, y, _ in pts:
                 tx, ty = ox + x + sdx, oy + y + sdy
                 if 0 <= tx < out_w and 0 <= ty < out_h:
                     out_px[tx, ty] = label.shadow_color
 
-        for x, y in pts:
+        for x, y, c in pts:
             tx, ty = ox + x, oy + y
             if 0 <= tx < out_w and 0 <= ty < out_h:
-                out_px[tx, ty] = label.color
+                out_px[tx, ty] = c
 
     expected_bbox = tuple(v * s for v in orig_bbox)
     if patch.preserve_bbox_anchors:
@@ -3088,7 +3241,14 @@ def apply_patch(
 
 
 def collect_all_chars(patches: Sequence[TexturePatch]) -> str:
-    return "".join(label.text for p in patches for label in p.labels)
+    parts: List[str] = []
+    for p in patches:
+        for label in p.labels:
+            if label.spans:
+                parts.extend(seg_text for seg_text, _ in label.spans)
+            else:
+                parts.append(label.text)
+    return "".join(parts)
 
 
 def save_preview_sheets(

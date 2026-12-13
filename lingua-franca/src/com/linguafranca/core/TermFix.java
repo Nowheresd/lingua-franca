@@ -94,6 +94,13 @@ public final class TermFix {
         ORIGIN_REALMS_TERMS.put("水域 5x5", "灌溉 5x5");
         ORIGIN_REALMS_TERMS.put("水域 3x3", "灌溉 3x3");
         ORIGIN_REALMS_TERMS.put("天塔", "尖塔");
+        ORIGIN_REALMS_TERMS.put("冒险者套装", "探险者套装");
+        ORIGIN_REALMS_TERMS.put("冒险者手杖", "探险者手杖");
+        ORIGIN_REALMS_TERMS.put("冒险者帽", "探险者帽");
+        ORIGIN_REALMS_TERMS.put("冒险者背包", "探险者背包");
+        ORIGIN_REALMS_TERMS.put("冒险者帐篷", "探险者帐篷");
+        ORIGIN_REALMS_TERMS.put("rusty 之帽", "锈蚀之帽");
+        ORIGIN_REALMS_TERMS.put("rusty之帽", "锈蚀之帽");
 
         // 通用多人服会员等级名保留大写英文（Wynncraft 排除，因其 MYTHIC=神话品质、ELITE=精英怪）
         COMMON_RANK_TERMS.put("必须是精英", "必须是 ELITE");
@@ -223,9 +230,9 @@ public final class TermFix {
         for (int i = 0; i < n; i++) {
             char c = text.charAt(i);
             switch (c) {
-                case 'o', 'O', 'm', 'M', '或', '完', '炫', '皮', '生', '段', '宇', '联', '你', '黑',
+                case 'o', 'O', 'm', 'M', 'r', 'R', '或', '完', '炫', '皮', '生', '段', '宇', '联', '你', '黑',
                         '神', '修', '组', '牧', '幽', '软', '闪', '绵', '帕', '蔚', '关', '轮', '重', '背', '种', '模',
-                        '引', '枯', '器', '村', '强', '带', '已', '潜', '繁', '獾', '该', '使', '否', '水', '天' -> {
+                        '引', '枯', '器', '村', '强', '带', '已', '潜', '繁', '獾', '该', '使', '否', '水', '天', '冒' -> {
                     return true;
                 }
                 default -> {

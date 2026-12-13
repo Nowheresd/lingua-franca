@@ -2369,6 +2369,17 @@ public final class TextTranslator {
             if (run.isEmpty()) {
                 continue;
             }
+            // 已包含中文的样式段（如 ItemStackMixin 已译完的 "Cosmo 之帽"、"按 Shift 退出"）不再切出英文词二次机翻
+            if (containsCjk(run)) {
+                String fixed = com.linguafranca.core.TermFix.apply(run);
+                if (!fixed.equals(run)) {
+                    changed = true;
+                    parts.add(net.minecraft.util.FormattedCharSequence.forward(fixed, style));
+                } else {
+                    parts.add(net.minecraft.util.FormattedCharSequence.forward(run, style));
+                }
+                continue;
+            }
             // 同一样式内部再按 ASCII / 图标切：图标段保留原字体，文字段单独翻译
             int k = 0;
             while (k < run.length()) {
