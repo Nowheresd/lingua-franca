@@ -38,7 +38,7 @@ DEFAULT_ICON_SRC = Path(__file__).resolve().parent.parent / "docs" / "brand" / "
 
 PACK_MCMETA = {
     "pack": {
-        "description": "§aLingua Franca §7· 起源领域 UI 汉化\n§82x 高清界面贴图 (v0.0.4-beta)",
+        "description": "§aLingua Franca §7· 起源领域 UI 汉化\n§82x 高清界面贴图 (v0.0.5-beta)",
         "min_format": [75, 0],
         "max_format": [199, 99],
     }

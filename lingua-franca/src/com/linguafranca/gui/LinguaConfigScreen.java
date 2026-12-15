@@ -81,7 +81,8 @@ public class LinguaConfigScreen extends Screen {
         toggle(right, top + gap * 2, "木牌", () -> cfg.translateSigns, v -> cfg.translateSigns = v);
         toggle(left, top + gap * 3, "浮空字", () -> cfg.translateTextDisplay, v -> cfg.translateTextDisplay = v);
         toggle(right, top + gap * 3, "成就", () -> cfg.translateAdvancements, v -> cfg.translateAdvancements = v);
-        toggle(left, top + gap * 4, "出站聊天", () -> cfg.translateOutbound, v -> cfg.translateOutbound = v);
+        toggle(left, top + gap * 4, "出站聊天", () -> cfg.translateOutbound, v -> cfg.translateOutbound = v,
+                "自动将公屏聊天、私聊（/msg、/r、/w、/tell 等）以及队伍/公会/领域频道中的中文翻成英文发出。");
         toggle(right, top + gap * 4, "中文字体", () -> cfg.useDefaultFontForChinese, v -> cfg.useDefaultFontForChinese = v);
 
         int y = top + gap * 5 + 8;
@@ -116,12 +117,19 @@ public class LinguaConfigScreen extends Screen {
     }
 
     private void toggle(int x, int y, String label, Supplier<Boolean> get, Consumer<Boolean> set) {
-        Button b = Button.builder(text(label, get.get()), btn -> {
+        toggle(x, y, label, get, set, null);
+    }
+
+    private void toggle(int x, int y, String label, Supplier<Boolean> get, Consumer<Boolean> set, String tip) {
+        Button.Builder builder = Button.builder(text(label, get.get()), btn -> {
             set.accept(!get.get());
             btn.setMessage(text(label, get.get()));
             LinguaConfig.save(LinguaFrancaTranslate.configPath(), LinguaConfig.get());
-        }).bounds(x, y, W, H).build();
-        addRenderableWidget(b);
+        }).bounds(x, y, W, H);
+        if (tip != null && !tip.isEmpty()) {
+            builder.tooltip(Tooltip.create(Component.literal(tip)));
+        }
+        addRenderableWidget(builder.build());
     }
 
     private static Component text(String label, boolean on) {

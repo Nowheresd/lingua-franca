@@ -72,16 +72,16 @@ public final class DeepSeekBackend implements Backend {
 
     private static final String OUTBOUND_DEFAULT_SYSTEM = String.join("\n",
             "把玩家输入的中文翻译成地道、简短的 Minecraft 游戏聊天英文。",
-            "只输出英文，不要解释、不要引号；保留玩家名、数字和 / 开头的命令。");
+            "只输出单行纯英文，不要换行、不要解释、不要引号；保留玩家名、数字和 / 开头的命令。");
 
     private static final String OUTBOUND_OR_SYSTEM = String.join("\n",
             "把 Origin Realms 玩家输入的中文翻译成地道、简短的英文游戏聊天。",
-            "只输出英文，不要解释、不要引号；保留玩家名、数字和 / 开头命令；",
-            "常用服内术语对应：红宝石→rubies、OR币→OR-Bucks、獾币→Badger Coins、领域→realm、本月最佳领域→ROTM、天境→Aether、枯疫恶地→Blighted Badlands、拍卖行→/ah、补给箱→crate、外观→cosmetics、炫彩→finish、虹彩→iridescent、动作→gesture、背饰→back swag、玩偶→plushie、传送点→home、连签→streak、重力矿→gravitite、铂金→platinum、文物→artifact、遗物→relic、恐鸟→moa、老獾→Badger、法布里克→Fabrick。");
+            "只输出单行纯英文，不要换行、不要解释、不要引号；保留玩家名、数字和 / 开头命令；",
+            "常用服内术语对应：红宝石→rubies、OR币→OR-Bucks、獾币→Badger Coins、领域→realm、本月最佳领域→ROTM、天境→Aether、枯疫恶地→Blighted Badlands、尖塔→spire、拍卖行→/ah、补给箱→crate、外观→cosmetics、探险者套装→Adventurer Outfit、炫彩→finish、虹彩→iridescent、动作→gesture、背饰→back swag、玩偶→plushie、乐谱→music sheet、洒水器→sprinkler、种植箱→planter box、重锤→mace、传送点→home、连签→streak、重力矿→gravitite、铂金→platinum、文物→artifact、遗物→relic、恐鸟→moa、老獾→Badger、法布里克→Fabrick。");
 
     private static final String OUTBOUND_WYNN_SYSTEM = String.join("\n",
             "把 Wynncraft 玩家输入的中文翻译成地道、简短的英文 RPG 游戏聊天。",
-            "只输出英文，不要解释、不要引号；保留玩家名、数字和 / 开头命令；",
+            "只输出单行纯英文，不要换行、不要解释、不要引号；保留玩家名、数字和 / 开头命令；",
             "常用服内术语对应：液态绿宝石→LE、绿宝石→emeralds、地牢→dungeon、团本→raid、寻宝跑图→lootrun、符文粉→powder、德特拉斯→Detlas、拉格尼→Ragni、温恩→Wynn。");
 
     private final LinguaConfig config;

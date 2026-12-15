@@ -1,5 +1,33 @@
 # 更新日志 / Changelog
 
+## v0.0.5-beta — 公开测试版 (Public Beta)
+
+### 中文
+**重点更新**
+- **全面修复私聊与频道命令无法出站英文的问题**：
+  - 在 `ClientPacketListenerMixin` 中新增 `sendCommand` 拦截（此前仅拦截公屏 `sendChat`），现在所有私聊命令（`/msg`、`/tell`、`/w`、`/whisper`、`/pm`、`/dm`、`/m`、`/t`、`/fmsg`、`/friend msg`、`/mail send` 及带命名空间的 `minecraft:msg`、`essentials:w` 等）与快捷回复（`/r`、`/reply`）均可自动将中文消息体翻成英文发出，并完整保留命令前缀与目标玩家 ID；
+  - 同步支持队伍/公会/领域/聊天室/喊话/交易/动作等频道命令（`/p`、`/pc`、`/party chat`、`/g`、`/gc`、`/guild chat`、`/rc`、`/realm chat`、`/chat <频道>`、`/shout`、`/trade`、`/me`、`/say`、`/tm` 等），同时精准放行管理类子命令（如 `/p invite`、`/p rename`、`/g motd`、`/realm name`、`/ah`、`/home` 等），绝不误翻；
+  - 新增 Brigadier `SignableCommand` 自动兜底识别：服务器若使用标准 `MessageArgument` 注册其他自定义私聊/频道命令也能自动适配，并保留 MC 26.4 原生消息签名；
+  - 公屏出站同步保护开头 `@玩家名` 提及与 `!`/`#` 频道前缀，并自动学习私聊目标 ID 供 `NameGuard` 保护。
+- **出站并发排队、防踢清洗与高频零延迟词表增强**：
+  - 用有序异步队列（FIFO）替代原有的单 `BUSY` 锁：连续快发多条中文公屏/私聊消息时并行翻译并严格按发送顺序发出，不再出现第二条漏翻成原始中文或 `/r` 抢跑在 `/msg` 之前的问题；
+  - 新增单行清洗（过滤换行符、控制字符与 `§` 格式码）、256 字符协议上限截断（按词边界裁剪）与断线连接状态校验，防止长译文或异常字符导致被服务器踢出；
+  - 扩充 `OutboundGlossary` 常用私聊/回复短句并支持自动忽略末尾标点（如 `谢谢！`、`在吗？`、`不客气~`），命中即零延迟、零 Token 直发；同步完善起源领域出站术语提示词与设置界面提示。
+
+### English
+**Highlights**
+- **Fixed Outbound English Translation in Private Messages & Channel Commands**:
+  - Hooked `ClientPacketListener.sendCommand` alongside `sendChat` so all private-message commands (`/msg`, `/tell`, `/w`, `/whisper`, `/pm`, `/dm`, `/m`, `/t`, `/fmsg`, `/friend msg`, `/mail send`, plus namespaced forms like `minecraft:msg`) and quick replies (`/r`, `/reply`) now translate Chinese message bodies to English while preserving command prefixes and recipient handles;
+  - Added full support for party/guild/realm/chatroom/shout/trade/emote commands (`/p`, `/pc`, `/party chat`, `/g`, `/gc`, `/guild chat`, `/rc`, `/realm chat`, `/chat <channel>`, `/shout`, `/trade`, `/me`, `/say`, `/tm`), while explicitly bypassing management subcommands (`/p invite`, `/p rename`, `/g motd`, `/realm name`, `/ah`, `/home`, etc.);
+  - Added Brigadier `SignableCommand` fallback to automatically detect custom server commands using standard `MessageArgument` while keeping MC 26.4 message signing intact;
+  - Preserved leading `@player` mentions and `!`/`#` channel sigils in public chat and taught DM targets to `NameGuard`.
+- **Ordered Async Queue, Packet Sanitization & Expanded Instant Glossary**:
+  - Replaced the single `BUSY` boolean with a FIFO ordered async queue so rapid consecutive messages translate in parallel and send strictly in order (preventing dropped Chinese messages or `/r` overtaking `/msg`);
+  - Added outbound payload sanitization (stripping newlines, control chars, and `§` codes), word-aware 256-character protocol cap enforcement, and connection liveness checks before dispatch;
+  - Expanded `OutboundGlossary` with common DM/reply phrases and trailing punctuation tolerance for zero-latency, zero-token replies, and refined Origin Realms outbound prompt terms.
+
+---
+
 ## v0.0.4-beta — 公开测试版 (Public Beta)
 
 ### 中文

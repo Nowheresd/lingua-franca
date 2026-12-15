@@ -11,7 +11,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ClientPacketListenerMixin {
     @Inject(method = "sendChat", at = @At("HEAD"), cancellable = true)
     private void lingua$sendChat(String message, CallbackInfo ci) {
-        if (OutboundChat.handle((ClientPacketListener) (Object) this, message)) {
+        if (OutboundChat.handleChat((ClientPacketListener) (Object) this, message)) {
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "sendCommand", at = @At("HEAD"), cancellable = true)
+    private void lingua$sendCommand(String command, CallbackInfo ci) {
+        if (OutboundChat.handleCommand((ClientPacketListener) (Object) this, command)) {
             ci.cancel();
         }
     }
