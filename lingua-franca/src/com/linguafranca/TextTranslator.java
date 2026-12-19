@@ -2359,6 +2359,104 @@ public final class TextTranslator {
 
         java.util.List<net.minecraft.util.FormattedCharSequence> parts = new java.util.ArrayList<>();
         boolean changed = false;
+        StringBuilder rawJoined = new StringBuilder();
+        for (String t : texts) {
+            if (t != null && !t.isEmpty()) {
+                rawJoined.append(t.indexOf('\u00a7') >= 0 ? net.minecraft.ChatFormatting.stripFormatting(t) : t);
+            }
+        }
+        String rawLine = rawJoined.toString();
+        boolean tryMergeSeq = texts.size() > 1
+                && (rawLine.indexOf('%') >= 0 || STOCK_LEFT_HINT.matcher(rawLine).find());
+        if (tryMergeSeq) {
+            java.util.List<InlinePart> seqParts = new java.util.ArrayList<>();
+            for (int i = 0; i < texts.size(); i++) {
+                String run = texts.get(i);
+                net.minecraft.network.chat.Style style = styles.get(i);
+                if (run.indexOf('\u00a7') >= 0) {
+                    run = net.minecraft.ChatFormatting.stripFormatting(run);
+                }
+                if (run.isEmpty()) {
+                    continue;
+                }
+                if (containsCjk(run)) {
+                    seqParts.add(new InlinePart(run, style, false, false, null, null));
+                    continue;
+                }
+                int k = 0;
+                while (k < run.length()) {
+                    boolean ascii = run.charAt(k) <= 0x7E;
+                    int j = k + 1;
+                    while (j < run.length() && (run.charAt(j) <= 0x7E) == ascii) {
+                        j++;
+                    }
+                    seqParts.add(new InlinePart(run.substring(k, j), style, false, ascii, null, null));
+                    k = j;
+                }
+            }
+            java.util.function.BiConsumer<String, net.minecraft.network.chat.Style> sink =
+                    (s, st) -> parts.add(net.minecraft.util.FormattedCharSequence.forward(s, st));
+            boolean[] mergedChanged = new boolean[1];
+            int idx = 0;
+            while (idx < seqParts.size()) {
+                int pctEnd = matchSplitPercent(seqParts, idx, protect);
+                if (pctEnd > idx + 1) {
+                    emitMergedPercentGroup(sink, seqParts, idx, pctEnd, mergedChanged, s -> translateString(s, protect));
+                    idx = pctEnd;
+                    continue;
+                }
+                int leftEnd = matchSplitStockLeft(seqParts, idx, protect);
+                if (leftEnd > idx + 1) {
+                    emitMergedStockLeft(sink, seqParts, idx, leftEnd, mergedChanged);
+                    idx = leftEnd;
+                    continue;
+                }
+                InlinePart p = seqParts.get(idx);
+                String piece = p.text();
+                net.minecraft.network.chat.Style style = p.style();
+                if (containsCjk(piece)) {
+                    String fixed = com.linguafranca.core.TermFix.apply(piece);
+                    if (!fixed.equals(piece)) {
+                        mergedChanged[0] = true;
+                        parts.add(net.minecraft.util.FormattedCharSequence.forward(fixed, style));
+                    } else {
+                        parts.add(net.minecraft.util.FormattedCharSequence.forward(piece, style));
+                    }
+                    idx++;
+                    continue;
+                }
+                if (p.ascii()) {
+                    String trimmedPiece = piece.trim();
+                    if (!trimmedPiece.isEmpty()
+                            && (NameGuard.isProtectedToken(protect, trimmedPiece)
+                            || NameGuard.isKnownName(trimmedPiece)
+                            || NameGuard.isLikelyHandle(trimmedPiece))) {
+                        parts.add(net.minecraft.util.FormattedCharSequence.forward(piece, style));
+                        idx++;
+                        continue;
+                    }
+                    String zh = translateString(piece, protect);
+                    if (!zh.equals(piece)) {
+                        mergedChanged[0] = true;
+                        parts.add(net.minecraft.util.FormattedCharSequence.forward(zh, cjkFont(style)));
+                        idx++;
+                        continue;
+                    }
+                }
+                String fixed = com.linguafranca.core.TermFix.apply(piece);
+                if (!fixed.equals(piece)) {
+                    mergedChanged[0] = true;
+                    parts.add(net.minecraft.util.FormattedCharSequence.forward(fixed, style));
+                } else {
+                    parts.add(net.minecraft.util.FormattedCharSequence.forward(piece, style));
+                }
+                idx++;
+            }
+            if (!mergedChanged[0]) {
+                return seq;
+            }
+            return net.minecraft.util.FormattedCharSequence.composite(parts);
+        }
         for (int i = 0; i < texts.size(); i++) {
             String run = texts.get(i);
             net.minecraft.network.chat.Style style = styles.get(i);
@@ -2969,7 +3067,7 @@ public final class TextTranslator {
     }
 
     private static void emitSlice(
-            MutableComponent out,
+            java.util.function.BiConsumer<String, net.minecraft.network.chat.Style> sink,
             java.util.List<InlinePart> parts,
             int start,
             int end,
@@ -2985,7 +3083,7 @@ public final class TextTranslator {
             int s = Math.max(partStart, sliceStart);
             int e = Math.min(partEnd, sliceEnd);
             if (s < e) {
-                out.append(Component.literal(t.substring(s - partStart, e - partStart)).setStyle(p.style()));
+                sink.accept(t.substring(s - partStart, e - partStart), p.style());
             }
         }
     }
@@ -3010,6 +3108,15 @@ public final class TextTranslator {
             int start,
             int end,
             boolean[] changed) {
+        emitMergedStockLeft((s, st) -> out.append(Component.literal(s).setStyle(st)), parts, start, end, changed);
+    }
+
+    private static void emitMergedStockLeft(
+            java.util.function.BiConsumer<String, net.minecraft.network.chat.Style> sink,
+            java.util.List<InlinePart> parts,
+            int start,
+            int end,
+            boolean[] changed) {
         StringBuilder sb = new StringBuilder();
         for (int k = start; k < end; k++) {
             sb.append(parts.get(k).text());
@@ -3018,7 +3125,7 @@ public final class TextTranslator {
         if (!m.matches()) {
             for (int k = start; k < end; k++) {
                 InlinePart p = parts.get(k);
-                out.append(Component.literal(p.text()).setStyle(p.style()));
+                sink.accept(p.text(), p.style());
             }
             return;
         }
@@ -3028,29 +3135,29 @@ public final class TextTranslator {
         net.minecraft.network.chat.Style leftStyle = styleAtChar(
                 parts, start, end, m.start(8), parts.get(end - 1).style());
         if (!lead.isEmpty()) {
-            out.append(Component.literal(lead).setStyle(parts.get(start).style()));
+            sink.accept(lead, parts.get(start).style());
         }
-        out.append(Component.literal("剩余 ").setStyle(cjkStyle(leftStyle)));
-        emitSlice(out, parts, start, end, m.start(2), m.end(2));
+        sink.accept("剩余 ", cjkStyle(leftStyle));
+        emitSlice(sink, parts, start, end, m.start(2), m.end(2));
         if (m.group(3) != null) {
             String sep = m.group(3);
             if (sep.indexOf('/') >= 0) {
-                emitSlice(out, parts, start, end, m.start(3), m.end(3));
+                emitSlice(sink, parts, start, end, m.start(3), m.end(3));
             } else {
                 int sepWordIdx = m.start(3);
                 while (sepWordIdx < m.end(3) && Character.isWhitespace(sb.charAt(sepWordIdx))) {
                     sepWordIdx++;
                 }
                 net.minecraft.network.chat.Style sepStyle = styleAtChar(parts, start, end, sepWordIdx, leftStyle);
-                out.append(Component.literal(" / ").setStyle(sepStyle));
+                sink.accept(" / ", sepStyle);
             }
-            emitSlice(out, parts, start, end, m.start(4), m.end(4));
+            emitSlice(sink, parts, start, end, m.start(4), m.end(4));
         } else if (m.group(6) != null) {
             net.minecraft.network.chat.Style unitStyle = styleAtChar(parts, start, end, m.start(6), leftStyle);
-            out.append(Component.literal(" " + translateStockUnit(m.group(6))).setStyle(cjkStyle(unitStyle)));
+            sink.accept(" " + translateStockUnit(m.group(6)), cjkStyle(unitStyle));
         }
         if (!tail.isEmpty()) {
-            out.append(Component.literal(tail).setStyle(parts.get(end - 1).style()));
+            sink.accept(tail, parts.get(end - 1).style());
         }
     }
 
@@ -3159,6 +3266,16 @@ public final class TextTranslator {
             int end,
             boolean[] changed,
             java.util.function.Function<String, String> translator) {
+        emitMergedPercentGroup((s, st) -> out.append(Component.literal(s).setStyle(st)), parts, start, end, changed, translator);
+    }
+
+    private static void emitMergedPercentGroup(
+            java.util.function.BiConsumer<String, net.minecraft.network.chat.Style> sink,
+            java.util.List<InlinePart> parts,
+            int start,
+            int end,
+            boolean[] changed,
+            java.util.function.Function<String, String> translator) {
         StringBuilder sb = new StringBuilder();
         net.minecraft.network.chat.Style phraseStyle = parts.get(end - 1).style();
         for (int k = start; k < end; k++) {
@@ -3182,13 +3299,13 @@ public final class TextTranslator {
         if (zh == null || zh.isBlank() || zh.equals(core)) {
             for (int k = start; k < end; k++) {
                 InlinePart p = parts.get(k);
-                out.append(Component.literal(p.text()).setStyle(p.style()));
+                sink.accept(p.text(), p.style());
             }
             return;
         }
         changed[0] = true;
         if (leadEnd > 0) {
-            out.append(Component.literal(raw.substring(0, leadEnd)).setStyle(parts.get(start).style()));
+            sink.accept(raw.substring(0, leadEnd), parts.get(start).style());
         }
         net.minecraft.network.chat.Style baseCjk = cjkStyle(phraseStyle);
         boolean allSame = true;
@@ -3199,7 +3316,7 @@ public final class TextTranslator {
             }
         }
         if (allSame) {
-            out.append(Component.literal(zh).setStyle(baseCjk));
+            sink.accept(zh, baseCjk);
         } else {
             net.minecraft.network.chat.Style[] perChar = new net.minecraft.network.chat.Style[zh.length()];
             java.util.Arrays.fill(perChar, baseCjk);
@@ -3240,12 +3357,12 @@ public final class TextTranslator {
                 while (j < zh.length() && perChar[j].equals(st)) {
                     j++;
                 }
-                out.append(Component.literal(zh.substring(idx, j)).setStyle(st));
+                sink.accept(zh.substring(idx, j), st);
                 idx = j;
             }
         }
         if (tailStart < raw.length()) {
-            out.append(Component.literal(raw.substring(tailStart)).setStyle(parts.get(end - 1).style()));
+            sink.accept(raw.substring(tailStart), parts.get(end - 1).style());
         }
     }
 
