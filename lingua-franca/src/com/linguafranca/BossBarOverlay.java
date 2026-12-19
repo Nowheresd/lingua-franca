@@ -4,6 +4,7 @@ import com.linguafranca.dialogue.WynnDialogueInlineMaskStyle;
 import com.linguafranca.mixin.WynnDialogueTextRendererAccessor;
 import java.util.ArrayList;
 import java.util.BitSet;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -22,13 +23,15 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 
 /**
- * 零偏移翻译 Origin Realms 顶部自定义 BossBar（{@code minecraft:boss_bar_1/2/3}）里的地名、
- * 玩家领域名与活动标题（例如 {@code Origin Isles} → {@code 起源群岛}、
- * {@code mayor_mayo's Realm} → {@code mayor_mayo 的领域}）。
+ * 翻译 Origin Realms 顶部自定义 BossBar（{@code minecraft:boss_bar_1/2/3}）里的地名、
+ * 玩家领域名、按键提示与活动标题（例如 {@code Marketplace} → {@code 市场}、
+ * {@code Origin Isles} → {@code 起源群岛}、{@code mayor_mayo's Realm} → {@code mayor_mayo 的领域}）。
  *
- * <p>通过 {@link WynnDialogueInlineMaskStyle} 隐藏原英文（保持 {@code x} 游标 0 偏移，
- * 黑色胶囊底图、左侧图标、{@code VISITOR} 徽章与右侧时间完全不错位），再用 {@code minecraft:default}
- * 按字体 {@code ascent} 对齐并居中重绘中文。
+ * <p>优先使用<b>动态贴合胶囊重绘</b>：识别 Origin Realms 的胶囊底图切字（{@code U+A201..U+A209}，
+ * {@code 0x80000000}、高 14px、两端 1px 圆角切边），按译文实际宽度收缩或扩展每个胶囊，
+ * 保留原始内边距、图标、徽章、胶囊间距并整行重新居中；这样 2 字短词（如「市场」）不会显得框大字小，
+ * 偏长译文也不会被防溢出策略跳过。
+ * 若遇到不含胶囊底图或含胶囊外未知元素的 BossBar，则自动回退到零偏移透明遮罩模式，确保绝不错位。
  */
 public final class BossBarOverlay {
     private static final FontDescription DEFAULT_FONT =
@@ -38,11 +41,21 @@ public final class BossBarOverlay {
 
     private static final int ZERO_WIDTH_NON_JOINER = 0x200C;
     private static final int OR_NEG_ONE = 0xC1FA;
+    private static final int PILL_END_CP = 0xA201;
+    private static final int PILL_CENTER_MIN_CP = 0xA202;
+    private static final int PILL_CENTER_MAX_CP = 0xA209;
+    private static final int PILL_HEIGHT = 14;
+    private static final int PILL_BG_BASE_ALPHA = 128;
+    private static final int TEXT_TO_BG_ASCENT_DELTA = 3;
     private static final int VANILLA_ASCENT = 7;
+
     private static final float MAX_WORD_GAP_PX = 6.5f;
     private static final float SPACE_INSERT_GAP_PX = 2.0f;
     private static final float MAX_ASCII_ADVANCE = 10.0f;
     private static final float WIDTH_OVERFLOW_TOL_PX = 3.0f;
+    private static final float PILL_MERGE_TOL_PX = 2.0f;
+    private static final float PILL_HIT_PAD_PX = 2.5f;
+    private static final float MIN_PILL_WIDTH_PX = 12.0f;
     private static final int MAX_PARSE_CACHE = 16;
 
     private static final Pattern CLOCK_LIKE =
@@ -96,60 +109,253 @@ public final class BossBarOverlay {
             if (parsed == null || parsed.spans.isEmpty()) {
                 return false;
             }
-            BitSet maskedSlots = null;
-            List<OverlayDraw> draws = null;
-            for (TextSpan span : parsed.spans) {
-                String zh = translateLabel(span.text);
-                if (zh == null || zh.isBlank() || zh.equalsIgnoreCase(span.text)) {
-                    continue;
+            if (parsed.dynamicPillsReady) {
+                DynamicLayout layout = buildDynamicLayout(parsed, x, y, BossBarOverlay::translateLabel,
+                        (zh, st) -> font.width(Component.literal(zh).setStyle(st)));
+                if (layout != null) {
+                    renderDynamicLayout(gfx, font, layout, color, dropShadow);
+                    return true;
                 }
-                Style drawStyle = span.style.withFont(DEFAULT_FONT);
-                Component zhComp = Component.literal(zh).setStyle(drawStyle);
-                int zhWidth = font.width(zhComp);
-                float spanWidth = span.width();
-                if (zhWidth > spanWidth + WIDTH_OVERFLOW_TOL_PX) {
-                    continue;
-                }
-                if (maskedSlots == null) {
-                    maskedSlots = new BitSet();
-                    draws = new ArrayList<>(parsed.spans.size());
-                }
-                for (int slot : span.slots) {
-                    maskedSlots.set(slot);
-                }
-                int drawX = Math.round(x + span.minX + (spanWidth - zhWidth) * 0.5f);
-                int drawY = y + (VANILLA_ASCENT - span.ascent);
-                draws.add(new OverlayDraw(zhComp, drawX, drawY));
             }
-            if (draws == null || draws.isEmpty()) {
-                return false;
-            }
-
-            final FormattedCharSequence origSeq = parsed.seq;
-            final BitSet maskBits = maskedSlots;
-            FormattedCharSequence maskedSeq = sink -> {
-                int[] slot = {0};
-                return origSeq.accept((index, style, cp) -> {
-                    int cur = slot[0]++;
-                    Style out = maskBits.get(cur) ? WynnDialogueInlineMaskStyle.mask(style) : style;
-                    return sink.accept(index, out, cp);
-                });
-            };
-
-            RENDERING_DEPTH.set(RENDERING_DEPTH.get() + 1);
-            try {
-                gfx.text(font, maskedSeq, x, y, color, dropShadow);
-                for (OverlayDraw draw : draws) {
-                    gfx.text(font, draw.component, draw.x, draw.y, color, dropShadow);
-                }
-            } finally {
-                int cur = RENDERING_DEPTH.get();
-                RENDERING_DEPTH.set(cur > 0 ? cur - 1 : 0);
-            }
-            return true;
+            return renderFallbackZeroOffset(gfx, font, parsed, x, y, color, dropShadow);
         } catch (Throwable ignored) {
             return false;
         }
+    }
+
+    private static boolean renderFallbackZeroOffset(
+            GuiGraphicsExtractor gfx,
+            Font font,
+            ParsedBossBar parsed,
+            int x,
+            int y,
+            int color,
+            boolean dropShadow
+    ) {
+        BitSet maskedSlots = null;
+        List<OverlayDraw> draws = null;
+        for (TextSpan span : parsed.spans) {
+            String zh = translateLabel(span.text);
+            if (zh == null || zh.isBlank() || zh.equalsIgnoreCase(span.text)) {
+                continue;
+            }
+            Style drawStyle = span.style.withFont(DEFAULT_FONT);
+            Component zhComp = Component.literal(zh).setStyle(drawStyle);
+            int zhWidth = font.width(zhComp);
+            float spanWidth = span.width();
+            if (zhWidth > spanWidth + WIDTH_OVERFLOW_TOL_PX) {
+                continue;
+            }
+            if (maskedSlots == null) {
+                maskedSlots = new BitSet();
+                draws = new ArrayList<>(parsed.spans.size());
+            }
+            for (int slot : span.slots) {
+                maskedSlots.set(slot);
+            }
+            int drawX = Math.round(x + span.minX + (spanWidth - zhWidth) * 0.5f);
+            int drawY = y + (VANILLA_ASCENT - span.ascent);
+            draws.add(new OverlayDraw(zhComp, drawX, drawY));
+        }
+        if (draws == null || draws.isEmpty()) {
+            return false;
+        }
+
+        final FormattedCharSequence origSeq = parsed.seq;
+        final BitSet maskBits = maskedSlots;
+        FormattedCharSequence maskedSeq = sink -> {
+            int[] slot = {0};
+            return origSeq.accept((index, style, cp) -> {
+                int cur = slot[0]++;
+                Style out = maskBits.get(cur) ? WynnDialogueInlineMaskStyle.mask(style) : style;
+                return sink.accept(index, out, cp);
+            });
+        };
+
+        RENDERING_DEPTH.set(RENDERING_DEPTH.get() + 1);
+        try {
+            gfx.text(font, maskedSeq, x, y, color, dropShadow);
+            for (OverlayDraw draw : draws) {
+                gfx.text(font, draw.component, draw.x, draw.y, color, dropShadow);
+            }
+        } finally {
+            int cur = RENDERING_DEPTH.get();
+            RENDERING_DEPTH.set(cur > 0 ? cur - 1 : 0);
+        }
+        return true;
+    }
+
+    private static void renderDynamicLayout(
+            GuiGraphicsExtractor gfx,
+            Font font,
+            DynamicLayout layout,
+            int color,
+            boolean dropShadow
+    ) {
+        int rawAlpha = (color >>> 24) & 0xFF;
+        if (rawAlpha == 0) {
+            rawAlpha = 255;
+        }
+        int pillAlpha = Math.round(PILL_BG_BASE_ALPHA * (rawAlpha / 255.0f));
+        int pillColor = pillAlpha << 24;
+
+        RENDERING_DEPTH.set(RENDERING_DEPTH.get() + 1);
+        try {
+            for (PillDraw pill : layout.pills) {
+                int px = pill.x;
+                int py = pill.topY;
+                int w = pill.width;
+                if (w < 2) {
+                    gfx.fill(px, py, px + Math.max(1, w), py + PILL_HEIGHT, pillColor);
+                } else {
+                    int innerW = w - 2;
+                    // 左端 1px 圆角切边
+                    gfx.fill(px, py + 1, px + 1, py + PILL_HEIGHT - 1, pillColor);
+                    // 中央平底主体
+                    gfx.fill(px + 1, py, px + 1 + innerW, py + PILL_HEIGHT, pillColor);
+                    // 右端 1px 圆角切边
+                    gfx.fill(px + 1 + innerW, py + 1, px + 2 + innerW, py + PILL_HEIGHT - 1, pillColor);
+                }
+            }
+            for (GlyphDraw g : layout.glyphs) {
+                FormattedCharSequence single = sink -> sink.accept(0, g.style, g.cp);
+                gfx.text(font, single, g.x, g.y, color, dropShadow);
+            }
+            for (OverlayDraw draw : layout.labels) {
+                gfx.text(font, draw.component, draw.x, draw.y, color, dropShadow);
+            }
+        } finally {
+            int cur = RENDERING_DEPTH.get();
+            RENDERING_DEPTH.set(cur > 0 ? cur - 1 : 0);
+        }
+    }
+
+    static DynamicLayout buildDynamicLayout(
+            ParsedBossBar parsed,
+            int originX,
+            int originY,
+            java.util.function.Function<String, String> translator,
+            java.util.function.BiFunction<String, Style, Integer> widthFn
+    ) {
+        if (parsed == null || !parsed.dynamicPillsReady || parsed.pills.isEmpty()) {
+            return null;
+        }
+        // 1. 预翻译每个 span，若没有任何译文命中则交回原版绘制
+        Map<TextSpan, String> zhBySpan = new IdentityHashMap<>();
+        Map<TextSpan, Integer> zhWidthBySpan = new IdentityHashMap<>();
+        boolean anyChanged = false;
+        for (TextSpan span : parsed.spans) {
+            String zh = translator.apply(span.text);
+            if (zh == null || zh.isBlank() || zh.equalsIgnoreCase(span.text)) {
+                continue;
+            }
+            Style drawStyle = span.style.withFont(DEFAULT_FONT);
+            int zw = widthFn.apply(zh, drawStyle);
+            zhBySpan.put(span, zh);
+            zhWidthBySpan.put(span, zw);
+            anyChanged = true;
+        }
+        if (!anyChanged) {
+            return null;
+        }
+
+        // 2. 将每个被译出的 span 槽位标出（其余槽位的前景字形保持原样并随胶囊重排）
+        BitSet translatedSlots = new BitSet();
+        for (TextSpan span : zhBySpan.keySet()) {
+            for (int slot : span.slots) {
+                translatedSlots.set(slot);
+            }
+        }
+
+        // 3. 按 bgAscent 分行处理，每行独立按自身原始总宽重新居中
+        Map<Integer, List<Pill>> rows = new HashMap<>();
+        for (Pill pill : parsed.pills) {
+            rows.computeIfAbsent(pill.bgAscent, k -> new ArrayList<>()).add(pill);
+        }
+
+        List<PillDraw> pillDraws = new ArrayList<>(parsed.pills.size());
+        List<GlyphDraw> glyphDraws = new ArrayList<>(parsed.fgGlyphs.size());
+        List<OverlayDraw> labelDraws = new ArrayList<>(zhBySpan.size());
+
+        for (Map.Entry<Integer, List<Pill>> rowEntry : rows.entrySet()) {
+            int bgAscent = rowEntry.getKey();
+            List<Pill> rowPills = rowEntry.getValue();
+            rowPills.sort(Comparator.comparingDouble(p -> p.minX));
+
+            float origRowLeft = rowPills.get(0).minX;
+            float origRowRight = rowPills.get(rowPills.size() - 1).maxX;
+            float origRowWidth = origRowRight - origRowLeft;
+
+            float[] newWidths = new float[rowPills.size()];
+            List<List<Item>> pillItems = new ArrayList<>(rowPills.size());
+            float newRowWidth = 0.0f;
+
+            for (int pi = 0; pi < rowPills.size(); pi++) {
+                Pill pill = rowPills.get(pi);
+                List<Item> items = new ArrayList<>();
+                for (TextSpan span : parsed.spans) {
+                    if (span.pillIndex == pill.index && zhBySpan.containsKey(span)) {
+                        items.add(new Item(span.minX, span.maxX, span, null));
+                    }
+                }
+                for (FgGlyph g : parsed.fgGlyphs) {
+                    if (g.pillIndex == pill.index && !translatedSlots.get(g.slot)) {
+                        items.add(new Item(g.minX, g.maxX, null, g));
+                    }
+                }
+                items.sort(Comparator.comparingDouble(it -> it.minX));
+                pillItems.add(items);
+
+                float delta = 0.0f;
+                for (Item it : items) {
+                    if (it.span != null) {
+                        delta += zhWidthBySpan.get(it.span) - it.span.width();
+                    }
+                }
+                float nw = Math.max(MIN_PILL_WIDTH_PX, pill.width() + delta);
+                newWidths[pi] = nw;
+                newRowWidth += nw;
+                if (pi > 0) {
+                    float gap = Math.max(0.0f, pill.minX - rowPills.get(pi - 1).maxX);
+                    newRowWidth += gap;
+                }
+            }
+
+            float cursorPillX = originX + origRowLeft + (origRowWidth - newRowWidth) * 0.5f;
+            int topY = originY + (VANILLA_ASCENT - bgAscent);
+
+            for (int pi = 0; pi < rowPills.size(); pi++) {
+                Pill pill = rowPills.get(pi);
+                float nw = newWidths[pi];
+                int pillX = Math.round(cursorPillX);
+                pillDraws.add(new PillDraw(pillX, topY, Math.round(nw)));
+
+                float shiftX = 0.0f;
+                for (Item it : pillItems.get(pi)) {
+                    if (it.span != null) {
+                        String zh = zhBySpan.get(it.span);
+                        int zw = zhWidthBySpan.get(it.span);
+                        Style drawStyle = it.span.style.withFont(DEFAULT_FONT);
+                        int drawX = Math.round(cursorPillX + (it.minX - pill.minX) + shiftX);
+                        int drawY = originY + (VANILLA_ASCENT - it.span.ascent);
+                        labelDraws.add(new OverlayDraw(Component.literal(zh).setStyle(drawStyle), drawX, drawY));
+                        shiftX += zw - it.span.width();
+                    } else {
+                        FgGlyph g = it.glyph;
+                        int drawX = Math.round(cursorPillX + (g.minX - pill.minX) + shiftX);
+                        glyphDraws.add(new GlyphDraw(g.cp, g.style, drawX, originY));
+                    }
+                }
+
+                cursorPillX += nw;
+                if (pi + 1 < rowPills.size()) {
+                    float gap = Math.max(0.0f, rowPills.get(pi + 1).minX - pill.maxX);
+                    cursorPillX += gap;
+                }
+            }
+        }
+
+        return new DynamicLayout(pillDraws, glyphDraws, labelDraws);
     }
 
     private static ParsedBossBar getOrParse(Font font, Component text) {
@@ -177,7 +383,7 @@ public final class BossBarOverlay {
         PARSE_CACHE.put(key, value);
     }
 
-    /** 判断组件是否含 Origin Realms 专用 boss_bar_1/2/3 字体（若是，交由 BossBarOverlay 零偏移接管）。 */
+    /** 判断组件是否含 Origin Realms 专用 boss_bar_1/2/3 字体（若是，交由 BossBarOverlay 接管）。 */
     public static boolean containsBossBarFont(Component component) {
         if (component == null) {
             return false;
@@ -239,12 +445,18 @@ public final class BossBarOverlay {
         return base == Integer.MIN_VALUE ? Integer.MIN_VALUE : base + raiseOffset;
     }
 
+    private static boolean isPillBgGlyph(int cp, int textAscent) {
+        return textAscent != Integer.MIN_VALUE && cp >= PILL_END_CP && cp <= PILL_CENTER_MAX_CP;
+    }
+
     static ParsedBossBar parse(FormattedCharSequence seq, AdvanceLookup advances) {
         List<TextSpan> spans = new ArrayList<>();
-        SpanBuilder cur = null;
+        List<Pill> pills = new ArrayList<>();
+        List<FgGlyph> fgGlyphs = new ArrayList<>();
         float[] cursorX = {0.0f};
         int[] slotIdx = {0};
         SpanBuilder[] holder = {null};
+        PillBuilder[] pillHolder = {null};
 
         seq.accept((index, style, cp) -> {
             int slot = slotIdx[0]++;
@@ -263,6 +475,36 @@ public final class BossBarOverlay {
             }
 
             int ascent = bossBarAscent(font);
+            if (isPillBgGlyph(cp, ascent)) {
+                if (holder[0] != null) {
+                    finishSpan(holder[0], spans);
+                    holder[0] = null;
+                }
+                int bgAscent = ascent + TEXT_TO_BG_ASCENT_DELTA;
+                float sliceEnd = gx + Math.max(1.0f, adv - 1.0f);
+                PillBuilder pb = pillHolder[0];
+                if (pb != null && pb.bgAscent == bgAscent
+                        && gx >= pb.minX - PILL_MERGE_TOL_PX && gx <= pb.maxX + PILL_MERGE_TOL_PX) {
+                    pb.minX = Math.min(pb.minX, gx);
+                    pb.maxX = Math.max(pb.maxX, sliceEnd);
+                } else {
+                    if (pb != null) {
+                        pills.add(new Pill(pills.size(), pb.bgAscent, pb.minX, pb.maxX));
+                    }
+                    pillHolder[0] = new PillBuilder(bgAscent, gx, sliceEnd);
+                }
+                return true;
+            }
+            if (pillHolder[0] != null && adv > 0.0f) {
+                pills.add(new Pill(pills.size(), pillHolder[0].bgAscent, pillHolder[0].minX, pillHolder[0].maxX));
+                pillHolder[0] = null;
+            }
+
+            // 记录所有可见前景字形（含图标、徽章、时钟数字与文本），用于胶囊归属与动态重排
+            if (adv > 0.0f) {
+                fgGlyphs.add(new FgGlyph(slot, cp, st, ascent, gx, gx + adv));
+            }
+
             boolean isAsciiText = ascent != Integer.MIN_VALUE
                     && cp >= 0x21 && cp <= 0x7E
                     && adv > 0.0f && adv <= MAX_ASCII_ADVANCE;
@@ -302,11 +544,56 @@ public final class BossBarOverlay {
             return true;
         });
 
-        cur = holder[0];
-        if (cur != null) {
-            finishSpan(cur, spans);
+        if (holder[0] != null) {
+            finishSpan(holder[0], spans);
         }
-        return new ParsedBossBar(seq, spans);
+        if (pillHolder[0] != null) {
+            pills.add(new Pill(pills.size(), pillHolder[0].bgAscent, pillHolder[0].minX, pillHolder[0].maxX));
+        }
+
+        boolean dynamicReady = assignPills(pills, spans, fgGlyphs);
+        return new ParsedBossBar(seq, spans, pills, fgGlyphs, dynamicReady);
+    }
+
+    private static boolean assignPills(List<Pill> pills, List<TextSpan> spans, List<FgGlyph> fgGlyphs) {
+        if (pills.isEmpty() || spans.isEmpty() || fgGlyphs.isEmpty()) {
+            return false;
+        }
+        // 所有可见前景字形都必须归属到某个已识别胶囊，否则安全回退到零偏移模式
+        for (FgGlyph g : fgGlyphs) {
+            int hit = findPillFor(pills, g.minX, g.maxX, g.textAscent);
+            if (hit < 0) {
+                return false;
+            }
+            g.pillIndex = hit;
+        }
+        for (TextSpan span : spans) {
+            int hit = findPillFor(pills, span.minX, span.maxX, span.ascent);
+            if (hit < 0) {
+                return false;
+            }
+            span.pillIndex = hit;
+        }
+        return true;
+    }
+
+    private static int findPillFor(List<Pill> pills, float minX, float maxX, int textAscent) {
+        float cx = (minX + maxX) * 0.5f;
+        int best = -1;
+        float bestDist = Float.MAX_VALUE;
+        for (Pill p : pills) {
+            if (textAscent != Integer.MIN_VALUE && Math.abs(p.bgAscent - (textAscent + TEXT_TO_BG_ASCENT_DELTA)) > 2) {
+                continue;
+            }
+            if (cx >= p.minX - PILL_HIT_PAD_PX && cx <= p.maxX + PILL_HIT_PAD_PX) {
+                float d = Math.abs(cx - (p.minX + p.maxX) * 0.5f);
+                if (d < bestDist) {
+                    bestDist = d;
+                    best = p.index;
+                }
+            }
+        }
+        return best;
     }
 
     private static void finishSpan(SpanBuilder b, List<TextSpan> out) {
@@ -424,15 +711,99 @@ public final class BossBarOverlay {
         }
     }
 
-    record TextSpan(String text, int ascent, Style style, float minX, float maxX, int[] slots) {
+    private static final class PillBuilder {
+        final int bgAscent;
+        float minX;
+        float maxX;
+
+        PillBuilder(int bgAscent, float minX, float maxX) {
+            this.bgAscent = bgAscent;
+            this.minX = minX;
+            this.maxX = maxX;
+        }
+    }
+
+    static final class Pill {
+        final int index;
+        final int bgAscent;
+        final float minX;
+        final float maxX;
+
+        Pill(int index, int bgAscent, float minX, float maxX) {
+            this.index = index;
+            this.bgAscent = bgAscent;
+            this.minX = minX;
+            this.maxX = maxX;
+        }
+
         float width() {
             return Math.max(0.0f, maxX - minX);
         }
     }
 
-    record ParsedBossBar(FormattedCharSequence seq, List<TextSpan> spans) {
+    static final class FgGlyph {
+        final int slot;
+        final int cp;
+        final Style style;
+        final int textAscent;
+        final float minX;
+        final float maxX;
+        int pillIndex = -1;
+
+        FgGlyph(int slot, int cp, Style style, int textAscent, float minX, float maxX) {
+            this.slot = slot;
+            this.cp = cp;
+            this.style = style;
+            this.textAscent = textAscent;
+            this.minX = minX;
+            this.maxX = maxX;
+        }
     }
 
-    private record OverlayDraw(Component component, int x, int y) {
+    static final class TextSpan {
+        final String text;
+        final int ascent;
+        final Style style;
+        final float minX;
+        final float maxX;
+        final int[] slots;
+        int pillIndex = -1;
+
+        TextSpan(String text, int ascent, Style style, float minX, float maxX, int[] slots) {
+            this.text = text;
+            this.ascent = ascent;
+            this.style = style;
+            this.minX = minX;
+            this.maxX = maxX;
+            this.slots = slots;
+        }
+
+        float width() {
+            return Math.max(0.0f, maxX - minX);
+        }
+    }
+
+    private record Item(float minX, float maxX, TextSpan span, FgGlyph glyph) {
+    }
+
+    record PillDraw(int x, int topY, int width) {
+    }
+
+    record GlyphDraw(int cp, Style style, int x, int y) {
+    }
+
+    record DynamicLayout(List<PillDraw> pills, List<GlyphDraw> glyphs, List<OverlayDraw> labels) {
+    }
+
+    record ParsedBossBar(
+            FormattedCharSequence seq,
+            List<TextSpan> spans,
+            List<Pill> pills,
+            List<FgGlyph> fgGlyphs,
+            boolean dynamicPillsReady
+    ) {
+    }
+
+    record OverlayDraw(Component component, int x, int y) {
     }
 }

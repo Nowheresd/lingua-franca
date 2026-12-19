@@ -1,5 +1,38 @@
 # 更新日志 / Changelog
 
+## v0.0.7-beta — 公开测试版 (Public Beta)
+
+### 中文
+**重点更新**
+- **Origin Realms 顶部 BossBar 动态贴合胶囊框**：
+  - `BossBarOverlay` 解析 `boss_bar_1/2/3.json` 的胶囊底图切字（`U+A201..U+A209`，高 14px、`0x80000000`、两端 1px 圆角切边），按中文译文实际宽度**自动收缩/扩展**每个胶囊并保留原图标、内边距、胶囊间距与整行居中；
+  - 彻底解决 2 字短地名（如 `Marketplace → 市场`）左右空荡显大，以及偏长提示（如 `WASD 平移视角`）被防溢出跳过的问题；遇到含未知元素的 BossBar 时自动回退零偏移遮罩模式，绝不错位。
+- **彻底修复 tooltip / 拆分节点中的 `X of Y <状态>` 翻译缺陷**：
+  - 在 `TooltipTextMixin` 走的 `TextTranslator.translateSequence0(FormattedCharSequence)` 管线接入共用 `matchSplitStockLeft` / `emitMergedStockLeft` 与 `matchSplitPercent` / `emitMergedPercentGroup`；
+  - 将库存/进度状态词从 `left`/`remaining` 泛化为 `sold` / `used` / `claimed` / `collected` / `completed` / `unlocked` / `owned` / `found` / `purchased` / `bought` / `earned` / `crafted` / `placed` / `caught` / `mined` / `harvested` / `available` 及独立 `X of Y → X / Y`（如 `36 of 400 left → 剩余 36 / 400`、`367 of 400 sold → 已售出 367 / 400`），保留各段原色，不误吞 `left-click` / `367 of 400 players`。
+- **高歧义短词防护与词库全面脱敏刷新**：
+  - `TextTranslator.lookup()` 新增 `ISOLATED_SKIP_WORDS` 与非 Wynncraft 独立全大写等级词拦截，防止本机旧缓存里残留的 `left → 左`、`in → 输入`、`and → 和`、`from → 来自` 在样式拆分时复活；
+  - 清理 `data/vanilla-zh.tsv` 中语境锁死词条（移除 `Light/Thing/Flow/Fancy/Fast/Current/AFK/Full`，修正 `Combat/Normal/Never/Visibility/Limited`），扩充 `Glossary.COMPOSE_SKIP_WORDS`；
+  - 起源领域社区词库升级为 **`originrealms-zh-dict-0.0.7-beta.tsv`（6,208 条唯一词条）**，剔除出站私聊、玩家对话、动态倒计时、语气词、等级词与过时误译，合入最新宠物/冬季/乐谱/`WASD 平移`/`# of # left/sold` 模板。
+- **本地 UI 汉化包生成脚本版本号同步**：
+  - `tools/build_ui_pack.py` 的 `pack.mcmeta` 版本号同步更新为 **`v0.0.7-beta`**（218 张 2× 贴图，对应 Origin Realms 资源包 `5cc9070e`）。
+
+### English
+**Highlights**
+- **Dynamic Resizing BossBar Capsules (Origin Realms)**:
+  - `BossBarOverlay` now parses `boss_bar_1/2/3.json` pill-background glyphs (`U+A201..U+A209`, 14px tall, `0x80000000`, 1px rounded end caps), shrinking or expanding each pill to fit the translated Chinese text while keeping original padding, icons, badges, inter-pill gaps, and horizontal row centering;
+  - Eliminates awkward empty padding around short names (`Marketplace → 市场`) and prevents longer labels (`WASD 平移视角`) from being skipped for overflow, with automatic fallback to the zero-offset masked renderer on non-standard bars.
+- **Generalized `X of Y <status>` Counter Merge Across Tooltip Sequences**:
+  - Connected `matchSplitStockLeft` / `emitMergedStockLeft` and `matchSplitPercent` / `emitMergedPercentGroup` into `TextTranslator.translateSequence0(FormattedCharSequence)` (the `TooltipTextMixin` lane);
+  - Generalized status suffixes beyond `left`/`remaining` to cover `sold`, `used`, `claimed`, `collected`, `completed`, `unlocked`, `owned`, `found`, `purchased`/`bought`, `earned`, `crafted`, `placed`, `caught`, `mined`, `harvested`, `available`, and standalone `X of Y → X / Y` (`36 of 400 left → 剩余 36 / 400`, `367 of 400 sold → 已售出 367 / 400`), preserving per-span colors without swallowing `left-click` or `367 of 400 players`.
+- **Short-Word Poison Guards & Refreshed Community Dictionary**:
+  - Added `ISOLATED_SKIP_WORDS` and non-Wynncraft standalone uppercase rank guards in `TextTranslator.lookup()`; cleaned context-locked entries from `data/vanilla-zh.tsv` and expanded `Glossary.COMPOSE_SKIP_WORDS`;
+  - Updated the Origin Realms community dictionary to **`originrealms-zh-dict-0.0.7-beta.tsv` (6,208 unique entries)** — merged latest Pets/Winter/Composer/`WASD 平移`/`# of # left/sold` templates while stripping outbound DMs, player chat, fillers, rank words, and outdated mistranslations.
+- **Companion UI Pack Generator**:
+  - Bumped `tools/build_ui_pack.py`'s `pack.mcmeta` label to **`v0.0.7-beta`** (218 2× textures synced to Origin Realms pack `5cc9070e`).
+
+---
+
 ## v0.0.6-beta — 公开测试版 (Public Beta)
 
 ### 中文
