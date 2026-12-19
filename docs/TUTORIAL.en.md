@@ -14,7 +14,7 @@ Choose whichever mode fits you best:
 1. Install **Minecraft 26.4**, **Fabric Loader ≥ 0.20.1**, and **Java 25+** (Fabric API recommended).
 2. Download from [GitHub Releases](https://github.com/Nowheresd/lingua-franca/releases):
    - `lingua-franca-0.0.6-beta.jar`
-   - *(Optional)* `originrealms-zh-dict-0.0.6-beta.tsv` — 6,199 sanitized Origin Realms translations.
+   - *(Optional)* `originrealms-zh-dict-0.0.6-beta.tsv` — 6,183 sanitized Origin Realms translations.
 3. Put `lingua-franca-0.0.6-beta.jar` in your `mods/` folder (remove any older `lingua-franca-*.jar`).
 4. Launch Minecraft.
 

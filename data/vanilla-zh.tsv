@@ -1259,7 +1259,6 @@ Lava	熔岩	block.minecraft.lava
 Lava Cauldron	装有熔岩的炼药锅	block.minecraft.lava_cauldron
 Leaf Litter	枯叶堆	block.minecraft.leaf_litter
 Lever	拉杆	block.minecraft.lever
-Light	光源方块	block.minecraft.light
 Light Blue Banner	淡蓝色旗帜	block.minecraft.light_blue_banner
 Light Blue Bed	淡蓝色床	block.minecraft.light_blue_bed
 Light Blue Candle	淡蓝色蜡烛	block.minecraft.light_blue_candle
@@ -2618,7 +2617,6 @@ Flint	燧石	item.minecraft.flint
 Flint and Steel	打火石	item.minecraft.flint_and_steel
 Flow Armor Trim	涡流盔甲纹饰	item.minecraft.flow_armor_trim_smithing_template.new
 Banner Pattern	旗帜图案	item.minecraft.flow_banner_pattern
-Flow	涡流	item.minecraft.flow_banner_pattern.desc
 Flow Banner Pattern	涡流旗帜图案	item.minecraft.flow_banner_pattern.new
 Flow Pottery Sherd	涡流纹样陶片	item.minecraft.flow_pottery_sherd
 Flower Charge	花朵盾徽	item.minecraft.flower_banner_pattern.desc
@@ -2776,7 +2774,6 @@ Minecart	矿车	item.minecraft.minecart
 Miner Pottery Shard	采矿纹样陶片	item.minecraft.miner_pottery_shard
 Miner Pottery Sherd	采矿纹样陶片	item.minecraft.miner_pottery_sherd
 Mineshaft Map	废弃矿井地图	item.minecraft.mineshaft_map
-Thing	Mojang徽标	item.minecraft.mojang_banner_pattern.desc
 Thing Banner Pattern	Mojang徽标旗帜图案	item.minecraft.mojang_banner_pattern.new
 Mooshroom Spawn Egg	哞菇刷怪蛋	item.minecraft.mooshroom_spawn_egg
 Mourner Pottery Shard	悲恸纹样陶片	item.minecraft.mourner_pottery_shard
@@ -3113,7 +3110,7 @@ Zombie Villager Spawn Egg	僵尸村民刷怪蛋	item.minecraft.zombie_villager_s
 Zombified Piglin Spawn Egg	僵尸猪灵刷怪蛋	item.minecraft.zombified_piglin_spawn_egg
 Building Blocks	建筑方块	itemGroup.buildingBlocks
 Colored Blocks	染色方块	itemGroup.coloredBlocks
-Combat	战斗用品	itemGroup.combat
+Combat	战斗	itemGroup.combat
 Consumables	消耗品	itemGroup.consumables
 Food & Drinks	食物与饮品	itemGroup.foodAndDrink
 Functional Blocks	功能方块	itemGroup.functional
@@ -3227,8 +3224,6 @@ OFF (Fastest)	关（最快）	options.biomeBlendRadius.1
 Chat Settings...	聊天设置…	options.chat
 Chunk Fade Time	区块淡入时长	options.chunkFade
 Chunk Fade: None	区块淡入：无	options.chunkFade.none
-Fancy	高品质	options.clouds.fancy
-Fast	流畅	options.clouds.fast
 Controls...	按键控制…	options.controls
 Right Click Emulation	右键单击模拟	options.ctrlClickEmulatesRightClick
 See-Through Leaves	可透视树叶	options.cutoutLeaves
@@ -3253,7 +3248,7 @@ Font Settings	字体设置	options.font.title
 Force Unicode Font	强制使用Unicode字体	options.forceUnicodeFont
 FOV	视场角	options.fov
 Quake Pro	广角	options.fov.max
-Normal	中	options.fov.min
+Normal	普通	options.fov.min
 FOV Effects	视场角效果	options.fovEffectScale
 Max Framerate	最大帧率	options.framerateLimit
 Unlimited	无限制	options.framerateLimit.max
@@ -3261,7 +3256,6 @@ Friends List	好友列表	options.friendsList
 Turn OFF	关闭	options.friendsList.confirm.turnOff
 Turn ON	开启	options.friendsList.confirm.turnOn
 Fullscreen	全屏	options.fullscreen
-Current	当前分辨率	options.fullscreen.current
 Exclusive Fullscreen Mode	独占全屏模式	options.fullscreen.exclusive.mode
 Fullscreen Resolution	全屏分辨率	options.fullscreen.resolution
 Setting unavailable	设置不可用	options.fullscreen.unavailable
@@ -3292,7 +3286,6 @@ Improved Transparency	改进透明显示	options.improvedTransparency
 In-Game Notification	游戏内通知	options.inGameNotification
 Show Friend notifications in-game	在游戏内显示好友通知。	options.inGameNotification.tooltip
 Reduce fps when	降低帧率	options.inactivityFpsLimit
-AFK	无操作时	options.inactivityFpsLimit.afk
 Minimized	最小化时	options.inactivityFpsLimit.minimized
 Invert Mouse	鼠标反转	options.invertMouse
 Invert Mouse X	反转鼠标X轴	options.invertMouseX
@@ -3316,7 +3309,7 @@ Mouse Settings...	鼠标设置…	options.mouse_settings
 Mouse Settings	鼠标设置	options.mouse_settings.title
 Open to LAN	对局域网开放	options.multiplayer.title
 Music Toast	音乐弹窗	options.musicToast
-Never	不显示	options.musicToast.never
+Never	从不	options.musicToast.never
 No music toast is shown.	不显示音乐弹窗。	options.musicToast.never.tooltip
 Pause Menu	暂停菜单	options.musicToast.pauseMenu
 Pause Menu and Toast	暂停菜单和弹窗	options.musicToast.pauseMenuAndToast
@@ -3359,10 +3352,9 @@ Distortion Effects	屏幕扭曲效果	options.screenEffectScale
 Sensitivity	鼠标灵敏度	options.sensitivity
 HYPERSPEED!!!	超高速！！！	options.sensitivity.max
 *yawn*	*哈欠*	options.sensitivity.min
-Visibility	在线状态可见性	options.sharePresence
-Full	全部展示	options.sharePresence.all
+Visibility	可见性	options.sharePresence
 Friends can see what you're playing.	向好友显示你的游戏活动。	options.sharePresence.all.tooltip
-Limited	仅展示部分	options.sharePresence.limited
+Limited	限定	options.sharePresence.limited
 Friends will always see you as offline.	始终向好友显示离线状态。	options.sharePresence.none.tooltip
 Show Music Toast	显示音乐弹窗	options.showNowPlayingToast
 Closed Captions	隐藏式字幕	options.showSubtitles

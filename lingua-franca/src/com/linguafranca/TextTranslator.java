@@ -2687,9 +2687,20 @@ public final class TextTranslator {
     private static final java.util.regex.Pattern PURE_PERCENT_PART =
             java.util.regex.Pattern.compile("^ ?[+-]?\\d+(?:[.,]\\d+)?% ?$");
     private static final java.util.regex.Pattern STOCK_LEFT_HINT =
-            java.util.regex.Pattern.compile("(?i)\\b\\d[\\d,]*(?:\\s*/\\s*\\d[\\d,]*)?\\s+left\\b");
+            java.util.regex.Pattern.compile("(?i)\\b\\d[\\d,]*(?:\\s*(?:/|out\\s+of|of)\\s*\\d[\\d,]*|\\s+(?:uses?|charges?|slots?|items?|days?|hours?|minutes?|seconds?))?\\s+(?:left|remaining)\\b");
     private static final java.util.regex.Pattern STOCK_LEFT_GROUP =
-            java.util.regex.Pattern.compile("(?i)^(\\s*)(\\d[\\d,]*(?:\\s*/\\s*\\d[\\d,]*)?)(\\s+)(left)(\\s*)$");
+            java.util.regex.Pattern.compile("(?i)^(\\s*)(\\d[\\d,]*)(?:(\\s*(?:/|out\\s+of|of)\\s*)(\\d[\\d,]*)|(\\s+)(uses?|charges?|slots?|items?|days?|hours?|minutes?|seconds?))?(\\s+)(left|remaining)(\\s*)$");
+    /**
+     * 严禁作为孤立片段送译或命中本机旧缓存的纯英语虚词/高歧义词
+     * （避免样式拆分后 "65 of 400" + " left" → "65 of 400 左"、"X " + "in" + " Y" → "输入"、"A " + "and" + " B" → "和"）。
+     */
+    private static final java.util.Set<String> ISOLATED_SKIP_WORDS = java.util.Set.of(
+            "left", "right", "the", "and", "for", "from", "with", "into", "onto", "upon",
+            "than", "then", "that", "this", "these", "those", "too", "not", "but", "yet",
+            "any", "may", "can", "will", "has", "had", "was", "are", "were", "did", "does",
+            "our", "his", "her", "its", "who", "whom", "whose", "per", "via", "out",
+            "hmm", "ahh", "ehh", "erm", "duh", "uhh", "pff", "pfft", "aye", "kewl", "hey"
+    );
 
     private record InlinePart(String text, net.minecraft.network.chat.Style style, boolean newline,
                               boolean ascii, Component opaque, net.minecraft.network.chat.Style inherited) {
@@ -2873,8 +2884,8 @@ public final class TextTranslator {
     }
 
     /**
-     * 匹配被样式/子节点拆开的库存余量文本（如白字 "70 / 400" + 灰字 " LEFT"，或 "70" + " / " + "400" + " LEFT"），
-     * 避免孤立的 "LEFT" 单独走词表误译为“左手”，并保持原色输出为“剩余 70 / 400”。
+     * 匹配被样式/子节点拆开的库存/余量文本（如 "70 / 400 LEFT"、"65 of 400 left"、"65 out of 400 left"、"5 uses left"、"12 remaining"），
+     * 避免孤立的 "LEFT" 单独命中词表/旧缓存误译为“左/左手”，并保持各段原色输出为“剩余 65 / 400”。
      */
     private static int matchSplitStockLeft(
             java.util.List<InlinePart> parts,
@@ -2902,7 +2913,7 @@ public final class TextTranslator {
             return -1;
         }
         StringBuilder sb = new StringBuilder();
-        int maxEnd = Math.min(n, i + 6);
+        int maxEnd = Math.min(n, i + 9);
         for (int j = i; j < maxEnd; j++) {
             InlinePart pj = parts.get(j);
             if (!isMergeableAsciiPart(pj, protect)) {
@@ -2922,7 +2933,7 @@ public final class TextTranslator {
                         if (Character.isLetter(nc) || nc == '-') {
                             return -1;
                         }
-                        if (nc == ' ' && m.group(5).isEmpty()) {
+                        if (nc == ' ' && m.group(9).isEmpty()) {
                             String nt = next.trim();
                             if (!nt.isEmpty() && Character.isLetter(nt.charAt(0))) {
                                 return -1;
@@ -2932,11 +2943,65 @@ public final class TextTranslator {
                 }
                 return j + 1;
             }
-            if (sb.length() > 40) {
+            if (sb.length() > 48) {
                 break;
             }
         }
         return -1;
+    }
+
+    private static net.minecraft.network.chat.Style styleAtChar(
+            java.util.List<InlinePart> parts,
+            int start,
+            int end,
+            int targetIdx,
+            net.minecraft.network.chat.Style fallback) {
+        int pos = 0;
+        for (int k = start; k < end; k++) {
+            InlinePart p = parts.get(k);
+            int nextPos = pos + p.text().length();
+            if (targetIdx >= pos && targetIdx < nextPos) {
+                return p.style();
+            }
+            pos = nextPos;
+        }
+        return fallback;
+    }
+
+    private static void emitSlice(
+            MutableComponent out,
+            java.util.List<InlinePart> parts,
+            int start,
+            int end,
+            int sliceStart,
+            int sliceEnd) {
+        int pos = 0;
+        for (int k = start; k < end; k++) {
+            InlinePart p = parts.get(k);
+            String t = p.text();
+            int partStart = pos;
+            int partEnd = pos + t.length();
+            pos = partEnd;
+            int s = Math.max(partStart, sliceStart);
+            int e = Math.min(partEnd, sliceEnd);
+            if (s < e) {
+                out.append(Component.literal(t.substring(s - partStart, e - partStart)).setStyle(p.style()));
+            }
+        }
+    }
+
+    private static String translateStockUnit(String unit) {
+        return switch (unit.toLowerCase(java.util.Locale.ROOT)) {
+            case "use", "uses" -> "次使用";
+            case "charge", "charges" -> "次充能";
+            case "slot", "slots" -> "个栏位";
+            case "item", "items" -> "件物品";
+            case "day", "days" -> "天";
+            case "hour", "hours" -> "小时";
+            case "minute", "minutes" -> "分钟";
+            case "second", "seconds" -> "秒";
+            default -> unit;
+        };
     }
 
     private static void emitMergedStockLeft(
@@ -2946,13 +3011,8 @@ public final class TextTranslator {
             int end,
             boolean[] changed) {
         StringBuilder sb = new StringBuilder();
-        net.minecraft.network.chat.Style leftStyle = parts.get(end - 1).style();
         for (int k = start; k < end; k++) {
-            String t = parts.get(k).text();
-            sb.append(t);
-            if (t.toLowerCase(java.util.Locale.ROOT).contains("left")) {
-                leftStyle = parts.get(k).style();
-            }
+            sb.append(parts.get(k).text());
         }
         java.util.regex.Matcher m = STOCK_LEFT_GROUP.matcher(sb);
         if (!m.matches()) {
@@ -2964,25 +3024,30 @@ public final class TextTranslator {
         }
         changed[0] = true;
         String lead = m.group(1);
-        int numStart = m.start(2);
-        int numEnd = m.end(2);
-        String tail = m.group(5);
+        String tail = m.group(9);
+        net.minecraft.network.chat.Style leftStyle = styleAtChar(
+                parts, start, end, m.start(8), parts.get(end - 1).style());
         if (!lead.isEmpty()) {
             out.append(Component.literal(lead).setStyle(parts.get(start).style()));
         }
         out.append(Component.literal("剩余 ").setStyle(cjkStyle(leftStyle)));
-        int pos = 0;
-        for (int k = start; k < end; k++) {
-            InlinePart p = parts.get(k);
-            String t = p.text();
-            int partStart = pos;
-            int partEnd = pos + t.length();
-            pos = partEnd;
-            int s = Math.max(partStart, numStart);
-            int e = Math.min(partEnd, numEnd);
-            if (s < e) {
-                out.append(Component.literal(t.substring(s - partStart, e - partStart)).setStyle(p.style()));
+        emitSlice(out, parts, start, end, m.start(2), m.end(2));
+        if (m.group(3) != null) {
+            String sep = m.group(3);
+            if (sep.indexOf('/') >= 0) {
+                emitSlice(out, parts, start, end, m.start(3), m.end(3));
+            } else {
+                int sepWordIdx = m.start(3);
+                while (sepWordIdx < m.end(3) && Character.isWhitespace(sb.charAt(sepWordIdx))) {
+                    sepWordIdx++;
+                }
+                net.minecraft.network.chat.Style sepStyle = styleAtChar(parts, start, end, sepWordIdx, leftStyle);
+                out.append(Component.literal(" / ").setStyle(sepStyle));
             }
+            emitSlice(out, parts, start, end, m.start(4), m.end(4));
+        } else if (m.group(6) != null) {
+            net.minecraft.network.chat.Style unitStyle = styleAtChar(parts, start, end, m.start(6), leftStyle);
+            out.append(Component.literal(" " + translateStockUnit(m.group(6))).setStyle(cjkStyle(unitStyle)));
         }
         if (!tail.isEmpty()) {
             out.append(Component.literal(tail).setStyle(parts.get(end - 1).style()));
@@ -3317,12 +3382,19 @@ public final class TextTranslator {
             return null;
         }
         String trimmed = source.trim();
-        // 玩家名/保护词/ID 形态必须在查 HIT 内存缓存之前拦截，彻底避免旧缓存里的误翻（如 LlamiLatte → 羊驼拿铁）复活
+        // 玩家名/保护词/ID 形态/孤立高歧义虚词必须在查 HIT 内存缓存之前拦截，彻底避免旧缓存里的误翻（如 LlamiLatte → 羊驼拿铁、left → 左）复活
         if (!Boolean.TRUE.equals(EXPLICIT.get())) {
-            if (NameGuard.isProtectedToken(protect, trimmed)
+            String lowerTrim = trimmed.toLowerCase(java.util.Locale.ROOT);
+            if (ISOLATED_SKIP_WORDS.contains(lowerTrim)
+                    || NameGuard.isProtectedToken(protect, trimmed)
                     || NameGuard.isOnlyName(trimmed)
                     || NameGuard.isLikelyHandle(trimmed)
                     || (trimmed.charAt(0) == '[' && RANK_NAME.matcher(trimmed).matches())) {
+                return null;
+            }
+            if (!com.linguafranca.core.TermFix.isWynncraftMode()
+                    && ("ELITE".equals(trimmed) || "MYTHIC".equals(trimmed) || "ULTRA".equals(trimmed)
+                    || "PRO".equals(trimmed) || "VIP".equals(trimmed) || "MVP".equals(trimmed))) {
                 return null;
             }
         }

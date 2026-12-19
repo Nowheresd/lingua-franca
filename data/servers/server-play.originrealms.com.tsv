@@ -429,3 +429,19 @@ Click, then click where the fade should end	点击后，再点击淡出应结束
 # / # left	剩余 # / #	服务器
 #/# left	剩余 #/#	服务器
 # left	剩余 #	服务器
+# of # left	剩余 # / #	服务器
+# out of # left	剩余 # / #	服务器
+# of # remaining	剩余 # / #	服务器
+# out of # remaining	剩余 # / #	服务器
+# / # remaining	剩余 # / #	服务器
+#/# remaining	剩余 #/#	服务器
+# remaining	剩余 #	服务器
+# uses left	剩余 # 次使用	服务器
+# use left	剩余 # 次使用	服务器
+# charges left	剩余 # 次充能	服务器
+# slots left	剩余 # 个栏位	服务器
+# items left	剩余 # 件物品	服务器
+# days left	剩余 # 天	服务器
+# hours left	剩余 # 小时	服务器
+# minutes left	剩余 # 分钟	服务器
+# seconds left	剩余 # 秒	服务器

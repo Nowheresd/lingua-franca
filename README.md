@@ -39,7 +39,7 @@
 1. **安装前置**：Minecraft **26.4** + **Fabric Loader ≥ 0.20.1** + **Java 25+**（建议同时安装对应版本的 Fabric API）。
 2. **放入模组**：从 [Releases](https://github.com/Nowheresd/lingua-franca/releases) 下载 `lingua-franca-0.0.6-beta.jar`，放进 `.minecraft/mods/`（如有旧版请先删除）。
 3. **导入词库（推荐，零耗额）**：
-   - 下载 Release 附带的 `originrealms-zh-dict-0.0.6-beta.tsv`（6,199 条脱敏整理的起源领域词库，含最新宠物/冬季/乐谱术语）；
+   - 下载 Release 附带的 `originrealms-zh-dict-0.0.6-beta.tsv`（6,183 条脱敏整理的起源领域词库，含最新宠物/冬季/乐谱术语）；
    - 进入目标服务器后按 **J** 打开设置；
    - **直接把 `.tsv` 文件拖进游戏窗口**，看到右上角提示成功即可生效！
 4. **（可选）配置 API Key 自动补翻新内容**：
@@ -75,7 +75,7 @@ powershell -ExecutionPolicy Bypass -File .\build-mod.ps1
 **Lingua Franca** (`v0.0.6-beta`) is a **local-first, real-time English-to-Chinese Fabric client translation mod** for **Minecraft 26.4** (Java 25+).
 
 - **Local-First & Token-Saving**: Every translated line is saved to a per-server local cache (`config/cache/translations-<scope>.tsv`) and served locally afterwards with **zero API calls**.
-- **Works Offline with Dictionaries**: Leave `apiKey` empty and drag-and-drop any `.tsv` / `.csv` / `.txt` dictionary (such as the bundled **Origin Realms** 6,199-entry community pack in Releases) straight into the in-game settings screen (**J** key).
+- **Works Offline with Dictionaries**: Leave `apiKey` empty and drag-and-drop any `.tsv` / `.csv` / `.txt` dictionary (such as the bundled **Origin Realms** 6,183-entry community pack in Releases) straight into the in-game settings screen (**J** key).
 - **Per-Server Context Profiles**: Dedicated translation prompts and isolated glossaries for **Origin Realms**, **Wynncraft**, and generic multiplayer servers, plus render-layer-only HUD/entity translation compatible with Wynntils.
 - **Custom Overrides & Hot Reload**: User-imported or hand-edited entries take priority over built-in glossaries. Click **重新加载词表 (Reload)** to reload edited `.tsv` files from disk without restarting.
 - **Broad Coverage**: Chat (optional toggle, plus outbound Chinese→English for public chat, `/msg`/`/r` DMs, and party/guild/realm channels), item names & lore, tooltips, full-sign layout translation, text displays (with automatic partial-translation refresh), titles/subtitles, advancements & custom toasts, Tab header/footer, BossBar overlays, container notes, Wynncraft audio-synced typewriter NPC dialogues & death banner, and Origin Realms' Music Sheet composer & Pets dialogs.

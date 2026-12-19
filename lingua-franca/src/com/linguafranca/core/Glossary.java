@@ -16,8 +16,10 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class Glossary {
     /** 仅适合整串精确匹配的短 UI/状态/方向词，禁止在 compose() 中拆词硬拼（避免 No Water → 否水、Old Bone → 旧版骨头、70 / 400 LEFT → 70 / 400左手）。 */
     private static final Set<String> COMPOSE_SKIP_WORDS = Set.of(
-            "no", "yes", "ok", "on", "off", "up", "down", "old", "all", "afk",
-            "left", "right", "back", "full", "fast", "fancy", "hard", "sent", "done", "none", "auto"
+            "no", "yes", "ok", "on", "off", "up", "down", "old", "all", "afk", "in", "or",
+            "left", "right", "back", "full", "fast", "fancy", "hard", "sent", "done", "none", "auto",
+            "light", "thing", "flow", "current", "never", "limited", "visibility", "combat", "normal",
+            "use", "run", "pan", "tab", "fine", "mm"
     );
     public record Composition(String text, double coverage) {
     }

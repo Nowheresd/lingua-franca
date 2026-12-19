@@ -1,14 +1,16 @@
 # Lingua Franca - Origin Realms 社区汉化词库 (v0.0.6-beta)
-# 适用服务器：play.originrealms.com | 唯一词条：6199 条 | 格式：英文<Tab>中文<Tab>来源
+# 适用服务器：play.originrealms.com | 唯一词条：6183 条 | 格式：英文<Tab>中文<Tab>来源
 # 导入方式：进游戏按 J 打开设置，直接把本文件拖进游戏窗口即可（无需 API Key 也能立即生效）
 # 说明：合并最新内置起源领域术语表并严格脱敏，已剔除出站私聊、玩家对话、动态倒计时与过时误译。
 # & below	# 及以下	community
 # / # left	剩余 # / #	community
+# / # remaining	剩余 # / #	community
 # above	#个以上	community
 # aether herald exclusive	# 天境先驱独家	community
 # auctions	# 个拍卖	community
 # badger coin	# 獾币	community
 # below	#以下	community
+# charges left	剩余 # 次充能	community
 # christmas exclusive	# 圣诞限定	community
 # creaking crusader exclusive	# 吱吱十字军限定	community
 # cyber monday exclusive	# 网络星期一限定	community
@@ -23,6 +25,7 @@
 # days and # hour ago	#天#小时前	community
 # days and # hours	#天#小时	community
 # days and # hours ago	#天#小时前	community
+# days left	剩余 # 天	community
 # easter exclusive	# 复活节限定	community
 # flower petal	#花瓣	community
 # halloween exclusive	# 万圣节限定	community
@@ -35,12 +38,15 @@
 # hours and # minute	#小时#分钟	community
 # hours and # minutes	#小时#分钟	community
 # hours and # minutes ago	#小时#分钟前	community
+# hours left	剩余 # 小时	community
+# items left	剩余 # 件物品	community
 # left	剩余 #	community
 # long farm	#个长农田	community
 # lunar new year exclusive	# 农历新年限定	community
 # minutes	# 分钟	community
 # minutes and # seconds	# 分 # 秒	community
 # minutes and # seconds ago	#分钟#秒前	community
+# minutes left	剩余 # 分钟	community
 # mob vote exclusive	# 生物投票限定	community
 # month and # days	#个月#天	community
 # months ago	#个月前	community
@@ -52,15 +58,22 @@
 # note, muted	# 个音符，已静音	community
 # notes	# 个音符	community
 # notes, muted	# 个音符，已静音	community
+# of # left	剩余 # / #	community
+# of # remaining	剩余 # / #	community
+# out of # left	剩余 # / #	community
+# out of # remaining	剩余 # / #	community
 # outfits	# 套服装	community
 # per stack	每堆#	community
+# remaining	剩余 #	community
 # rewards and choose #!	# 份奖励任选 # 份！	community
 # rewards and reroll up	# 项奖励并可重新抽取	community
 # robot	# 机器人	community
 # rubies	# 红宝石	community
 # seconds	#秒	community
 # seconds ago	# 秒前	community
+# seconds left	剩余 # 秒	community
 # sheep per box	每箱#只羊	community
+# slots left	剩余 # 个栏位	community
 # small circle	#个小圆圈	community
 # spawners.	# 个刷怪笼。	community
 # spring exclusive	# 春季限定	community
@@ -70,6 +83,8 @@
 # summer exclusive	# 夏季限定	community
 # summer holiday exclusive	# 暑假限定	community
 # tickets	# 张票券	community
+# use left	剩余 # 次使用	community
+# uses left	剩余 # 次使用	community
 # valentine exclusive	# 情人节限定	community
 # weeks. i've	#周。我已经	community
 # wide farm	#格宽农田	community
@@ -119,6 +134,7 @@
 #. storage blocks	#. 存储方块	community
 #. workstations	#. 工作站	community
 #/# left	剩余 #/#	community
+#/# remaining	剩余 #/#	community
 #badger # mayor	#老獾 # 号市长	community
 #badger 4 mayor	#老獾 4 号市长	community
 #k complete	#万完成	community
@@ -333,6 +349,7 @@
 300,00 rubies	300,00 红宝石	community
 32 chicken	32 鸡	community
 32 members	32 成员	community
+32 speakers	32个扬声器	community
 32 wool	32 羊毛	community
 325x325 size	325x325 尺寸	community
 33/54 adventuring time!	33/54 冒险时刻！	community
@@ -408,7 +425,6 @@ a stack or 2	一两组	community
 a stop	一个站点	community
 a vse	全部	community
 a zombie spawner!	一只僵尸刷怪笼！	community
-aa	啊	community
 aa tako	啊，塔可	community
 abit	一点	community
 able to. unsure	能够。不确定	community
@@ -471,7 +487,6 @@ agreed	同意	community
 aha	啊哈	community
 ahah	啊哈	community
 ahah thank you	啊哈，谢谢	community
-ahh	啊	community
 ahh got the finx	啊，拿到芬克斯了	community
 ahha	啊哈	community
 ahoy!	啊嘿！	community
@@ -587,7 +602,6 @@ ankaless	无锚	community
 anniversary hat	周年纪念帽	community
 another 4 jump	再来4次跳跃	community
 antigone	安提戈涅	community
-any	任意	community
 any direction	任意方向	community
 any mob	任意生物	community
 any new spires	有任何新的尖塔吗	community
@@ -721,7 +735,6 @@ avaniswari	阿瓦尼斯瓦里	community
 avasome	太棒了	community
 avengers: doomsday poster	复仇者联盟：末日海报	community
 aviary yes	鸟舍 是	community
-aw	啊	community
 aw man croot left	唉，croot 走了	community
 aw sadge	啊，好可惜	community
 aw shucks	哎呀	community
@@ -740,7 +753,6 @@ axolotl tank tier ii	美西螈水族箱 II 级	community
 axolotl tank tier iii	美西螈缸 III 级	community
 axolotl tank tier iv	美西螈水族箱 IV 级	community
 axolotl tank tier v	美西螈水族箱 V 级	community
-aye	好	community
 azure aercloud	碧蓝天云	community
 azure paracloud	蔚蓝滑翔云	community
 baby	幼崽	community
@@ -875,7 +887,6 @@ beeg fishe	大鱼	community
 beelloon	气球	community
 been too active	过于活跃	community
 beenie	比尼帽	community
-beep	哔	community
 bees	蜜蜂	community
 bees and stuff	蜜蜂及相关物品	community
 beet crate	甜菜箱	community
@@ -943,9 +954,9 @@ blaze rod collected (#/#)	烈焰棒已收集 (#/#)	community
 blaze rod collected (1/1)	烈焰棒已收集 (1/1)	community
 blazing!	炽热！	community
 bleak beam	凄凉光束	community
-bleak leaves	枯叶	community
+bleak leaves	枯寂树叶	community
 bleak log	枯木原木	community
-bleak paper lantern	凄凉纸灯笼	community
+bleak paper lantern	阴郁纸灯笼	community
 bleak planks	荒芜木板	community
 bleak sled	荒凉雪橇	community
 bless you	保佑你	community
@@ -1226,14 +1237,14 @@ carved acacia planks	雕纹金合欢木板	community
 carved baobab planks	雕刻猴面包树木板	community
 carved bayou planks	雕纹河口木板	community
 carved birch planks	雕纹白桦木板	community
-carved bleak planks	雕纹荒芜木板	community
+carved bleak planks	雕纹枯木板	community
 carved blighted bone block	雕刻枯疫骨块	community
 carved brittle bone block	雕纹脆骨块	community
 carved cherry planks	雕纹樱花木板	community
 carved crimson planks	雕纹绯红木板	community
 carved dark oak planks	雕纹深色橡木木板	community
 carved fir planks	雕纹冷杉木板	community
-carved fungal planks	雕刻菌木板	community
+carved fungal planks	雕纹真菌木板	community
 carved jungle planks	雕刻丛林木板	community
 carved mangrove planks	雕纹红树木板	community
 carved maple planks	雕纹枫木木板	community
@@ -1241,7 +1252,7 @@ carved oak planks	雕纹橡木木板	community
 carved pale oak planks	雕纹苍白橡木木板	community
 carved palm planks	雕刻棕榈木板	community
 carved pumpkin=3	雕刻南瓜=3	community
-carved skyroot planks	雕刻天境木板	community
+carved skyroot planks	雕纹天境木板	community
 carved spruce planks	雕纹云杉木板	community
 carved warped planks	雕纹诡异木板	community
 carved wisteria planks	雕纹紫藤木板	community
@@ -1314,7 +1325,7 @@ cheap things	便宜货	community
 checkout	结账	community
 chef hat	厨师帽	community
 chef outfit	厨师套装	community
-cherry beam	樱花梁木	community
+cherry beam	樱花梁	community
 cherry blossom	樱花	community
 cherry blossom pot	樱花盆栽	community
 cherry blossom staff	樱花法杖	community
@@ -1351,17 +1362,17 @@ chiseled diorite	錾制闪长岩	community
 chiseled dolomite	雕纹白云岩	community
 chiseled dripstone	雕纹滴水石	community
 chiseled granite	錾制花岗岩	community
-chiseled graveslate	雕纹墓板岩	community
-chiseled green crystal bricks	雕纹绿水晶砖	community
-chiseled grimrock	錾制幽暗岩	community
+chiseled graveslate	凿刻墓板岩	community
+chiseled green crystal bricks	錾制绿水晶砖	community
+chiseled grimrock	雕纹幽暗岩	community
 chiseled holystone	雕纹圣石	community
 chiseled icestone	雕纹冰石	community
 chiseled kyanite	雕纹蓝晶石	community
 chiseled limestone	錾制石灰岩	community
 chiseled mud bricks	雕纹泥砖	community
-chiseled orange crystal bricks	雕纹橙水晶砖	community
-chiseled packed aether dirt	錾制压实天境土	community
-chiseled packed ice bricks	錾制浮冰砖	community
+chiseled orange crystal bricks	錾制橙色水晶砖	community
+chiseled packed aether dirt	雕纹天境土块	community
+chiseled packed ice bricks	雕纹浮冰砖	community
 chiseled packed loam	雕纹压实壤土	community
 chiseled packed snow	雕纹压实雪	community
 chiseled polished basalt	錾制磨制玄武岩	community
@@ -1388,6 +1399,7 @@ christmas exclusive	圣诞限定	community
 christmas lights	圣诞彩灯	community
 christmas lights arm	圣诞彩灯手臂	community
 christmas stuff	圣诞物品	community
+christmas tree	圣诞树	community
 christmas tree hat	圣诞树帽	community
 christmas wreath	圣诞花环	community
 circus flag	马戏团旗帜	community
@@ -1465,7 +1477,7 @@ color realm balloon	彩色领域气球	community
 colored	彩色	community
 colosseum	竞技场	community
 combat banner	战斗旗帜	community
-come	来	community
+come come	来呀来呀	community
 come to the agora	来集市广场吧	community
 comically large fork	滑稽大叉子	community
 comically large spoon	滑稽大汤勺	community
@@ -1674,7 +1686,6 @@ damp moss	潮湿苔藓	community
 damp moss block	潮湿苔藓块	community
 dandelion(s) collected (#/#)	已收集蒲公英 (#/#)	community
 dandelion(s) collected (3/4)	已收集蒲公英 (3/4)	community
-dang	当	community
 dang it =[	可恶 =[	community
 dang it no violin	该死，没有小提琴	community
 dangerous evoker fangs	危险的唤魔者尖牙	community
@@ -1849,6 +1860,7 @@ dragon moa skin	龙恐鸟皮肤	community
 dragon nest	龙巢	community
 dragon statue	龙雕像	community
 dragon wings	龙翼	community
+drats	糟糕	community
 dried bamboo bundle	干竹捆	community
 dried silt	干淤泥	community
 dried silt gold	干淤泥金	community
@@ -1879,7 +1891,6 @@ drunken sailor	醉酒水手	community
 dry leaf litter	干枯落叶	community
 dudettes and all inbetween	姐妹们以及介于两者之间的各位	community
 due stand still	到期时保持不动	community
-duh	呃	community
 dum dum	笨蛋	community
 dumpster dealz	垃圾箱特惠	community
 dungeon cage	地牢笼	community
@@ -1929,9 +1940,9 @@ eggplant seeds	茄子种子	community
 eggs	鸡蛋	community
 ego	自负	community
 ehehehe	嘿嘿嘿	community
-ehh	呃	community
 eine kleine nachtmusik	一首小夜曲	community
 ej cao	嘿	community
+elder pumpkin spirit	南瓜长老之灵	community
 elder spine	远古脊刺	community
 electric guitar	电吉他	community
 electric piano	电钢琴	community
@@ -1943,10 +1954,10 @@ elevator-#	电梯-#	community
 elevator-2	电梯-2	community
 elf hat	精灵帽	community
 elf's message	精灵的消息	community
-elite	精英	community
 elite rank	ELITE 等级	community
 elixir of youth	青春灵药	community
 ellur	艾露尔	community
+elo	天梯分	community
 embarassing	尴尬	community
 emerald bricks	绿宝石砖块	community
 emerald pillar	绿宝石柱	community
@@ -2000,11 +2011,11 @@ envoy's guise	使者伪装	community
 equip	装备	community
 equip a cosmetic in cosmo's	在 Cosmo's 装备一件装饰品	community
 erik satie	埃里克·萨蒂	community
-erm	呃	community
 escaped	逃脱了	community
 eshe pod etu muziku	听点音乐吧	community
 eternal bass	永恒低音	community
 eternal edge	永恒之刃	community
+ethereal affimiry	空灵亲和	community
 ethereal armillary	天境浑天仪	community
 ethereal lekythos	空灵细颈瓶	community
 eto borsh uzhe	这已经是罗宋汤了	community
@@ -2029,7 +2040,6 @@ evil illegal sprits	邪恶非法精灵	community
 evil mob drops	邪恶生物掉落物	community
 evil tumbleweed	邪恶风滚草	community
 evoker robe	唤魔者长袍	community
-ew	呃	community
 ew puke horse	呃，呕吐马	community
 exactly	恰好	community
 excavating	挖掘	community
@@ -2063,7 +2073,6 @@ extra wool	额外羊毛	community
 extraqted	已提取	community
 eyeball	眼球	community
 eyeball balloon	眼球气球	community
-eyy	嘿	community
 f# tuning fork	F# 音叉	community
 f. tom	F. 汤姆	community
 fabrick	法布里克	community
@@ -2127,6 +2136,7 @@ festive lamppost	节日路灯	community
 festive pickaxe skin	节庆镐皮肤	community
 festive tree	节日树	community
 fewer	更少	community
+fianlly	终于	community
 fields	田地	community
 fields actually look open	田野看起来确实开阔	community
 fight	战斗	community
@@ -2141,7 +2151,6 @@ find	查找	community
 find a new song	寻找一首新歌	community
 find badger at his cabin on	前往以下地点的小屋寻找老獾：	community
 finding	寻找	community
-fine	精细	community
 finish chance	炫彩几率	community
 finish of what	什么炫彩	community
 finish token	炫彩代币	community
@@ -2336,7 +2345,6 @@ fruit crown	水果王冠	community
 fruits	水果	community
 fruits of labor balloon	劳动成果气球	community
 fry pack	油炸套餐	community
-fu	福	community
 fuerte hermosura/bold and brash	热烈之美/大胆而奔放	community
 fuffero	福费罗	community
 full refill:	完全补充：	community
@@ -2360,6 +2368,7 @@ gahh	嘎啊	community
 gain experience when	获得经验当	community
 gain more experience	获得更多经验	community
 galaxy	星系	community
+galaxy rake finish token	银河耙炫彩代币	community
 gallery	画廊	community
 gallons of fun	乐趣无穷	community
 gaming	游戏	community
@@ -2450,6 +2459,7 @@ glistering berry sack	闪烁浆果袋	community
 glistering curio	闪耀古玩	community
 glistering laurel	闪耀月桂	community
 glistering melon	闪烁的西瓜	community
+glitch horse	故障马	community
 glitch marauder helmet finish token	故障掠夺者头盔成品令牌	community
 global chat	全局聊天	community
 globe balloon	地球仪气球	community
@@ -2460,7 +2470,6 @@ glow berrie(s) collected (5/5)	已收集发光浆果（5/5）	community
 glowstone crystal	荧石水晶	community
 gnight!	晚安！	community
 gnome hat	侏儒帽	community
-go	去	community
 go away	走开	community
 go home	回家	community
 go slep	去睡吧	community
@@ -2532,7 +2541,7 @@ grats	恭喜	community
 grave robber	盗墓者	community
 gravedigger's cemetery	掘墓人墓园	community
 graveslate	墓碑板岩	community
-graveslate bricks	墓板砖	community
+graveslate bricks	墓岩砖	community
 graveslate pillar	墓碑岩柱	community
 graveslate stuff	墓碑石板材料	community
 gravestones	墓碑	community
@@ -2582,7 +2591,7 @@ greenhouse	温室	community
 greensleeves	绿袖子	community
 grim vessel	幽暗容器	community
 grimoss	幽暗苔	community
-grimoss block	幽暗苔块	community
+grimoss block	幽暗苔藓块	community
 grimrock	幽暗岩	community
 grimrock bricks	幽暗岩砖	community
 grimrock pillar	幽暗岩柱	community
@@ -2607,7 +2616,6 @@ gummy swet	软糖史维特	community
 gunpowder collected (#/#)	已收集火药（#/#）	community
 gunpowder collected (2/2)	已收集火药（2/2）	community
 gymnop	裸盖菇	community
-hai	嗨	community
 hair buns	丸子头	community
 half	一半	community
 half a heart	半颗心	community
@@ -2630,7 +2638,6 @@ hang in there <3	坚持住 <3	community
 hang up collectibles	挂起收藏品	community
 hanging coat	悬挂外套	community
 hanging wisteria pot	悬挂紫藤花盆	community
-hao	好	community
 happens	发生	community
 happy arthur	快乐亚瑟	community
 happy birthday!	生日快乐！	community
@@ -2815,8 +2822,6 @@ if you recieve	如果你收到	community
 ignore the signs	无视告示牌	community
 iguano camps	鬣蜥营地	community
 iguano mask	鬣蜥面具	community
-iii	三	community
-ik	我	community
 ik ik	我知道我知道	community
 ik just tryna help	我只是想帮个忙	community
 ik this song	我知道这首歌	community
@@ -2993,7 +2998,7 @@ journal	日志	community
 jug or the hare.	壶或野兔。	community
 jump twice to take	连跳两次即可起飞	community
 jungle	丛林	community
-jungle beam	丛林梁木	community
+jungle beam	丛林横梁	community
 jungle friend.	丛林之友。	community
 jungle leaves collected (#/#)	已收集丛林树叶 (#/#)	community
 jungle leaves collected (1/6)	已收集丛林树叶 (1/6)	community
@@ -3011,7 +3016,6 @@ keep it	保留	community
 keep up the work	继续加油	community
 keep your precious	保留你的珍贵	community
 keeping an eye	留意着	community
-kewl	酷	community
 key binds	按键绑定	community
 key binds skill	按键绑定技能	community
 keyboard piano	键盘钢琴	community
@@ -3063,6 +3067,7 @@ la cucaracha	蟑螂之歌	community
 la peace	和平	community
 lababoon	拉巴布	community
 labor in origin relms	在起源领域劳作	community
+ladno poidy kushat	好吧，去吃饭吧	community
 lady emily	艾米丽女士	community
 ladybug wings	瓢虫翅膀	community
 lakse ovde nekako	这里感觉有点冷清	community
@@ -3189,7 +3194,7 @@ life ring	生命之戒	community
 life series in general	总的来说《生命系列》	community
 light blue concrete bricks	淡蓝色混凝土砖块	community
 light blue fungal planks	淡蓝色真菌木板	community
-light blue quilted wool	淡蓝色绗缝羊毛	community
+light blue quilted wool	浅蓝色绗缝羊毛	community
 light blue terracotta shingles	淡蓝色陶瓦瓦片	community
 light gray concrete bricks	淡灰色混凝土砖块	community
 light gray fungal planks	浅灰色真菌木板	community
@@ -3342,7 +3347,7 @@ macleod - spinning monkeys (#)	macleod - 旋转猴子 (#)	community
 macleod - spinning monkeys (256)	macleod - 旋转猴子 (256)	community
 magenta concrete bricks	品红色混凝土砖块	community
 magenta fungal planks	品红色真菌木板	community
-magenta quilted wool	品红色绗缝羊毛	community
+magenta quilted wool	品红绗缝羊毛	community
 magenta terracotta shingles	品红色陶瓦瓦片	community
 magic	魔法	community
 magic banner	魔法旗帜	community
@@ -3405,7 +3410,7 @@ maple forest	枫叶森林	community
 maple leaf balloon	枫叶气球	community
 maple leaf crown	枫叶王冠	community
 maple leaf wings	枫叶之翼	community
-maple paper lantern	枫木纸灯笼	community
+maple paper lantern	枫叶纸灯笼	community
 maple planks	枫木木板	community
 maple shield skin	枫木盾牌皮肤	community
 maple shovel skin	枫木铲皮肤	community
@@ -3488,7 +3493,6 @@ members	成员	community
 memorial	纪念	community
 memory photos	记忆照片	community
 menu screen	菜单界面	community
-meow	喵	community
 merays	梅雷斯	community
 mesa	台地	community
 messages on or off	开启或关闭	community
@@ -3516,7 +3520,6 @@ mischievous gift	调皮礼物	community
 mission to help all	帮助所有人的任务	community
 misspelled stealer	拼写错误的窃取者	community
 mistral staff	凛风法杖	community
-mm	嗯	community
 mmh	嗯嗯	community
 mne	嗯呢	community
 mne ochen strashno	我非常害怕	community
@@ -3554,6 +3557,7 @@ mondays are scary	周一真可怕	community
 money	金币	community
 money rain gesture	金钱雨动作	community
 money sack	钱袋	community
+money wise	从金钱角度来说	community
 monkey backswag	猴子背包	community
 monkey mode gesture	猴子模式动作	community
 monkey plushie	猴子毛绒玩具	community
@@ -3600,7 +3604,6 @@ mower is fabricks now	割草机现在是法布里克的了	community
 mowing gesture	割草动作	community
 mozda	莫兹达	community
 mozhet naidutsya eshe goi	也许还能找到更多	community
-msg	消息	community
 mu posaljem sliku	我发张图片	community
 much for any	多谢	community
 much more welcoming	更加热情友好	community
@@ -3649,7 +3652,6 @@ my pets	我的宠物	community
 mycena toadstool cloak	毒伞菇斗篷	community
 mycena toadstool hat	小菇伞帽	community
 mysticyuki	神秘雪希	community
-mythic	神话	community
 mythic rank	MYTHIC 等级	community
 na brzinu nesto	快速来点东西	community
 na prodaju	出售	community
@@ -3676,7 +3678,6 @@ ne znal kto eto	不知道这是谁	community
 neat	整洁	community
 negotiate	谈判	community
 nellerfamily	内勒家族	community
-net	网	community
 neth brick stuff	下界砖块材料	community
 nether	下界	community
 nether brick pillar	下界砖柱	community
@@ -3707,7 +3708,7 @@ next reset:	下次重置：	community
 next stop:	下一站：	community
 next to badger	在老獾旁边	community
 next to collection!	就在收藏旁边！	community
-next to cosmos	在宇宙旁边	community
+next to cosmos	在 Cosmo 旁边	community
 ni kan	你看	community
 nicee	不错	community
 nicee leaks	不错的爆料	community
@@ -3732,7 +3733,6 @@ nokia ringtone full band	诺基亚铃声完整版	community
 nomad axe skin	游牧斧皮肤	community
 nomad helmet	游牧头盔	community
 nomad shield skin	游牧者盾牌皮肤	community
-non	非	community
 non e yet jesta	还没有，杰斯塔	community
 non-binary	非二元性别	community
 nonchalant	漫不经心	community
@@ -3845,7 +3845,6 @@ og tutlr	老龟	community
 ohk	好的	community
 ohoh	哦哦	community
 ohohoh	哦哦哦	community
-oi	嗨	community
 oil lamppost	油灯柱	community
 okaay	好的	community
 okey have nice donut	好的，祝你享用美味的甜甜圈	community
@@ -3867,10 +3866,8 @@ on yt livestream.	在YouTube直播中。	community
 on, flip switches	开启，拨动开关	community
 on. count to #.	继续。数到#。	community
 on. count to 21.	继续。数到21。	community
-onaj	在	community
 once	一次	community
 once done	完成后	community
-one	一	community
 one goat escaped	一只山羊逃跑了	community
 one mo	等一会儿	community
 one of four different balloons	在起源群岛周围导航	community
@@ -3913,6 +3910,7 @@ or a sideways h	或者一个横着的 H	community
 or arda	或 阿尔达	community
 or bucks	OR币	community
 or cc	或 cc	community
+or distance	或距离	community
 or dropped	或掉落	community
 or fishing is fun	起源领域钓鱼很有趣	community
 or gesture a token holds	或手势一个令牌持有	community
@@ -4013,8 +4011,8 @@ packed garden sand	压实花园沙	community
 packed ice bricks	浮冰砖块	community
 packed ice pillar	浮冰柱	community
 packed loam	紧实壤土	community
-packed loam bricks	压实壤土砖	community
-packed red sand	紧实红沙	community
+packed loam bricks	紧实壤土砖	community
+packed red sand	压实红沙	community
 packed sand	压实沙	community
 packed snow	压实雪	community
 packed snow bricks	压实雪砖	community
@@ -4042,7 +4040,6 @@ palm paper lantern	棕榈纸灯笼	community
 palm planks	棕榈木板	community
 palm sapling	棕榈树苗	community
 palm sled	棕榈雪橇	community
-pan	平底锅	community
 pancake stack	煎饼叠	community
 panda backpack	熊猫背包	community
 paper bin	纸篓	community
@@ -4092,7 +4089,7 @@ perfect timing	时机完美	community
 perform gestures and pick	做出动作并拾取	community
 performing jab attacks	正在施展刺拳攻击	community
 perma frost	永久冻土	community
-permafrost	永冻层	community
+permafrost	永冻	community
 personal note	个人留言	community
 personalities	个性	community
 pet bed	宠物窝	community
@@ -4105,11 +4102,8 @@ petrify iv	石化 IV	community
 petrify v	石化	community
 pets	宠物	community
 pets farm	宠物农场	community
-pff	噗	community
-pfft	噗	community
 pharaoh crown	法老之冠	community
 pharaoh's curse gesture	法老诅咒动作	community
-phew	呼	community
 phoenix balloon	凤凰气球	community
 photo standee	照片立牌	community
 phyg	飞猪	community
@@ -4204,7 +4198,7 @@ polished basalt bricks	磨制玄武岩砖块	community
 polished basalt tiles	磨制玄武岩砖	community
 polished blackstone pillar	磨制黑石柱	community
 polished blue nether bricks	磨制蓝色下界砖	community
-polished dolomite	抛光白云石	community
+polished dolomite	抛光白云岩	community
 polished dripstone	磨制滴水石	community
 polished graveslate	抛光墓碑板	community
 polished grimrock	磨制幽暗岩	community
@@ -4294,7 +4288,6 @@ private chat	私聊	community
 private message toggle	私信开关	community
 prize room	奖品室	community
 prizes here!	奖励在这里！	community
-pro	专业	community
 pro rank	PRO 等级	community
 procrastinator	拖延者	community
 produce multiplier fertilizer	产量倍增肥料	community
@@ -4356,7 +4349,7 @@ purple concrete bricks	紫色混凝土砖块	community
 purple crystal block	紫色水晶块	community
 purple crystal bricks	紫色水晶砖块	community
 purple crystal lantern	紫色水晶灯笼	community
-purple fungal planks	紫色真菌木板	community
+purple fungal planks	紫色菌木木板	community
 purple loot pot	紫色战利品罐	community
 purple open world	紫色开放世界	community
 purple quilted wool	紫色绗缝羊毛	community
@@ -4485,7 +4478,7 @@ red sand stone	红沙石头	community
 red seedling	红色幼苗	community
 red stone	红色石头	community
 red stone tools	红石工具	community
-red terracotta shingles	红陶瓦	community
+red terracotta shingles	红色陶瓦瓦片	community
 red toadstool cloak	红色毒蕈斗篷	community
 red toadstool hat	红色毒蕈帽	community
 redeem	兑换	community
@@ -4648,7 +4641,6 @@ rudolph the red-nosed reindeer	红鼻子驯鹿鲁道夫	community
 rue star	芸香星	community
 ruh roh raggy	糟糕了，拉吉	community
 rules	规则	community
-run	跑	community
 runes/souls	符文/灵魂	community
 runic statue	符文雕像	community
 rusted minecart	生锈的矿车	community
@@ -4663,7 +4655,6 @@ saber spin	军刀旋转	community
 sadly	很遗憾	community
 safari hat	狩猎帽	community
 sage of wraiths	怨灵贤者	community
-said	说	community
 saint fonto in armour	圣丰托铠甲	community
 saint moalas	圣莫阿拉斯	community
 sakura breeze	樱花微风	community
@@ -4676,7 +4667,6 @@ saloon table	酒馆桌	community
 salty	咸味	community
 salvage	打捞	community
 salvaging table	回收台	community
-samo	仅	community
 samuel berg - 5	塞缪尔·伯格 - 5	community
 samurai gauntlet	武士护手	community
 samurai helmet	武士头盔	community
@@ -4794,7 +4784,6 @@ set your status	设置你的状态	community
 sets targets on fire	使目标着火	community
 settings menu	设置菜单	community
 severely.	严重。	community
-sha	沙	community
 sha esho prikol budet	沙 埃绍 普里科尔 布杰特	community
 shadow boots	暗影靴子	community
 shadow chestplate	暗影胸甲	community
@@ -4870,7 +4859,6 @@ shrieker	尖啸体	community
 shriekers off	尖啸体关闭	community
 shrink view	缩小视野	community
 shroomlight>	菌光体>	community
-si	是	community
 siema	你好	community
 sign music sheet	签名乐谱	community
 signed music sheet	签名乐谱	community
@@ -4886,7 +4874,6 @@ silt stuff	淤泥材料	community
 sing	唱歌	community
 sing-along. put	跟着唱。放	community
 siphon	虹吸	community
-six	六	community
 size:	尺寸：	community
 sketchi first dibs	sketchi 优先挑选	community
 sketchy guide	可疑指南	community
@@ -4908,9 +4895,9 @@ skyak	天境牦牛	community
 skyline reverie	天际遐想	community
 skyroot beam	天境木梁	community
 skyroot door	天根木门	community
-skyroot paper lantern	天境纸灯笼	community
-skyroot planks	天根木板	community
-skyroot slab	天境根木台阶	community
+skyroot paper lantern	天境根纸灯笼	community
+skyroot planks	天境木板	community
+skyroot slab	天根台阶	community
 skyroot sled	天根雪橇	community
 skyroot stairs	天根木楼梯	community
 skyroot trapdoor	天境木活板门	community
@@ -5312,7 +5299,6 @@ swimbee	泳蜂	community
 swinish spear skin	野猪长矛皮肤	community
 switch forward!	切换前进！	community
 swords	剑	community
-tab	Tab 键	community
 tab to mute it.	标签页即可将其静音。	community
 tabby	虎斑猫	community
 tabby cat	虎斑猫	community
@@ -5323,6 +5309,7 @@ tak da	谢谢	community
 take	拿取	community
 take a look around	四处看看	community
 take back	夺回	community
+take more	多拿一些	community
 taken	已被占用	community
 tall	高	community
 tall #	高 #	community
@@ -5379,6 +5366,7 @@ that works	可以	community
 that would be cooll	那会很酷	community
 thatch gift wrap	茅草礼品包装纸	community
 the aether	天境	community
+the archdruid	大德鲁伊	community
 the architect	建筑师	community
 the armoured saint porto	装甲圣徒波尔图	community
 the artist	艺术家	community
@@ -5432,6 +5420,7 @@ the rat	老鼠	community
 the real spire taxi	真正的尖塔出租车	community
 the reporter	记者	community
 the robbers hut	强盗小屋	community
+the sets	套装	community
 the shining main theme	闪灵主题曲	community
 the stage is set	舞台已就绪	community
 the stars and stripes forever	星条旗永不落	community
@@ -5616,7 +5605,6 @@ toy pickaxe skin	玩具镐皮肤	community
 toy train	玩具火车	community
 toy trains	玩具火车	community
 toy winder	发条玩具	community
-tp	传送	community
 traditional	传统	community
 traditional finnish	传统芬兰语	community
 train balloon	训练气球	community
@@ -5702,12 +5690,13 @@ twisted titan	扭曲泰坦	community
 two spruce shelves	两个云杉货架	community
 twuth is checking	twuth 正在检查	community
 twuthbrush	牙刷	community
+tysmm	非常感谢	community
 tytytyty <3	谢谢谢谢谢谢 <3	community
 ufo balloon	UFO气球	community
-uhh	呃	community
+ugh thatd be cool	唉，那肯定很酷	community
+ugnali ovcu	乌格纳利·奥夫库	community
 uhh sorry	呃，抱歉	community
 uhuh	嗯哼	community
-ultra	超级	community
 ultra rank	ULTRA 等级	community
 unavailable in:	在以下情况不可用：	community
 unbreaking ii	耐久 II	community
@@ -5741,7 +5730,6 @@ upcoming rewards:	即将发放的奖励：	community
 update	更新	community
 upgrades	升级	community
 uranium is too spicy	铀太辣了	community
-use	使用	community
 use /collect to access	使用 /collect 查看	community
 use a lever	使用拉杆	community
 use a name tag	使用命名牌	community
@@ -5865,7 +5853,7 @@ wardrobe	衣橱	community
 wardrobe at cosmo's cosmetics	Cosmo 外观店的衣橱	community
 warning	警告	community
 warped beam	诡异木梁	community
-warped blighted shroom lantern	诡异枯疫菇灯笼	community
+warped blighted shroom lantern	诡异枯疫蘑菇灯笼	community
 warped shroom lantern	诡异菌灯笼	community
 warped sled	诡异雪橇	community
 wasd to pan	WASD 平移视角	community
@@ -6057,13 +6045,12 @@ x-wing	X翼战机	community
 x4 worth	4倍价值	community
 xtros not even here	Xtros 甚至都不在这里	community
 y1 again	又是y1	community
-ya	呀	community
 ya pobegal	你跑吧	community
 ya sha	呀沙	community
 ya sure	你确定	community
 yard leprechaun	庭院小妖精	community
-yay	耶	community
 yay thaks	耶，谢谢	community
+yay!	耶！	community
 yay! darts	太棒了！飞镖	community
 yayy	好耶	community
 yayy kasy is banned	耶，kasy 被封禁了	community
@@ -6075,7 +6062,6 @@ year of the snake exclusive	蛇年专属	community
 years back too	多年前也是	community
 years never	岁月从未	community
 yeayea	耶耶	community
-yee	耶	community
 yellow beacon auto sorter	黄色信标自动分类器	community
 yellow concrete bricks	黄色混凝土砖块	community
 yellow crystal block	黄色水晶块	community
@@ -6092,7 +6078,6 @@ yelow balloon	黄色气球	community
 yet	尚未	community
 yeti hunter hood	雪怪猎人兜帽	community
 yeti hunter spears	雪怪猎人长矛	community
-yey	耶	community
 yeyiss	耶伊斯	community
 yielding	产出	community
 yielding ii	屈服 II	community
@@ -6100,7 +6085,6 @@ yielding iii	产出 iii	community
 yikes	哎呀	community
 yippe	好耶	community
 yk what	你知道吗	community
-you	你	community
 you actually wrote allat	你居然真写了这么多	community
 you are dead.	你死了。	community
 you are here!	你来了！	community
