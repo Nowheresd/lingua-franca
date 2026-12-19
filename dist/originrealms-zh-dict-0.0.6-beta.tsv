@@ -1,5 +1,5 @@
 # Lingua Franca - Origin Realms 社区汉化词库 (v0.0.6-beta)
-# 适用服务器：play.originrealms.com | 唯一词条：6183 条 | 格式：英文<Tab>中文<Tab>来源
+# 适用服务器：play.originrealms.com | 唯一词条：6196 条 | 格式：英文<Tab>中文<Tab>来源
 # 导入方式：进游戏按 J 打开设置，直接把本文件拖进游戏窗口即可（无需 API Key 也能立即生效）
 # 说明：合并最新内置起源领域术语表并严格脱敏，已剔除出站私聊、玩家对话、动态倒计时与过时误译。
 # & below	# 及以下	community
@@ -608,6 +608,7 @@ any new spires	有任何新的尖塔吗	community
 any of:	任意一项：	community
 any public xp farms	任何公共经验农场	community
 any spires	任意尖塔	community
+any spires maybe	有尖塔吗	community
 any spires? oo	有尖塔吗？哦	community
 any variety	任意品种	community
 any xp farms	有刷经验场吗	community
@@ -954,7 +955,7 @@ blaze rod collected (#/#)	烈焰棒已收集 (#/#)	community
 blaze rod collected (1/1)	烈焰棒已收集 (1/1)	community
 blazing!	炽热！	community
 bleak beam	凄凉光束	community
-bleak leaves	枯寂树叶	community
+bleak leaves	枯寂叶	community
 bleak log	枯木原木	community
 bleak paper lantern	阴郁纸灯笼	community
 bleak planks	荒芜木板	community
@@ -1166,6 +1167,7 @@ buy price: 1	买价: 1	community
 buy price: 16	买价: 16	community
 buy price: 32	买价: 32	community
 buy price: 4	买价: 4	community
+buzz words	流行词	community
 by #chasm#	由 #chasm# 制作	community
 by freezing it momentarily	通过瞬间冻结	community
 by melee attacks	近战攻击	community
@@ -1247,12 +1249,12 @@ carved fir planks	雕纹冷杉木板	community
 carved fungal planks	雕纹真菌木板	community
 carved jungle planks	雕刻丛林木板	community
 carved mangrove planks	雕纹红树木板	community
-carved maple planks	雕纹枫木木板	community
+carved maple planks	雕刻枫木木板	community
 carved oak planks	雕纹橡木木板	community
 carved pale oak planks	雕纹苍白橡木木板	community
 carved palm planks	雕刻棕榈木板	community
 carved pumpkin=3	雕刻南瓜=3	community
-carved skyroot planks	雕纹天境木板	community
+carved skyroot planks	雕刻天境木板	community
 carved spruce planks	雕纹云杉木板	community
 carved warped planks	雕纹诡异木板	community
 carved wisteria planks	雕纹紫藤木板	community
@@ -1359,7 +1361,7 @@ chiseled ashen sandstone	雕纹灰烬砂岩	community
 chiseled blue crystal bricks	雕纹蓝水晶砖	community
 chiseled blue nether bricks	雕纹蓝色下界砖	community
 chiseled diorite	錾制闪长岩	community
-chiseled dolomite	雕纹白云岩	community
+chiseled dolomite	錾制白云岩	community
 chiseled dripstone	雕纹滴水石	community
 chiseled granite	錾制花岗岩	community
 chiseled graveslate	凿刻墓板岩	community
@@ -2087,6 +2089,7 @@ faded hair	褪色发丝	community
 fair	公平	community
 fair lights	灯会	community
 fair point	有道理	community
+fair, fair	公平，公平	community
 fairy balloon	精灵气球	community
 fairy tree	仙灵树	community
 fall damage	摔落伤害	community
@@ -2151,6 +2154,7 @@ find	查找	community
 find a new song	寻找一首新歌	community
 find badger at his cabin on	前往以下地点的小屋寻找老獾：	community
 finding	寻找	community
+finish	炫彩	community
 finish chance	炫彩几率	community
 finish of what	什么炫彩	community
 finish token	炫彩代币	community
@@ -2564,7 +2568,7 @@ gravitite pillar	重力矿柱	community
 gravitite repulsor	重力矿斥力器	community
 gravitite shield	重力矿盾	community
 gravitite shovel	重力矿锹	community
-gravitite spear	重力矿矛	community
+gravitite spear	重力矿长矛	community
 gravitite sprinkler	重力矿洒水器	community
 gravitite sword	重力矿剑	community
 gravitite upgrade	重力矿升级	community
@@ -2922,6 +2926,7 @@ issues dm	问题私信	community
 it becomes glass	它会变成玻璃	community
 it chill	挺 chill 的	community
 it dark	天黑了	community
+it despawned tani	它消失了，tani	community
 it does not	它不会	community
 it feels too small	感觉太小了	community
 it fits right there	正好放在那里	community
@@ -2998,7 +3003,7 @@ journal	日志	community
 jug or the hare.	壶或野兔。	community
 jump twice to take	连跳两次即可起飞	community
 jungle	丛林	community
-jungle beam	丛林横梁	community
+jungle beam	丛林梁木	community
 jungle friend.	丛林之友。	community
 jungle leaves collected (#/#)	已收集丛林树叶 (#/#)	community
 jungle leaves collected (1/6)	已收集丛林树叶 (1/6)	community
@@ -3215,6 +3220,7 @@ lime terracotta shingles	青柠色陶瓦瓦片	community
 limestone	石灰岩	community
 limestone bricks	石灰岩砖	community
 limestone pillar	石灰岩柱	community
+limited drop	限时掉落	community
 lin lit	点亮	community
 link discord	绑定 Discord	community
 linked gesture:	已关联动作：	community
@@ -3410,7 +3416,7 @@ maple forest	枫叶森林	community
 maple leaf balloon	枫叶气球	community
 maple leaf crown	枫叶王冠	community
 maple leaf wings	枫叶之翼	community
-maple paper lantern	枫叶纸灯笼	community
+maple paper lantern	枫木纸灯笼	community
 maple planks	枫木木板	community
 maple shield skin	枫木盾牌皮肤	community
 maple shovel skin	枫木铲皮肤	community
@@ -3625,6 +3631,7 @@ murky rubble	浑浊碎石	community
 museum	博物馆	community
 museum of artifacts	文物博物馆	community
 mushroom cap	蘑菇帽	community
+mushroom no pet	蘑菇无宠物	community
 mushroom stuff	蘑菇物品	community
 music	音乐	community
 music crate	音乐补给箱	community
@@ -3764,6 +3771,7 @@ not per se	并非如此	community
 not platinum	不是铂金	community
 not sure	不确定	community
 not tamed	未驯服	community
+not the pvp maybe	可能不是PvP那个	community
 not the train	不是那趟列车	community
 not today, thank you	今天不行，谢谢	community
 not too rare	不算太稀有	community
@@ -3860,6 +3868,7 @@ on fire!	着火了！	community
 on here and such	在这里之类的	community
 on it chief	遵命，长官	community
 on norm	正常	community
+on orf	在 ORF 上	community
 on sale	出售	community
 on which item you	在哪个物品上你	community
 on yt livestream.	在YouTube直播中。	community
@@ -4478,7 +4487,7 @@ red sand stone	红沙石头	community
 red seedling	红色幼苗	community
 red stone	红色石头	community
 red stone tools	红石工具	community
-red terracotta shingles	红色陶瓦瓦片	community
+red terracotta shingles	红陶瓦	community
 red toadstool cloak	红色毒蕈斗篷	community
 red toadstool hat	红色毒蕈帽	community
 redeem	兑换	community
@@ -4898,7 +4907,7 @@ skyroot door	天根木门	community
 skyroot paper lantern	天境根纸灯笼	community
 skyroot planks	天境木板	community
 skyroot slab	天根台阶	community
-skyroot sled	天根雪橇	community
+skyroot sled	天境木雪橇	community
 skyroot stairs	天根木楼梯	community
 skyroot trapdoor	天境木活板门	community
 sladkih snov	甜梦	community
@@ -5513,6 +5522,7 @@ time (ascending)	时间（升序）	community
 time (descending)	时间（降序）	community
 time left:	剩余时间:	community
 time spent on it	花费的时间	community
+time to gamble	是时候赌一把了	community
 time to try	是时候试试了	community
 time travel(p#)	时间旅行（第#页）	community
 time travel(p1)	时间旅行（第1部分）	community
@@ -5723,6 +5733,7 @@ unlocked	已解锁	community
 unlocked:	已解锁：	community
 unlocks	解锁	community
 unmute	取消静音	community
+unplayable	无法游玩	community
 up here	在这上面	community
 up here yet.	在上面。	community
 up there too	上面也有	community
@@ -5856,7 +5867,7 @@ warped beam	诡异木梁	community
 warped blighted shroom lantern	诡异枯疫蘑菇灯笼	community
 warped shroom lantern	诡异菌灯笼	community
 warped sled	诡异雪橇	community
-wasd to pan	WASD 平移视角	community
+wasd to pan	WASD 平移	community
 watch your	小心脚下	community
 water level:	水量：	community
 water tower	水塔	community
@@ -6015,6 +6026,7 @@ work	工作	community
 working on finishing yellow	正在完成黄色炫彩	community
 works	作品	community
 works on:	适用于：	community
+works on: wolf	适用于：狼	community
 world:	世界：	community
 world: naohuah's realm	世界：Naohuah的领域	community
 worn leather	磨损的皮革	community
@@ -6023,6 +6035,7 @@ would be doomed	注定完蛋	community
 would be slightly	会稍微	community
 would be smart	会很明智	community
 would like to buy	想要购买	community
+would prefer finishes	更偏好炫彩	community
 wowie	哇哦	community
 wowie zowie	哇哦	community
 woww	哇哦	community
