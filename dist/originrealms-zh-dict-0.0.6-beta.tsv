@@ -1,0 +1,6203 @@
+# Lingua Franca - Origin Realms 社区汉化词库 (v0.0.6-beta)
+# 适用服务器：play.originrealms.com | 唯一词条：6199 条 | 格式：英文<Tab>中文<Tab>来源
+# 导入方式：进游戏按 J 打开设置，直接把本文件拖进游戏窗口即可（无需 API Key 也能立即生效）
+# 说明：合并最新内置起源领域术语表并严格脱敏，已剔除出站私聊、玩家对话、动态倒计时与过时误译。
+# & below	# 及以下	community
+# / # left	剩余 # / #	community
+# above	#个以上	community
+# aether herald exclusive	# 天境先驱独家	community
+# auctions	# 个拍卖	community
+# badger coin	# 獾币	community
+# below	#以下	community
+# christmas exclusive	# 圣诞限定	community
+# creaking crusader exclusive	# 吱吱十字军限定	community
+# cyber monday exclusive	# 网络星期一限定	community
+# day	#天	community
+# day ago	#天前	community
+# day and # hour	# 天 # 小时	community
+# day and # hours	# 天 # 小时	community
+# day and # hours ago	# 天 # 小时前	community
+# days	# 天	community
+# days ago	#天前	community
+# days and # hour	#天#小时	community
+# days and # hour ago	#天#小时前	community
+# days and # hours	#天#小时	community
+# days and # hours ago	#天#小时前	community
+# easter exclusive	# 复活节限定	community
+# flower petal	#花瓣	community
+# halloween exclusive	# 万圣节限定	community
+# homes	#个家园	community
+# hour	# 小时	community
+# hour and # minute	#小时#分钟	community
+# hour and # minutes	#小时#分钟	community
+# hour and # minutes ago	#小时#分钟前	community
+# hours	# 小时	community
+# hours and # minute	#小时#分钟	community
+# hours and # minutes	#小时#分钟	community
+# hours and # minutes ago	#小时#分钟前	community
+# left	剩余 #	community
+# long farm	#个长农田	community
+# lunar new year exclusive	# 农历新年限定	community
+# minutes	# 分钟	community
+# minutes and # seconds	# 分 # 秒	community
+# minutes and # seconds ago	#分钟#秒前	community
+# mob vote exclusive	# 生物投票限定	community
+# month and # days	#个月#天	community
+# months ago	#个月前	community
+# months and # day ago	#个月零#天前	community
+# months and # days	#个月#天	community
+# months and # days ago	#个月#天前	community
+# nether overhaul exclusive	# 下界全面翻新限定	community
+# note	# 个音符	community
+# note, muted	# 个音符，已静音	community
+# notes	# 个音符	community
+# notes, muted	# 个音符，已静音	community
+# outfits	# 套服装	community
+# per stack	每堆#	community
+# rewards and choose #!	# 份奖励任选 # 份！	community
+# rewards and reroll up	# 项奖励并可重新抽取	community
+# robot	# 机器人	community
+# rubies	# 红宝石	community
+# seconds	#秒	community
+# seconds ago	# 秒前	community
+# sheep per box	每箱#只羊	community
+# small circle	#个小圆圈	community
+# spawners.	# 个刷怪笼。	community
+# spring exclusive	# 春季限定	community
+# st patricks exclusive	# 圣帕特里克节限定	community
+# stage event exclusive	# 舞台活动限定	community
+# steampunk exclusive	# 蒸汽朋克限定	community
+# summer exclusive	# 夏季限定	community
+# summer holiday exclusive	# 暑假限定	community
+# tickets	# 张票券	community
+# valentine exclusive	# 情人节限定	community
+# weeks. i've	#周。我已经	community
+# wide farm	#格宽农田	community
+# wide hall	#格宽大厅	community
+# winter exclusive	# 冬季限定	community
+# wool	#个羊毛	community
+# x-wing	# X翼战机	community
+# year ago	#年前	community
+# year and # months	#年#个月	community
+# year and # months ago	#年#个月前	community
+# years	#年	community
+# years ago	#年前	community
+# years and # month	#年#个月	community
+# years and # month ago	#年#个月前	community
+# years and # months	#年#个月	community
+# years and # months ago	#年#个月前	community
+# × dynamite	# × 炸药	community
+# × oculus orchid	# × 眼鳞兰	community
+# × quick charge iii	# × 快速装填 III	community
+# × twine	# × 麻线	community
+#% bonus or-bucks included	包含#%额外OR币	community
+#% of all gold	所有黄金的#%	community
+#% off full outfit	整套购买减免#%	community
+#% off the full outfit	整套购买减免#%	community
+#-# hours	#-# 小时	community
+#-checker	# 格棋盘	community
+#-checker rug	#格棋盘地毯	community
+#. # star crops	#. #星作物	community
+#. always keep #	#. 始终保留#个	community
+#. blighted bone	#. 枯萎之骨	community
+#. books/shelves	#. 书/书架	community
+#. carved blibone	#. 雕刻过的血骨	community
+#. closed/enfor	#. 关闭/执行	community
+#. collect golden	#. 收集金块	community
+#. colors	#. 颜色	community
+#. dia	#. 钻石	community
+#. frame/slatted	#. 框架/板条	community
+#. frog lights	#. 蛙明灯	community
+#. if seeds over	#. 如果种子超过	community
+#. log stacks	#. 原木堆	community
+#. more seeds	#. 更多种子	community
+#. only refill soil	#. 仅补充土壤	community
+#. plat	#. 铂金	community
+#. random decor	#. 随机装饰	community
+#. stick/drybambo	#. 木棍/干竹	community
+#. stools/planks	#. 凳子/木板	community
+#. storage blocks	#. 存储方块	community
+#. workstations	#. 工作站	community
+#/# left	剩余 #/#	community
+#badger # mayor	#老獾 # 号市长	community
+#badger 4 mayor	#老獾 4 号市长	community
+#k complete	#万完成	community
+#k one piece	#k 海贼王	community
+#k rubies	#k 红宝石	community
+#k to fill	还需#k填满	community
+#r off	#r优惠	community
+#r one piece	#r 海贼王	community
+#r or less!	#r以下！	community
+#r per sled	每个雪橇#r	community
+#r-bit balloon	#r-bit 气球	community
+#x banana seeds	#x 香蕉种子	community
+#x copper ingot | #r	#x 铜锭 | #r	community
+#x eggplant seeds	#x 茄子种子	community
+#x honey bottle | #r	#x 蜂蜜瓶 | #r	community
+#x honeycomb | #r	#个蜜脾 | #r	community
+#x# size	#x# 尺寸	community
+% off the full outfit	% 整套购买减免	community
++ aqua affinity i	+ 水下速掘 I	community
++ atlantean skin	+ 亚特兰蒂斯皮肤	community
++ auto smelt i	+ 自动熔炼 I	community
++ available slot	+ 可用槽位	community
++ backstab iii	+ 背刺 III	community
++ bane of arthropods i	+ 节肢杀手 I	community
++ binding curse i	+ 绑定诅咒 I	community
++ blitz skin	+ 闪电皮肤	community
++ burst ii	+ 爆发 II	community
++ depth strider ii	+ 深海探索者 II	community
++ depth strider iii	+ 深海探索者 III	community
++ double hit ii	+ 双重打击 II	community
++ double hit iv	+ 双重打击 IV	community
++ efficiency v	+ 效率 V	community
++ excavating iii	+ 挖掘 III	community
++ feather falling iv	+ 摔落缓冲 IV	community
++ festive skin	+ 节庆皮肤	community
++ fire aspect ii	+ 火焰附加 II	community
++ fortune iii	+ 时运 III	community
++ infinity i	+ 无限 I	community
++ jade skin	+ 翡翠皮肤	community
++ knockback ii	+ 击退 II	community
++ leech ii	+ 吸血 II	community
++ leech iii	+ 吸血 III	community
++ leech iv	+ 吸血 IV	community
++ looting iii	+ 抢夺 III	community
++ luck of the sea iii	+ 海之眷顾 III	community
++ lucky orb i	+ 幸运宝珠 I	community
++ lucky orb iii	+ 幸运宝珠 III	community
++ lunge iii	+ 突刺 III	community
++ lure iii	+ 诱饵 III	community
++ marathon iii	+ 马拉松 III	community
++ mending i	+ 经验修补 I	community
++ orb harvester iii	+ 宝珠收割 III	community
++ pirate skin	+ 海盗皮肤	community
++ power v	+ 力量 V	community
++ protection ii	+ 保护 II	community
++ protection iii	+ 保护 III	community
++ protection iv	+ 保护 IV	community
++ respiration iii	+ 水下呼吸 III	community
++ retreat iii	+ 撤退 III	community
++ sharpness v	+ 锋利 V	community
++ silk touch i	+ 精准采集 I	community
++ siphon i	+ 虹吸 I	community
++ smite i	+ 亡灵杀手 I	community
++ smite v	+ 亡灵杀手 V	community
++ sneak i	+ 潜行 I	community
++ soul collector iii	+ 灵魂收集者 III	community
++ soul speed ii	+ 灵魂疾行 II	community
++ sowing iii	+ 播种 III	community
++ spooky skin	+ 惊悚皮肤	community
++ sweeping edge iii	+ 横扫之刃 III	community
++ swift sneak iii	+ 迅捷潜行 III	community
++ thorns iii	+ 荆棘 III	community
++ timber i	+ 木材 i	community
++ unbreaking i	+ 耐久 I	community
++ unbreaking ii	+ 耐久 II	community
++ unbreaking iii	+ 耐久 III	community
++ vanishing curse i	+ 消失诅咒 I	community
++ vaulting ii	+ 翻越 II	community
++ yielding i	+ 丰产 I	community
++ yielding ii	+ 丰产 II	community
++ yielding iii	+ 丰产 III	community
++1 alloy	+1 合金	community
++1 frigid alloy	+1 寒霜合金	community
++one month: #r	+一个月：#r	community
+- # chests	- #个箱子	community
+- 13 chests	- 13个箱子	community
+- beep boop	- 哔哔啵啵	community
+- double-click to	- 双击以	community
+- dr. diggy	— 迪基博士	community
+- left-click to	- 左键点击以	community
+- left-click to change status	- 左键点击更改状态	community
+- left-click to get the invite	- 左键点击获取邀请	community
+- left-click to gift to a friend	- 左键赠送给好友	community
+- left-click to open webstore	- 左键点击打开网页商店	community
+- of - curiosities	- 奇珍异宝 -	community
+- right-click to	- 右键点击以	community
+- right-click to get or-bucks	- 右键获取 OR币	community
+- right-click with water bucket to	- 手持水桶右键点击以	community
+- right-click with watering can to	- 手持洒水壶右键点击以	community
+- rule #	- 规则 #	community
+- rule 1	- 规则 1	community
+- shift-click to	- 按住 Shift 点击以	community
+-all admins ever	-所有管理员	community
+-one month: free	-一个月：免费	community
+-police	-警察	community
+-ravin	-拉文	community
+-rename shulker	-重命名潜影盒	community
+-scout	-侦察兵	community
+-voiden	-虚空	community
+0r-bit	0R-Bit	community
+0r-bit balloon	0R-Bit 气球	community
+1 above	1个以上	community
+1 at a time &	一次一个 &	community
+1 badger coin	1 獾币	community
+1 below	1以下	community
+1 diamond	1 钻石	community
+1 for 1	1换1	community
+1 gold block	1个金块	community
+1 gold ingot	1 金锭	community
+1 milisec	1 毫秒	community
+1 note, muted	1 个音符，已静音	community
+1 of the cities	城市之一	community
+1 platinum	1 铂金	community
+1 ruby	1 红宝石	community
+1 small circle	1个小圆圈	community
+1. blighted bone	1. 枯萎之骨	community
+1. calcite	1. 方解石	community
+1. closed/enfor	1. 关闭/执行	community
+1. frog lights	1. 蛙明灯	community
+1. netherite	1. 下界合金	community
+1. normal	1. 中	community
+1. stick/drybambo	1. 木棍/干竹	community
+1. stools/planks	1. 凳子/木板	community
+1. storage blocks	1. 存储方块	community
+1. workstations	1. 工作站	community
+1.2. copper	1.2. 铜	community
+1.2. dia	1.2. 钻石	community
+1.2. gold	1.2. 金	community
+1.2. gravel	1.2. 沙砾	community
+1.2. iron	1.2. 铁	community
+10 auctions	10 个拍卖	community
+10 below	10以下	community
+10 long farm	10个长农田	community
+10. 1 star crops	10. 1星作物	community
+100 & below	100 及以下	community
+108 spawners.	108 个刷怪笼。	community
+11 below	11以下	community
+11 × oculus orchid	11 × 眼鳞兰	community
+12 auctions	12 个拍卖	community
+12 below	12以下	community
+12 homes	12个家园	community
+12 members	12 成员	community
+12% bonus or-bucks included	包含12%额外OR币	community
+127.0.0.1 be liek	127.0.0.1 就像这样	community
+13 below	13以下	community
+13 × dynamite	13 × 炸药	community
+14 auctions	14 个拍卖	community
+15 auctions	15 个拍卖	community
+15 homes	15个家园	community
+15.03 here	15.03 在此	community
+16 below	16以下	community
+16 members	16 成员	community
+16 steak	16 牛排	community
+16xcandy	16x糖果	community
+18 homes	18个家园	community
+1st anniversary cake	一周年蛋糕	community
+1st anniversary exclusive	一周年专属	community
+1st anniversary hat	一周年纪念帽	community
+1x banana seeds	1x 香蕉种子	community
+1x eggplant seeds	1x 茄子种子	community
+2 above	2个以上	community
+2 bees inside	里面有2只蜜蜂	community
+2 below	2以下	community
+2 outfits	2套服装	community
+2,750 or-bucks	2,750 OR币	community
+2-3 hours	2-3 小时	community
+2. books/shelves	2. 书/书架	community
+2. carved blibone	2. 雕刻过的血骨	community
+2. colors	2. 颜色	community
+2. frame/slatted	2. 框架/板条	community
+2. log stacks	2. 原木堆	community
+2. more seeds	2. 更多种子	community
+2. plat	2. 铂金	community
+2. random decor	2. 随机装饰	community
+2. tuff	2. 凝灰岩	community
+20 above	20个以上	community
+20 members	20 成员	community
+200 when	200 时	community
+2025 lunar new year exclusive	2025农历新年限定	community
+21 homes	21个家园	community
+22 below	22以下	community
+23 below	23以下	community
+24 below	24以下	community
+24 members	24 成员	community
+24mins until yellow resets	距离黄色重置还有24分钟	community
+25 below	25以下	community
+25% bonus or-bucks included	包含25%额外OR币	community
+256-checker rug	256格棋盘地毯	community
+26 below	26以下	community
+27 below	27以下	community
+27 to be exact	准确来说是27	community
+28 below	28以下	community
+28 members	28 成员	community
+2nd anniversary exclusive	二周年限定	community
+2nd anniversary hat	二周年纪念帽	community
+2nd anniversary trophy	二周年纪念奖杯	community
+3 above	3个以上	community
+3 outfits	3 套服装	community
+3 rewards and reroll up	3个奖励并重新抽取	community
+3. smooth stone	3. 平滑石头	community
+30 below	30以下	community
+300,00 rubies	300,00 红宝石	community
+32 chicken	32 鸡	community
+32 members	32 成员	community
+32 wool	32 羊毛	community
+325x325 size	325x325 尺寸	community
+33/54 adventuring time!	33/54 冒险时刻！	community
+350x350 size	350x350 尺寸	community
+375x375 size	375x375 尺寸	community
+39online	39在线	community
+3rd anniversary hat	三周年纪念帽	community
+3rd eye	第三只眼	community
+3rd eye (2)	第三只眼（2）	community
+4 above	4个以上	community
+4 auctions	4 个拍卖	community
+4 below	4以下	community
+4 jump	4 次跳跃	community
+4 outfits	4套服装	community
+4 × twine	4 × 麻线	community
+4. always keep 1	4. 始终保留1个	community
+400cm bass	400厘米低音	community
+400x400 size	400x400 尺寸	community
+425x425 size	425x425 尺寸	community
+4500 per stack	每堆4500	community
+4th anniversary hat	四周年纪念帽	community
+5 below	5以下	community
+5 outfits	5 套服装	community
+5 people in parti	5 人参与	community
+5 sheep per box	每箱5只羊	community
+5 wide hall	5格宽大厅	community
+5. only refill soil	5. 仅补充土壤	community
+50% of all gold	50% 的所有金锭	community
+500 rubies	500 红宝石	community
+500 tickets	500 张票券	community
+500x500 size	500x500 尺寸	community
+5th anniversary exclusive	五周年限定	community
+5th anniversary hat	五周年纪念帽	community
+5th anniversary trophy	五周年纪念奖杯	community
+6 acc	6个账号	community
+6 auctions	6 个拍卖	community
+6 homes	6个家园	community
+6 outfits	6 套服装	community
+64-checker	64 格棋盘	community
+650,000 rubies	650,000 红宝石	community
+7 below	7以下	community
+7 outfits	7 套服装	community
+7 wide farm	7格宽农田	community
+7. if seeds over	7. 如果种子超过	community
+8 auctions	8 个拍卖	community
+80,000 rubies	80,000 红宝石	community
+850,000 rubies	850,000 红宝石	community
+9 homes	9个家园	community
+9. collect golden	9. 收集金块	community
+^ temple run	^ 神庙逃亡	community
+a # x # square area	# × # 格方形区域	community
+a achimente	一个成就	community
+a beautiful town	一个美丽的小镇	community
+a blaze spawner!	烈焰人刷怪笼！	community
+a blitz spawner!	一个闪电刷怪笼！	community
+a cake	一个蛋糕	community
+a clone	一个克隆体	community
+a couple more seconds	再等几秒	community
+a donation!	一份捐赠！	community
+a fellow businessman	一位同行商人	community
+a fresh coat	焕然一新	community
+a gesture	一个手势	community
+a ja elite	啊，精英	community
+a moment when shot	射击瞬间	community
+a planter box	种植箱	community
+a rascal	一个流氓	community
+a really dusty one	布满灰尘的那个	community
+a redstone	红石	community
+a ruby deposit	红宝石矿藏	community
+a sacrafice	一个祭品	community
+a skeleton spawner!	一个骷髅刷怪笼！	community
+a stack or 2	一两组	community
+a stop	一个站点	community
+a vse	全部	community
+a zombie spawner!	一只僵尸刷怪笼！	community
+aa	啊	community
+aa tako	啊，塔可	community
+abit	一点	community
+able to. unsure	能够。不确定	community
+above ultra	高于 ULTRA	community
+absorbs and stores	吸收并储存	community
+acacia	金合欢	community
+acacia beam	金合欢木梁	community
+acacia paper lantern	金合欢纸灯笼	community
+acacia sled	金合欢雪橇	community
+academys	学院	community
+accept it	接受	community
+acceptable.	可接受。	community
+accesible areas	可进入区域	community
+accordion	手风琴	community
+ace	王牌	community
+achieve your own	实现你自己的	community
+achievement	成就	community
+achievement exclusive	成就专属	community
+acquire hardware	获得装备	community
+add	添加	community
+add an enchant	添加附魔	community
+add badge	添加徽章	community
+add edible starfish cj	添加可食用海星 CJ	community
+add quantity	添加数量	community
+add to cart	加入购物车	community
+added	已添加	community
+adhd	多动症	community
+adopt	领养	community
+adriano6	阿德里亚诺6	community
+adventurer backpack	探险者背包	community
+adventurer hat	探险者帽	community
+adventurer outfit	探险者套装	community
+adventurer pack	探险者背包	community
+adventurer staff	探险者手杖	community
+adventurer stick	探险者手杖	community
+adventurer tent	探险者帐篷	community
+adventuring time!	冒险时刻！	community
+advertisements toggle	广告开关	community
+aechor seeds	天境刺果种子	community
+aerbunny	天境兔	community
+aerbunny plushie	天境兔毛绒玩偶	community
+aercloud	天境云	community
+aerwhale	天境鲸	community
+aether	天境	community
+aether crate	天境补给箱	community
+aether crate exclusive	天境补给箱专属	community
+aether mobs	天境生物	community
+aether overgrowth	天境蔓生	community
+aether research board	天境研究板	community
+aetheric gold	天境金	community
+afaik	据我所知	community
+affinity	亲和	community
+afro hair	爆炸头	community
+after stinting	在节制之后	community
+again	再次感谢	community
+again big fih	又是大鱼	community
+against arthropod mobs	对节肢生物	community
+ago	前	community
+agreed	同意	community
+aha	啊哈	community
+ahah	啊哈	community
+ahah thank you	啊哈，谢谢	community
+ahh	啊	community
+ahh got the finx	啊，拿到芬克斯了	community
+ahha	啊哈	community
+ahoy!	啊嘿！	community
+air balloon platform	热气球平台	community
+akemonofox	秋田狐	community
+albanian	阿尔巴尼亚语	community
+album: weezer (blue)	专辑：Weezer（蓝色）	community
+ale	麦芽酒	community
+alebrije statue	灵兽雕像	community
+alicorn, get it right	天角兽，别搞错了	community
+alive	存活	community
+all friends	全部好友	community
+all g	全部	community
+all garbadge	全是垃圾	community
+all give different hats	全都给不同的帽子	community
+all good	一切正常	community
+all ice structures	所有冰结构	community
+all of it	全部	community
+all signs in yellow	所有告示牌均为黄色	community
+all the bundle items	所有礼包物品	community
+all together	全部一起	community
+allay named hulk	名为浩克的悦灵	community
+allay statue	悦灵雕像	community
+allay worker plushie	悦灵工坊毛绒玩偶	community
+allows approaching up to mobs	允许接近生物	community
+allows walking on water	允许在水上行走	community
+alloy	合金	community
+alloy farming is depressing	合金种植真让人沮丧	community
+almerianmc	阿尔梅里亚MC	community
+along large	沿大	community
+aloo	土豆	community
+alot	很多	community
+alot of rainbow	很多彩虹	community
+alphabetical	按字母顺序	community
+alphabetically	按字母顺序	community
+alright	好的	community
+alright goodnight	好啦，晚安	community
+alright!	好的！	community
+altough the foot	尽管脚	community
+always open!	始终开放！	community
+amaatt or m27	Amaatt 或 M27	community
+amary/cott/oran	苦橙/棉花/橙子	community
+amaryllis	孤挺花	community
+amaryllis collected (#/#)	孤挺花已收集 (#/#)	community
+amaryllis collected (3/3)	孤挺花已收集 (3/3)	community
+amatt's house	amatt的房子	community
+amazing	太棒了	community
+amazing things	奇妙之物	community
+ambrosium	琥珀金	community
+ambrosium bricks	神肴砖	community
+ambrosium pillar	神肴柱	community
+american new york classic	美式纽约经典	community
+amethyst shard(s) collected (#/#)	紫水晶碎片已收集（#/#）	community
+amethyst shard(s) collected (2/2)	紫水晶碎片已收集（2/2）	community
+amount seed/soil	种子/土壤数量	community
+amphitheatre is circular	圆形露天剧场	community
+an enchant! =d	一个附魔！=D	community
+an joyful entermide	一只快乐的蚁兽	community
+an unbreakable tool	一件无法破坏的工具	community
+analysari	分析中	community
+anchor	锚点	community
+ancient amulet	远古护符	community
+ancient fern seedling	远古蕨苗	community
+ancient flower seedling	远古花苗	community
+ancient seeds green	远古种子绿	community
+ancient seeds red	远古种子红	community
+and # more	还有 # 个	community
+and 10 more	还有 10 个	community
+and 100% stupid	以及 100% 愚蠢	community
+and 15 more	以及另外 15 个	community
+and a few more	还有更多	community
+and a music sheet	以及一张乐谱	community
+and boss	以及首领	community
+and check	并检查	community
+and clovers too.	还有三叶草。	community
+and dinosaurs	和恐龙	community
+and finishes	与炫彩	community
+and food	和食物	community
+and for alot	以及很多	community
+and gently glide down	轻轻滑降	community
+and glide with speed	并以高速滑翔	community
+and gunpowder and throw it	和火药并投掷它	community
+and here are more	这里还有更多	community
+and inflict freezing effect	并施加冰冻效果	community
+and influence	以及影响力	community
+and leggings	以及护腿	community
+and min	还有 min	community
+and more!	以及更多！	community
+and mythic	以及 MYTHIC	community
+and pale	以及苍白	community
+and red just reset	而红色刚刚重置了	community
+and stats	以及统计数据	community
+and still manage	并且仍然能够管理	community
+and the buildings	以及这些建筑	community
+and wriggle on.	并扭动前行。	community
+and y1	以及 y1	community
+and you can change	并且你可以更改	community
+and/dio/gran	和/dio/gran	community
+andesite bricks	安山岩砖块	community
+andesite pillar	安山岩柱	community
+angel hover	天使悬浮	community
+angelic halo	天使光环	community
+angelic wings	天使之翼	community
+angry blue chiken	愤怒的蓝色鸡	community
+aniiscrafting	阿尼斯合成	community
+animal	动物	community
+animal crate	动物箱	community
+animal crate exclusive	动物补给箱专属	community
+animal ears	动物耳朵	community
+animals	动物	community
+aniversary	周年纪念	community
+ankaless	无锚	community
+anniversary hat	周年纪念帽	community
+another 4 jump	再来4次跳跃	community
+antigone	安提戈涅	community
+any	任意	community
+any direction	任意方向	community
+any mob	任意生物	community
+any new spires	有任何新的尖塔吗	community
+any of:	任意一项：	community
+any public xp farms	任何公共经验农场	community
+any spires	任意尖塔	community
+any spires? oo	有尖塔吗？哦	community
+any variety	任意品种	community
+any xp farms	有刷经验场吗	community
+anymore	还有吗	community
+anytime	随时	community
+anywhere	任意位置	community
+apparently	看来是这样	community
+apple basket	苹果篮	community
+apple crate	苹果箱	community
+apple day!	苹果日！	community
+apple pie	苹果派	community
+apple seeds	苹果种子	community
+apply this skin to any	将此皮肤应用于任意	community
+apply to platinum gear via	可通过以下方式应用于铂金装备：	community
+appreciated )	感谢 )	community
+appreciation	感激	community
+approval	批准	community
+apron	围裙	community
+aqua	水蓝	community
+aquatic crate	海洋补给箱	community
+aquatic crate exclusive	海洋补给箱专属	community
+arcade	街机	community
+arcade &	街机 &	community
+arcane gold	奥术金	community
+archaeology table	考古台	community
+archeology	考古	community
+archeology exclusive	考古专属	community
+archeology structure memorised	已记录考古结构	community
+archeology table	考古台	community
+archeology table to complete this artifact.	以复原这件文物。	community
+architect blueprint	建筑师蓝图	community
+arctic	极地	community
+arctic, arid, boreal, lush, tropical	极地、干旱、寒带、繁茂、热带	community
+arctic, boreal	极地, 寒带森林	community
+arctic, boreal, lush	北极、寒带、繁茂	community
+arctic, boreal, lush, polar	极地、寒林、繁茂、冰原	community
+arctic, polar	北极、极地	community
+area	区域	community
+areyou	你是	community
+arid	干旱	community
+arid, lush, tropical	干旱, 繁茂, 热带	community
+arid, tropical	干旱, 热带	community
+armadillo balloons	犰狳气球	community
+armadillo shells	犰狳壳	community
+armadillo/ocelot	犰狳/豹猫	community
+armoire	衣柜	community
+armor collection	护甲收藏	community
+armor display	护甲显示	community
+armor trims	盔甲纹饰	community
+armor/tools	盔甲/工具	community
+armours	盔甲	community
+armoury	军械库	community
+arowana	金龙鱼	community
+arrows	箭	community
+arrows set hit mobs	箭矢命中生物	community
+arrows. each tab is an instrument;	箭头按钮。每个标签页对应一种乐器；	community
+art of the deal	交易的艺术	community
+arthemic	阿耳忒弥克	community
+arthopods	节肢动物	community
+arthropods	节肢动物	community
+arthropods v	节肢杀手 V	community
+artist: weezer	艺术家：Weezer	community
+as brewing ingredient!	作为酿造材料！	community
+as enhanced dust devils	作为强化版尘卷风	community
+as health gets lower	生命值越低时	community
+as much you want	随你所需	community
+ash	灰烬	community
+ash block	灰烬块	community
+ashen gauntlet	灰烬护手	community
+ashen golem	灰烬傀儡	community
+ashen sand	灰烬沙	community
+ashen sandstone	灰烬砂岩	community
+ashen scrap	灰烬碎片	community
+ashen stuff	灰烬物品	community
+ashes o' enchanting	附魔灰烬	community
+ashes o' enchantment	附魔灰烬	community
+ask for the discord invite	请求 Discord 邀请	community
+aspect	方位	community
+assemble # artifacts using	使用以下物品组装#个神器	community
+assemble 150 artifacts using	使用以下物品组装150个神器	community
+assemble 25 artifacts using	使用考古台中的碎片	community
+assemble 75 artifacts using	使用以下物品组装75个神器	community
+assembles fragments	组装碎片	community
+astronaut air tank	宇航员氧气罐	community
+astronaut helmet	宇航员头盔	community
+at first	起初	community
+at hit targets	击中目标时	community
+at once while costing one	立即生效，仅消耗一个	community
+at the grave digger	在掘墓人处	community
+atlantean axe skin	亚特兰蒂斯斧皮肤	community
+atlantean shield skin	亚特兰蒂斯盾牌皮肤	community
+atlantean sword skin	亚特兰蒂斯剑皮肤	community
+atlantis crate	亚特兰蒂斯补给箱	community
+atlantis crate exclusive	亚特兰蒂斯补给箱专属	community
+atlas skin	地图集皮肤	community
+attacking from behind	从背后攻击	community
+attic	阁楼	community
+auction history	拍卖记录	community
+auction house	拍卖行	community
+auction removed	拍卖已移除	community
+auction sold	拍卖已售出	community
+augustinevii	奥古斯丁七世	community
+aumcytioanuchtisotnosry	起源领域	community
+aurora bow skin	极光弓皮肤	community
+aurora cloak	极光斗篷	community
+aurora halo	极光光环	community
+aurora hover gesture	极光悬浮动作	community
+author is stated	作者已注明	community
+auto smelt	自动熔炼	community
+automatic farms	自动农场	community
+automatic shop	自动商店	community
+automaton	自动机	community
+automaton ally	自动机盟友	community
+autumn arch	秋日拱门	community
+autumn basket	秋季篮子	community
+autumn lantern	秋日灯笼	community
+autumn scarecrow	秋季稻草人	community
+autumnova	秋之新星	community
+avaiable	可用	community
+available	可用	community
+available for a limited time	限时供应	community
+available!	可用！	community
+avalanche gesture	雪崩动作	community
+avaniswari	阿瓦尼斯瓦里	community
+avasome	太棒了	community
+avengers: doomsday poster	复仇者联盟：末日海报	community
+aviary yes	鸟舍 是	community
+aw	啊	community
+aw man croot left	唉，croot 走了	community
+aw sadge	啊，好可惜	community
+aw shucks	哎呀	community
+awaken the deep	唤醒深渊	community
+away when equiped in offhand	装备于副手时消失	community
+awesome	太棒了	community
+awesome, thank you	太棒了，谢谢你	community
+aww	哎呀	community
+aww thank you	啊，谢谢你	community
+axemarksthespot	斧头标记地点	community
+axes	斧头	community
+axolotl float	美西螈浮圈	community
+axolotl hat	美西螈帽子	community
+axolotl tank	美西螈缸	community
+axolotl tank tier ii	美西螈水族箱 II 级	community
+axolotl tank tier iii	美西螈缸 III 级	community
+axolotl tank tier iv	美西螈水族箱 IV 级	community
+axolotl tank tier v	美西螈水族箱 V 级	community
+aye	好	community
+azure aercloud	碧蓝天云	community
+azure paracloud	蔚蓝滑翔云	community
+baby	幼崽	community
+baby ghast	小恶魂	community
+back ever	背饰	community
+back home	返回主页	community
+back into a baby	变回幼崽	community
+back into tokens	换回代币	community
+back on pull	拉回	community
+back row = #rb	后排 = #rb	community
+back row = 10rb	后排 = 10rb	community
+back side of origin isles.	起源群岛背面。	community
+back swag	背饰	community
+back swag cosmetic slot	背饰外观槽位	community
+back swags	背饰	community
+back to mining	返回挖矿	community
+back to normal.	恢复正常。	community
+back to your pets	返回你的宠物	community
+background	背景	community
+backpack	背包	community
+backrooms parody	后室恶搞	community
+backstab	背刺	community
+backstab iii	背刺 III	community
+bad apple	坏苹果	community
+bad piggies theme ;o	坏猪猪主题 ;o	community
+badge complete!	徽章已完成！	community
+badge progress!	徽章进度！	community
+badger	老獾	community
+badger coin	獾币	community
+badger coins	獾币	community
+badger crate	獾补给箱	community
+badger crate exclusive	獾补给箱专属	community
+badger crate key	老獾补给箱钥匙	community
+badger crate:	獾补给箱：	community
+badger crate: 5 days	獾箱：5 天	community
+badger legacy exclusive	老獾传承专属	community
+badger portait	獾肖像	community
+badger portrait	獾肖像	community
+badger task exclusive	獾任务专属	community
+badger's cabin	獾之小屋	community
+badger's forest	獾的森林	community
+badges	徽章	community
+badlands	恶地	community
+badlands and defeat the marauder	荒地并击败掠夺者	community
+badlands oasis	恶地绿洲	community
+bag o' soil	一袋土壤	community
+bahadamus	巴哈达姆斯	community
+baked goods	烘焙食品	community
+ballon!	气球！	community
+balloon	气球	community
+balloon bundle	气球礼包	community
+balloon cosmetic slot	气球外观槽位	community
+balloon patent	气球专利	community
+balloon upgrade:	气球升级：	community
+balloon upgrade: 10 days	气球升级：10 天	community
+balloons	气球	community
+bamboo bundle	竹子礼包	community
+bamboo hat	竹子帽子	community
+bamboo paper lantern	竹子纸灯笼	community
+bamboo sled	竹筏	community
+bamboo staff	竹杖	community
+bamboo there	那里的竹子	community
+banana	香蕉	community
+banana basket	香蕉篮	community
+banana crate	香蕉箱	community
+banana day	香蕉日	community
+banana seeds	香蕉种子	community
+bandit bounty	掠夺者赏金	community
+bandit outposts	强盗前哨站	community
+banhammer:	封禁之锤：	community
+banished inside	放逐于内部	community
+banished item	被放逐的物品	community
+banned	已封禁	community
+banner patterns	旗帜图案	community
+banner stand	旗帜架	community
+banners	旗帜	community
+baob/red/blue	宝/红/蓝	community
+baobab beam	猴面包树梁	community
+baobab paper lantern	猴面包树纸灯笼	community
+baobab planks	猴面包树木板	community
+baobab sled	猴面包树雪橇	community
+baozi	包子	community
+barbershop	理发店	community
+baroque	巴洛克	community
+barrie vs. kai	巴里对战凯	community
+basalt collected (#/#)	玄武岩已收集 (#/#)	community
+basalt collected (10/10)	玄武岩已收集 (10/10)	community
+basalt pieces	玄武岩碎片	community
+basalt stuff	玄武岩制品	community
+basalt/kya/frost	玄武岩/kya/霜	community
+baseball cap	棒球帽	community
+basement	地下室	community
+basic	基础	community
+basic gift wrap	基础礼品包装纸	community
+basic kite	基础风筝	community
+basic:	基础：	community
+basic: (1/5)	基础：(1/5)	community
+basin	盆地	community
+bat is an animal	蝙蝠是一种动物	community
+bathing	沐浴	community
+bathroom	浴室	community
+bathroom crate	卫浴补给箱	community
+bathroom crate exclusive	卫浴补给箱专属	community
+bathroom sink	卫浴洗手池	community
+battering ram	攻城锤	community
+battledash	战斗冲刺	community
+bay bay	拜拜	community
+bayou beam	沼泽木梁	community
+bayou log	河口圆木	community
+bayou paper lantern	河口纸灯笼	community
+bayou planks	沼泽木板	community
+bayou sled	沼泽雪橇	community
+be called per	被称为每	community
+be cautious	小心	community
+beach	沙滩	community
+beach boombox	沙滩音响	community
+beach crate	沙滩补给箱	community
+beach crate exclusive	限定海滩箱	community
+beach grass	沙滩草	community
+beach pack	沙滩套装	community
+beanie	毛线帽	community
+bear armor	熊盔甲	community
+bear exhibit	熊展区	community
+bear stuff	熊物品	community
+bearberrycloth	熊果布	community
+beautiful	美丽	community
+become items	变为物品	community
+bedrock wither is harder	基岩版凋灵更难	community
+beds	床	community
+bee wings	蜜蜂翅膀	community
+beeg fishe	大鱼	community
+beelloon	气球	community
+been too active	过于活跃	community
+beenie	比尼帽	community
+beep	哔	community
+bees	蜜蜂	community
+bees and stuff	蜜蜂及相关物品	community
+beet crate	甜菜箱	community
+beg to be added	求添加	community
+beginner archeologist	初级考古学家	community
+beginning	开始	community
+behind	后方	community
+behind fabrick furniture	法布里克家具后面	community
+behind fabrick's	在法布里克身后	community
+behind fabriks	在法布里克身后	community
+being a weirdo	做个怪人	community
+bells	铃铛	community
+bench crafted	长椅制作	community
+beons room	比恩斯房间	community
+beret	贝雷帽	community
+berry basket	浆果篮	community
+besmirch	玷污	community
+best friends forever	永远的好朋友	community
+better bridge	更好的桥梁	community
+better than owlking	比猫头鹰王还好	community
+bewarae	当心	community
+bewitched potion of blindness	迷魅失明药水	community
+bewitched potion of haste	附魔迅捷药水	community
+bewitched potion of levitation	附魔浮空药水	community
+bewitched potion of night vision	夜视药水（附魔）	community
+bewitched potion of weakness	虚弱附魔药水	community
+bezi non stop	Bezi 不停歇	community
+bibi!	哔哔！	community
+big boii	大块头	community
+big fan	超级粉丝	community
+big gar	大雀鳝	community
+big l	大败笔	community
+bigger if needed	需要时更大	community
+billboard	广告牌	community
+billionaire	亿万富翁	community
+binding	绑定	community
+binding curse	绑定诅咒	community
+binoculars gesture	双筒望远镜动作	community
+birb	小鸟	community
+birch	白桦木	community
+birch beam	白桦木梁	community
+birch leaf	白桦树叶	community
+birch paper lantern	白桦纸灯笼	community
+birch sled	白桦雪橇	community
+bird cage	鸟笼	community
+bites when fishing	钓鱼时咬钩	community
+bivaet tak	偶尔也会这样	community
+black concrete bricks	黑色混凝土砖块	community
+black fungal planks	黑色真菌木板	community
+black knife (#/#)	黑刀（#/#）	community
+black knife (1/2)	黑刃（1/2）	community
+black knife (2/2)	黑刀（2/2）	community
+black quilted wool	黑色绗缝羊毛	community
+black teas nice	红茶不错	community
+black terracotta shingles	黑色陶瓦瓦片	community
+blackstone is new	黑石是新内容	community
+blackstone stuff	黑石物品	community
+blade shard	剑刃碎片	community
+blank music sheet	空白乐谱	community
+blast	爆炸	community
+blast protection iv	爆炸保护 IV	community
+blaster	爆破枪	community
+blaz/tear/magma	烈焰/泪/岩浆	community
+blaze rod collected (#/#)	烈焰棒已收集 (#/#)	community
+blaze rod collected (1/1)	烈焰棒已收集 (1/1)	community
+blazing!	炽热！	community
+bleak beam	凄凉光束	community
+bleak leaves	枯叶	community
+bleak log	枯木原木	community
+bleak paper lantern	凄凉纸灯笼	community
+bleak planks	荒芜木板	community
+bleak sled	荒凉雪橇	community
+bless you	保佑你	community
+blight	枯疫	community
+blight boss	枯萎首领	community
+blight essence	枯疫精华	community
+blight flint	枯萎燧石	community
+blighted	腐化	community
+blighted badlands	枯疫恶地	community
+blighted bone	枯萎之骨	community
+blighted shroom	枯萎蘑菇	community
+blighted shroomlight	腐化菌光体	community
+blindcat	盲猫	community
+blitz	闪击	community
+blitz aura	闪击光环	community
+blitz axe skin	迅捷斧皮肤	community
+blitz bow skin	疾风弓皮肤	community
+blitz rod	闪电棒	community
+blitz spawner	闪电生成器	community
+blitz sword skin	迅捷之剑皮肤	community
+blizzard balloon	暴雪气球	community
+blizzard call	暴雪召唤	community
+blizzard call gesture	暴雪召唤动作	community
+blizzard hat	暴雪之帽	community
+blizzard staff	暴雪法杖	community
+blizzard wings	暴雪之翼	community
+blizzard wizard	暴雪巫师	community
+blizzard wizard bundle	暴雪巫师礼包	community
+block of ambrosium	琥珀金块	community
+block of gravitite	重力矿块	community
+block of platinum	铂金块	community
+block of ruby	红宝石块	community
+block placer	方块放置器	community
+block projectiles	阻挡弹射物	community
+blocks	方块	community
+blocks to go	剩余方块	community
+blocks, loot, and slaying mobs	方块、战利品并击杀生物	community
+blockstates	方块状态	community
+blocksup	方块向上	community
+bloom aura	绽放光环	community
+bloom painting	绽放画作	community
+blooming umbrella	绽放雨伞	community
+blooming umbrella daisy	盛放的伞菊	community
+blooming umbrella lily	盛放的伞百合	community
+blooming umbrella tulip	盛开的伞形郁金香	community
+bloomling	花灵	community
+bloon!	气球！	community
+blossom rain	花雨	community
+blossom sword skin	花剑皮肤	community
+blubluchicken	蓝蓝鸡	community
+blue army rise up	蓝色阵营崛起	community
+blue aubrieta	蓝色南庭荠	community
+blue concrete bricks	蓝色混凝土砖块	community
+blue crystal	蓝色水晶	community
+blue crystal block	蓝水晶块	community
+blue crystal bricks	蓝色水晶砖块	community
+blue crystal lantern	蓝色水晶灯笼	community
+blue crystal shard	蓝色水晶碎片	community
+blue fungal planks	蓝色真菌木板	community
+blue nether	蓝色下界	community
+blue nether brick pillar	蓝色下界砖柱	community
+blue nether bricks	蓝色下界砖块	community
+blue open world	蓝色开放世界	community
+blue print	蓝图	community
+blue quilted wool	蓝色绗缝羊毛	community
+blue terracotta shingles	蓝色陶瓦瓦片	community
+blueberries	蓝莓	community
+blueberry muffin	蓝莓松饼	community
+blueberry pie	蓝莓派	community
+blueberry sack	蓝莓袋	community
+bluegill	蓝鳃鱼	community
+blunderbuss	喇叭枪	community
+blupert	布鲁珀特	community
+boar horn	野猪角	community
+board	板	community
+boats	船	community
+bob.	鲍勃。	community
+bobtail	短尾	community
+bolno	博尔诺	community
+bolt pendant	闪电吊坠	community
+bone staff	骨头法杖	community
+bone(s) collected (#/#)	已收集骨头 (#/#)	community
+bone(s) collected (2/8)	已收集骨头 (2/8)	community
+bone/brittle/car	骨头/脆骨/车	community
+bones	骨头	community
+bones/gunpowder	骨头/火药	community
+bonfire	篝火	community
+bonjour monsieur courbet	你好，库尔贝先生	community
+bonnet	软帽	community
+bonsai tree	盆景树	community
+book disappear	书消失	community
+book of axes	斧之书	community
+book of circus	马戏团之书	community
+book of leggings	书 of 护腿	community
+book of pickaxes	镐之书	community
+book of staffs	法杖之书	community
+book of swords	剑之书	community
+books ^	书籍 ^	community
+bookshelf enchanting table setup	书架附魔台布置	community
+boombox	音箱	community
+boots first	靴子优先	community
+boracascadebill	博拉卡斯卡德比尔	community
+boreal	寒带森林	community
+boreal, caves, lush, tropical	寒冷、洞穴、繁茂、热带	community
+boreal, polar	北境、极地	community
+boss fight	首领战	community
+boss singular	首领单体	community
+bosses in future	未来的首领	community
+bottle stack	瓶子堆叠	community
+bottled experience	瓶装经验	community
+bottom of the ocean	海底	community
+bouncy dynamite	弹跳炸药	community
+bounty hunter blaster	赏金猎人爆破枪	community
+bounty hunter helmet	赏金猎人头盔	community
+bouquet	花束	community
+bow or the bow.	弓或那把弓。	community
+bow stuff/swords	弓类物品/剑	community
+bowl of fruit	水果碗	community
+box of chocolates	巧克力礼盒	community
+boxes and water	箱子和水	community
+brain jar	大脑罐	community
+breaking ground	破土动工	community
+bri'ish lad	英国小伙	community
+bring to the museum	带到博物馆	community
+brisk straw	清爽稻草	community
+brittle bone block	脆骨块	community
+broke the spirte	打破了精灵	community
+broken boots	破损的靴子	community
+broken boots #	破损的靴子 #	community
+broken boots 2	破损的靴子 2	community
+broken hull	破损船体	community
+brown concrete bricks	棕色混凝土砖块	community
+brown fungal planks	棕色真菌木板	community
+brown mushroom(s) collected (#/#)	已采集棕色蘑菇（#/#）	community
+brown mushroom(s) collected (2/2)	已采集棕色蘑菇（2/2）	community
+brown quilted wool	棕色绗缝羊毛	community
+brown terracotta shingles	棕色陶瓦瓦片	community
+brown toadstool cloak	棕色毒蕈斗篷	community
+brown toadstool hat	棕色毒蕈帽	community
+brown/red/sugar	棕色/红色/糖	community
+brushing gesture	刷拭手势	community
+brutak	布鲁塔克	community
+brutal	残暴	community
+brute helmet	蛮力头盔	community
+bucket of common fish	普通鱼桶	community
+bucket of epic fish	史诗鱼桶	community
+bucket of kohaku koi	红白锦鲤桶	community
+bucket of oarfish	皇带鱼桶	community
+bucket of rare fish	稀有鱼桶	community
+bucket of showa koi	昭和锦鲤桶	community
+bucket of uncommon fish	一桶罕见鱼	community
+bucket of utsuri koi	锦鲤桶	community
+bucket of yamabuki koi	山吹锦鲤桶	community
+buckets	桶	community
+buckets, watering cans and	水桶、洒水壶以及	community
+bug	漏洞	community
+bugged	有故障	community
+build a portal using glowstone	用荧石搭建传送门	community
+builders:	建筑者：	community
+buildings can show upside down.	建筑可以倒置显示。	community
+built by:	建造者：	community
+buing ametyst shrds	购买紫水晶碎片	community
+buing brocken anysent pixech	购买破损的远古像素	community
+bulb ornament	灯泡挂饰	community
+bumper car	碰碰车	community
+bun	面包	community
+bundle bazaar	礼包集市	community
+bundled sticks	成捆木棍	community
+bundles	捆绑包	community
+bunny balloon	兔子气球	community
+bunny beanie	兔兔毛线帽	community
+bunny ears	兔耳	community
+bunny headband	兔耳发箍	community
+bunny headband bowless	兔耳发箍（无蝴蝶结）	community
+bunny hop gesture	兔子跳动作	community
+burger cap	汉堡帽	community
+burger mascot inflatable	汉堡吉祥物充气玩偶	community
+burger signage	汉堡招牌	community
+burgerman	汉堡人	community
+burning up!	燃烧起来！	community
+burst iii	爆裂 III	community
+bury the moa child	埋葬恐鸟幼崽	community
+bushy	茂密	community
+business	商业	community
+business crate	商业补给箱	community
+business outfit	商务套装	community
+bust	半身像	community
+busy bigging	忙着吹嘘	community
+but also	而且	community
+but also inconsistent cx	但也不一致的 cx	community
+but like	不过话说回来	community
+but like shrek said	但就像史莱克说的那样	community
+but not yearly	但不是每年	community
+but thank you	不过还是谢谢你	community
+but you can see	但你可以看到	community
+buthungry	饥饿	community
+butter	黄油	community
+butterfly	蝴蝶	community
+butterfly antennae	蝴蝶触角	community
+butterfly wings	蝴蝶翅膀	community
+butterfries	黄油薯条	community
+buy	购买	community
+buy #x or more of this bundle to increase your finish chance from #% to #%	购买 # 份及以上此礼包，炫彩几率可从 #% 提升至 #%	community
+buy or-bucks	购买 OR币	community
+buy price:	买价:	community
+buy price: 1	买价: 1	community
+buy price: 16	买价: 16	community
+buy price: 32	买价: 32	community
+buy price: 4	买价: 4	community
+by #chasm#	由 #chasm# 制作	community
+by freezing it momentarily	通过瞬间冻结	community
+by melee attacks	近战攻击	community
+by opening cosmetic keys	通过开启外观钥匙	community
+by shoji meguro	由目黑将司创作	community
+by: drl#	作者：drl#	community
+by: drl2	作者：drl2	community
+bye	再见	community
+bye t1	再见 T1	community
+bye!	再见！	community
+bye, need to go	再见，我得走了	community
+cabbage crate	卷心菜箱	community
+cabin bed	木屋床	community
+cabin chair	木屋椅	community
+cabin fireplace	小屋壁炉	community
+cabin lamp	木屋灯	community
+cabin table	木屋桌	community
+cactus bundle	仙人掌礼包	community
+cactus helmet	仙人掌头盔	community
+cactus outfit	仙人掌套装	community
+cactus suit	仙人掌套装	community
+caf	咖啡馆	community
+cage	笼子	community
+caged light	笼中光	community
+calico	三花猫	community
+call a meeting.	召开会议。	community
+came out	开出了	community
+campervan	露营车	community
+camping	露营	community
+camping crate	露营补给箱	community
+camping crate exclusive	露营补给箱专属	community
+can also press l	也可以按 L	community
+can be used to purchase	可用于购买	community
+can get you	可以给你	community
+can pick up	可拾取	community
+can pick up any	可以拾取任何	community
+can pick up any mobs	可拾取任何生物	community
+cancel friend invite	取消好友邀请	community
+candle altar	蜡烛祭坛	community
+candle sombrero	蜡烛宽边帽	community
+candles	蜡烛	community
+candy bucket	糖果桶	community
+cannot afford trade	无法支付该交易	community
+cannot use disallowed characters.	无法使用不允许的字符。	community
+cano	独木舟	community
+canon	加农炮	community
+canon in d	D大调卡农	community
+caps lock mb	大写锁定 MB	community
+captain hat	船长帽	community
+captonium	钔	community
+capture net	捕捉网	community
+captured event	已捕获事件	community
+captured evente	捕获事件	community
+captures	捕获	community
+capybara plushie	水豚毛绒玩具	community
+cardboard box	纸板箱	community
+cardboard gift wrap	纸板礼品包装	community
+cardboard helmet	纸板头盔	community
+cardboard outfit	纸板套装	community
+cardboard suit	纸板套装	community
+carousel	旋转木马	community
+carpenter shark	木匠鲨	community
+carpet	地毯	community
+carpet is too useful	地毯太实用了	community
+carrion	腐肉	community
+carrot cane	胡萝卜手杖	community
+carrot crate	胡萝卜箱	community
+carved acacia planks	雕纹金合欢木板	community
+carved baobab planks	雕刻猴面包树木板	community
+carved bayou planks	雕纹河口木板	community
+carved birch planks	雕纹白桦木板	community
+carved bleak planks	雕纹荒芜木板	community
+carved blighted bone block	雕刻枯疫骨块	community
+carved brittle bone block	雕纹脆骨块	community
+carved cherry planks	雕纹樱花木板	community
+carved crimson planks	雕纹绯红木板	community
+carved dark oak planks	雕纹深色橡木木板	community
+carved fir planks	雕纹冷杉木板	community
+carved fungal planks	雕刻菌木板	community
+carved jungle planks	雕刻丛林木板	community
+carved mangrove planks	雕纹红树木板	community
+carved maple planks	雕纹枫木木板	community
+carved oak planks	雕纹橡木木板	community
+carved pale oak planks	雕纹苍白橡木木板	community
+carved palm planks	雕刻棕榈木板	community
+carved pumpkin=3	雕刻南瓜=3	community
+carved skyroot planks	雕刻天境木板	community
+carved spruce planks	雕纹云杉木板	community
+carved warped planks	雕纹诡异木板	community
+carved wisteria planks	雕纹紫藤木板	community
+carves two stacked stone	雕刻两块叠放的石头	community
+cast this item to unleash	投掷此物品以释放	community
+cat beanie	猫咪毛线帽	community
+cat climb	猫咪攀爬架	community
+cat clock	猫时钟	community
+cat inflatable	充气猫咪	community
+cat plushie	猫咪毛绒玩具	community
+cat/pamp/cactus	猫/帕姆普/仙人掌	community
+catacombs	地下墓穴	community
+catalyst	催化剂	community
+catched	已捕获	community
+catches:	捕获数：	community
+catches: 1	渔获： 1	community
+catches: 2	渔获： 2	community
+category	类别	community
+catrin cloak	卡特琳斗篷	community
+catrina crown	卡特里娜王冠	community
+cats	猫	community
+caution	小心	community
+cave	洞穴	community
+cave with nothing	空无一物的洞穴	community
+cavebird	洞穴鸟	community
+caves	洞穴	community
+caves, ocean	洞穴、海洋	community
+caves, polar	洞穴、极地	community
+caving tools	洞穴工具	community
+celebrate	庆祝	community
+celestialevie	天界伊薇	community
+celestialsorcery	星界魔法	community
+cello would be cool	大提琴会很酷	community
+chabudai bench	矮桌长凳	community
+chainsaw	电锯	community
+chair	椅子	community
+challenge	挑战	community
+challenges to trade with russell	与拉塞尔交易兑换奖励	community
+challenging:	富有挑战：	community
+chance	几率	community
+chance of damage being	受到伤害的几率	community
+chance of dealing twice	造成双倍伤害的几率	community
+chance of gaining health	获得生命值的几率	community
+chance of increased drops	提高掉落物数量的几率	community
+chance of mob soul being	生物灵魂掉落的概率	community
+chance of receiving extra	获得额外奖励的几率	community
+chance of seeds dropping	种子掉落几率	community
+chance of shooting	射击几率	community
+chance:	几率：	community
+chandoggie	钱多吉	community
+change	更改	community
+change hat	更换帽子	community
+change prop	更换道具	community
+change realm spawnpoint	更改领域出生点	community
+change status	更改状态	community
+changed name probably	可能改过名字	community
+changelogs	更新日志	community
+changing	更改中	community
+channeling rod	引导法杖	community
+chapter # now	第 # 章	community
+chapter 5 now	第 5 章	community
+charges:	充能:	community
+charonvi	卡戎六世	community
+chat is global	聊天为全局	community
+chat mention toggle	聊天提及开关	community
+cheap	便宜	community
+cheap ah	便宜拍卖行	community
+cheap furni	便宜家具	community
+cheap things	便宜货	community
+checkout	结账	community
+chef hat	厨师帽	community
+chef outfit	厨师套装	community
+cherry beam	樱花梁木	community
+cherry blossom	樱花	community
+cherry blossom pot	樱花盆栽	community
+cherry blossom staff	樱花法杖	community
+cherry blossom staff tier ii	樱花法杖 II 阶	community
+cherry blossom staff tier iii	樱花法杖 III 阶	community
+cherry blossom staff tier iv	樱花法杖 IV 阶	community
+cherry blossom staff tier v	樱花法杖 V 阶	community
+cherry paper lantern	樱花纸灯笼	community
+cherry sled	樱花雪橇	community
+cherub balloon	小天使气球	community
+cherub statue	小天使雕像	community
+cheshirekate	柴郡凯特	community
+chest wall	箱子墙	community
+chest work of pies	馅饼箱作品	community
+chests	箱子	community
+chick hat	小鸡帽	community
+chick hover	小鸡悬浮	community
+chick nest	小鸡窝	community
+chicken but better	更胜一筹的鸡	community
+chicken screaming	鸡在尖叫	community
+chickens.	鸡。	community
+chili's baby back ribs	辣椒小肋排	community
+chilis	辣椒	community
+chilli	辣椒	community
+chilli crate	辣椒箱	community
+chilli seeds	辣椒种子	community
+chinese	中文	community
+chisel	凿子	community
+chiseled andesite	錾制安山岩	community
+chiseled ashen sandstone	雕纹灰烬砂岩	community
+chiseled blue crystal bricks	雕纹蓝水晶砖	community
+chiseled blue nether bricks	雕纹蓝色下界砖	community
+chiseled diorite	錾制闪长岩	community
+chiseled dolomite	雕纹白云岩	community
+chiseled dripstone	雕纹滴水石	community
+chiseled granite	錾制花岗岩	community
+chiseled graveslate	雕纹墓板岩	community
+chiseled green crystal bricks	雕纹绿水晶砖	community
+chiseled grimrock	錾制幽暗岩	community
+chiseled holystone	雕纹圣石	community
+chiseled icestone	雕纹冰石	community
+chiseled kyanite	雕纹蓝晶石	community
+chiseled limestone	錾制石灰岩	community
+chiseled mud bricks	雕纹泥砖	community
+chiseled orange crystal bricks	雕纹橙水晶砖	community
+chiseled packed aether dirt	錾制压实天境土	community
+chiseled packed ice bricks	錾制浮冰砖	community
+chiseled packed loam	雕纹压实壤土	community
+chiseled packed snow	雕纹压实雪	community
+chiseled polished basalt	錾制磨制玄武岩	community
+chiseled prismarine	雕纹海晶石	community
+chiseled purple crystal bricks	雕纹紫水晶砖	community
+chiseled quicksoil	雕纹流沙	community
+chiseled red crystal bricks	雕纹红水晶砖	community
+chiseled red nether bricks	雕纹红下界砖块	community
+chiseled silt bricks	雕纹淤泥砖	community
+chiseled slate	雕纹板岩	community
+chiseled soul bricks	雕纹灵魂砖	community
+chiseled stone	雕纹石	community
+chiseled strata	雕纹层岩	community
+chiseled white crystal bricks	雕纹白水晶砖	community
+chiseled yellow crystal bricks	錾制黄水晶砖	community
+chocolate coin	巧克力币	community
+chocolate egg	巧克力蛋	community
+chocolate fountain	巧克力喷泉	community
+chocolate heart	巧克力之心	community
+choose your origin	选择你的起源	community
+christmas crate key	圣诞补给箱钥匙	community
+christmas excl	圣诞专属	community
+christmas exclusive	圣诞限定	community
+christmas lights	圣诞彩灯	community
+christmas lights arm	圣诞彩灯手臂	community
+christmas stuff	圣诞物品	community
+christmas tree hat	圣诞树帽	community
+christmas wreath	圣诞花环	community
+circus flag	马戏团旗帜	community
+circus podium	马戏团站台	community
+circus tent	马戏团帐篷	community
+clacio	克拉西奥	community
+click a note first	请先点击一个音符	community
+click a token in your	点击你的一个代币	community
+click and hold to reveal	按住点击以揭晓	community
+click for support	点击获取支持	community
+click here to connect your discord account!	点击此处连接你的 Discord 账号！	community
+click the grid to place notes. each tab	点击网格即可放置音符。每个标签页	community
+click to accept task	点击接受任务	community
+click to accept!	点击以接受!	community
+click to continue	点击以继续	community
+click to open menu	点击打开菜单	community
+click to purchase	点击购买	community
+click to teleport	点击传送	community
+click, then click where the fade should end	点击后，再点击淡出应结束的位置	community
+cliffside arcade	悬崖街机厅	community
+climbing rope	攀爬绳	community
+close	关闭	community
+closed	已关闭	community
+closed book	合上的书	community
+closed wooden crate	封闭木箱	community
+cloud hover gesture	云端悬浮动作	community
+cloud wings	云翼	community
+clov/moss/shelff	三叶草/苔藓/架子	community
+clover	三叶草	community
+clover cookie	三叶草曲奇	community
+clover deity balloon	三叶草神气球	community
+clover deity cane	三叶草神杖	community
+clover deity crown	三叶草神祇之冠	community
+clover deity crown (crownless)	四叶草神冠（无冠）	community
+clover deity crown (hornless)	三叶草神祇之冠（无角）	community
+clover deity garment	三叶草神装	community
+clover deity garment (cloak)	三叶草神祇服饰（披风）	community
+clover deity garment (wings)	三叶草神祇服饰（翅膀）	community
+clover staff	三叶草法杖	community
+clover umbrella	三叶草伞	community
+clown car gesture	小丑车动作	community
+clown hat	小丑帽	community
+club	公会	community
+cmd:	指令：	community
+cmd: /sethome [name]	命令：/sethome [名称]	community
+cmon	来吧	community
+coal collected (#/#)	已收集煤炭（#/#）	community
+coal collected (7/7)	已收集煤炭（7/7）	community
+coal/ameth/char	煤炭/紫水晶/木炭	community
+coarse	粗制	community
+coast	海岸	community
+cob grimrock	圆石阴森岩	community
+cobble	圆石	community
+cobble deep slate	深板岩圆石	community
+cobbled grimrock	圆石幽暗岩	community
+cocaptainawesome	超棒副队长	community
+cockatrice quill	鸡蛇兽羽笔	community
+cocoon	茧	community
+coelacanth	腔棘鱼	community
+coffee	咖啡	community
+cold birch forest	寒冷白桦森林	community
+cold maple forest	寒冷枫林	community
+collect # cosmetics into your	收集#个装饰品到你的	community
+collect 10 cosmetics into your	收集10个装饰品到你的	community
+collect 25 cosmetics into your	收集25个装饰品到你的	community
+collect and drop off	收集并送达	community
+collect cobblestone	收集圆石	community
+collect item	收集物品	community
+collect lost gifts & trade	收集丢失的礼物并交易	community
+collect red envelopes & trade	收集红包并交易	community
+collect your	收集你的	community
+collectibles & museum	收藏品与博物馆	community
+collection	收藏	community
+color realm balloon	彩色领域气球	community
+colored	彩色	community
+colosseum	竞技场	community
+combat banner	战斗旗帜	community
+come	来	community
+come to the agora	来集市广场吧	community
+comically large fork	滑稽大叉子	community
+comically large spoon	滑稽大汤勺	community
+coming soon	即将推出	community
+coming soon!	即将推出！	community
+commander helm	指挥官头盔	community
+commands guide	命令指南	community
+commend your	赞赏你	community
+compass crew	指南针小队	community
+complete	完整	community
+complete # badges across any	在任意类别中完成#个徽章	community
+complete #/#/#	完成 #/#/#	community
+complete 25 badges across any	在任意类别中完成25个徽章	community
+complete 50 badges across any	在任意类别中完成50个徽章	community
+completed	已完成	community
+completed:	完成：	community
+components	组件	community
+con bricks	con 砖块	community
+con/powder	火药	community
+concert stage	演唱会舞台	community
+conductor mace	导雷重锤	community
+confirmation on or off	确认开启或关闭	community
+congrats then	那就恭喜啦	community
+conservatory	温室	community
+construction	建筑	community
+construction crate	建筑补给箱	community
+construction crate exclusive	建筑补给箱专属	community
+construction ladder	建筑梯	community
+construction tools	建筑工具	community
+contents	内容	community
+control panel	控制面板	community
+cooked frog leg	熟蛙腿	community
+cooked meats	熟肉	community
+cooked turkey	烤火鸡	community
+cookie plate	曲奇盘	community
+cooking gesture	烹饪动作	community
+cooking or cooking	烹饪或烹饪	community
+coolios	酷炫	community
+cooper	库珀	community
+cooper's	库珀的	community
+copper	铜	community
+copper golem	铜傀儡	community
+copper in or? :o	起源领域里有铜？:o	community
+copper lever	铜拉杆	community
+coprocrastination	拖延症	community
+copy notes	复制音符	community
+coral	珊瑚	community
+coral caretaker	珊瑚守护者	community
+coral red ^>	珊瑚红 ^>	community
+corbel sword skin	牛腿托剑皮肤	community
+corgi	柯基	community
+corn	玉米	community
+corn crate	玉米箱	community
+corn seeds	玉米种子	community
+corn stalk staff	玉米秆法杖	community
+cornucopia	丰饶角	community
+correct	正确	community
+corrupt party	腐化派对	community
+cosmetic	外观	community
+cosmetic branch	装饰分支	community
+cosmetic crate	外观补给箱	community
+cosmetic crate exclusive	装饰箱专属	community
+cosmetic crate key	外观补给箱钥匙	community
+cosmetic finish	饰品炫彩	community
+cosmetic selected	已选择外观	community
+cosmetic's wardrobe at origin	起源处的装饰衣柜	community
+cosmetics	外观	community
+cosmetics:	装饰品：	community
+cosmo coin	Cosmo 币	community
+cosmo key	宇宙钥匙	community
+cosmo robe	Cosmo 长袍	community
+cosmo's cosmetics	Cosmo 外观店	community
+cosmo's cosmetics store!	Cosmo 外观店！	community
+cosmo's hat	Cosmo 之帽	community
+cosmochemical	外观化学	community
+cosmos keys it depends	外观钥匙，看情况	community
+cosmos robe	Cosmo 长袍	community
+cotton candy tray	棉花糖托盘	community
+counting	计数中	community
+couty	县	community
+covered wagon	带篷马车	community
+cow noises.	牛叫声。	community
+cow stuff	牛相关物品	community
+coward	懦夫	community
+cpu	处理器	community
+crab balloons	蟹气球	community
+crab claw	蟹钳	community
+crab/crab stuff	螃蟹/螃蟹物品	community
+cracked grimrock bricks	裂纹幽暗岩砖	community
+craft a furnace with cobblestone	用圆石合成一个熔炉	community
+craft dynamite with twine, paper	用麻线和纸合成炸药	community
+craft into a frost core	合成冰霜核心	community
+craft into unbreakable	制作成牢不可破	community
+craft milk	制作牛奶	community
+crafted gaain	精心制作	community
+crafting guide	合成指南	community
+crafting junk	制作废料	community
+crane	起重机	community
+cranny	裂缝	community
+crash	崩溃	community
+crashed bomber	坠毁轰炸机	community
+crate catalogue	补给箱目录	community
+crate item/plush	补给箱物品/毛绒玩具	community
+crate:	补给箱:	community
+crates	补给箱	community
+cray	小龙虾	community
+create a party	创建一个队伍	community
+created:	创建于：	community
+created: 2 years ago	创建于：2年前	community
+created: 3 years ago	创建于：3年前	community
+created: 4 years ago	创建于：4年前	community
+created: 5 years ago	创建于：5年前	community
+creative mod	创造模式	community
+creebet	苦力怕画	community
+creepeer? aww man	苦力怕？哎呀	community
+creeper neon sign	苦力怕霓虹灯牌	community
+creeper plushie	苦力怕毛绒玩具	community
+crepi	爬行者	community
+crimson	绯红	community
+crimson beam	绯红光束	community
+crimson blighted shroom lantern	绯红枯疫菇灯	community
+crimson shroom lantern	绯红蘑菇灯笼	community
+crimson sled	绯红雪橇	community
+crispytwig	脆枝	community
+crocodile tooth	鳄鱼牙	community
+crop	作物	community
+crop basket	作物篮	community
+crop begins to grow, and is	土壤，且每次收获只需	community
+crop drops upon harvest	收获时作物掉落	community
+crops, feel free	作物，随心所欲	community
+crossbow arrows pierce	弩箭可穿透	community
+crouch to exit	按 Shift 退出	community
+croupier fedora	荷官软呢帽	community
+crude mace	粗制重锤	community
+crunchy	清脆	community
+cryotank	低温槽	community
+cryst/shard/lan	水晶/碎片/局域网	community
+crystal ball	水晶球	community
+crystal crown	水晶王冠	community
+crystal crown, quiver	水晶王冠，箭袋	community
+crystal deposit	水晶矿藏	community
+crystal lamps	水晶灯	community
+crystal spikes	水晶尖刺	community
+crystal spikes cosmetic	水晶尖刺装饰	community
+crystalline brazier	水晶火盆	community
+crystalline candelabra	水晶烛台	community
+crystalline shards	水晶碎片	community
+cubes forever	方块永存	community
+cubicle	工位	community
+cuckoo clock	布谷鸟钟	community
+culling off	剔除关闭	community
+cupid quiver	丘比特箭袋	community
+cupid wings	丘比特之翼	community
+cupid's bow	丘比特之弓	community
+cupids arrow	丘比特之箭	community
+current rank:	当前分辨率等级:	community
+current streak score:	当前连签积分：	community
+current streak score: 0	当前连胜得分：0	community
+currently online	当前在线	community
+currently viewing this listing	正在查看此拍卖条目	community
+currently wip	目前开发中	community
+curse	诅咒	community
+customer	顾客	community
+customize	自定义	community
+cut ashen sandstone	切制灰烬砂岩	community
+cut polished basalt	切制磨制玄武岩	community
+cute	可爱	community
+cute competition	可爱竞赛	community
+cutting board	砧板	community
+cuute	可爱	community
+cyaa	回头见	community
+cyan concrete bricks	青色混凝土砖块	community
+cyan fungal planks	青色菌木木板	community
+cyan quilted wool	青色绗缝羊毛	community
+cyan terracotta shingles	青色陶瓦瓦片	community
+cyas	回头见	community
+cyber bike	赛博摩托	community
+cyber blades	赛博之刃	community
+cyber bunny balloon	赛博兔气球	community
+cyber energy tank	赛博能量罐	community
+cyber hammer	赛博锤	community
+cyber hood	赛博兜帽	community
+cyber mask (hairless)	赛博面具（无发）	community
+cyber sword	赛博剑	community
+cyber twintails (masked)	赛博双马尾（面具款）	community
+cyber twintails (maskless)	赛博双马尾（无面具）	community
+cyber twintails hair	赛博双马尾发型	community
+cyber visor	赛博护目镜	community
+cybernes	赛博尼斯	community
+cye goat!	再见，山羊！	community
+cypermine	赛博矿	community
+da	是的	community
+da da	哒哒	community
+da malo je	但糟糕的是	community
+da to je koma	这是逗号	community
+dab gesture	轻点动作	community
+daily specials:	每日特惠：	community
+daj da vidim	让我看看	community
+dalshe falsh	继续假	community
+dam	水坝	community
+damn	该死	community
+damn jukebox for 200	200 的破唱片机	community
+damn tuff	真够硬核	community
+damn you	该死的你	community
+damp moss	潮湿苔藓	community
+damp moss block	潮湿苔藓块	community
+dandelion(s) collected (#/#)	已收集蒲公英 (#/#)	community
+dandelion(s) collected (3/4)	已收集蒲公英 (3/4)	community
+dang	当	community
+dang it =[	可恶 =[	community
+dang it no violin	该死，没有小提琴	community
+dangerous evoker fangs	危险的唤魔者尖牙	community
+dante	但丁	community
+dao blade	道之刃	community
+dark armor	暗黑护甲	community
+dark mask	暗黑面具	community
+dark mask (exposed)	暗黑面具（暴露）	community
+dark mask (secured)	暗黑面具（已锁定）	community
+dark mask (shielded)	暗黑面具（护盾）	community
+dark oak	深色橡木	community
+dark oak beam	深色橡木梁	community
+dark oak paper lantern	深色橡木纸灯笼	community
+dark oak sled	深色橡木雪橇	community
+dark purple	深紫色	community
+darn	该死	community
+dart	飞镖	community
+dart of harming	伤害之镖	community
+dart of healing	治疗飞镖	community
+dart of infestation	寄生飞镖	community
+dart of luck	幸运飞镖	community
+dart of night vision	夜视飞镖	community
+dart of oozing	黏液飞镖	community
+dart of poison	剧毒飞镖	community
+dart of regeneration	再生飞镖	community
+dart of slow falling	缓慢投掷飞镖	community
+dart of splashing	溅射飞镖	community
+dart of strength	力量飞镖	community
+dart of weakness	虚弱飞镖	community
+dart of weaving	编织飞镖	community
+dart shooter	飞镖发射器	community
+das pretty	挺漂亮的	community
+dash forward when	向前冲刺，当	community
+dash thing	冲刺装置	community
+dashey	冲刺	community
+dashing	潇洒	community
+davai	来吧	community
+day burmalda	白天，布尔马尔达	community
+days	天	community
+days until streak resets:	距离连签重置还有：	community
+dayum	哇哦	community
+deal damage	造成伤害	community
+deals more damage when	造成更高伤害，当	community
+dealt back when attacked	受到攻击时反击	community
+dealt to all targets	对全部目标生效	community
+dear lord	天哪	community
+death's harvest gesture	死亡丰收动作	community
+debug cullboxes off	调试剔除框关闭	community
+december cat	十二月猫	community
+decorative rope	装饰绳	community
+decorative ropes are craftable	装饰绳索可合成	community
+decrepit stones	破败之石	community
+deep dark	深暗之域	community
+deep hole ahead	前方深洞	community
+deep slate	深层板岩	community
+deep slate stuff	深板岩物品	community
+deepslate pillar	深板岩柱	community
+deer mount	鹿坐骑	community
+defeat it	击败它	community
+defeat the marauder within #	在#秒内击败掠夺者	community
+defeat the marauder within 90	在90秒内击败掠夺者	community
+defeat the marauder without	击败掠夺者而不	community
+delete	删除	community
+delicious moa child	美味的恐鸟幼崽	community
+deliver box	运送箱	community
+demon horns	恶魔之角	community
+demon wings	恶魔之翼	community
+dennis	丹尼斯	community
+dependent still	依赖依旧	community
+deploy to gently	轻缓部署	community
+deploy to soar upward	部署以向上翱翔	community
+deposit 5 stacks	一次存入5组	community
+depth	深度	community
+depth strider ii	深海探索者 II	community
+depth strider iii	深海探索者 III	community
+depths	深渊	community
+deputy mayor	副市长	community
+derp	笨蛋	community
+desert	沙漠	community
+design	设计	community
+desk chair	办公椅	community
+destinations:	目的地：	community
+destroyer's	毁灭者的	community
+detonator	起爆器	community
+diabolical	恶魔般的	community
+diamond and 8 shards	钻石和8个碎片	community
+diamond bricks	钻石砖块	community
+diamond pillar	钻石柱	community
+diamond sprinkler	钻石洒水器	community
+diamond to grav	钻石换重力矿	community
+diamond(s) collected (#/#)	已收集钻石（#/#）	community
+diamond(s) collected (2/2)	已收集钻石（2/2）	community
+diamond/platinum	钻石/铂金	community
+diamonds	钻石	community
+diamonds!	钻石！	community
+die no. 1	第 1 名	community
+dies irae	震怒之日	community
+different benefits	不同的权益	community
+digging straight down	垂直向下挖掘	community
+dino claw	恐龙爪	community
+dino helmet	恐龙头盔	community
+dino outfit	恐龙套装	community
+dino tail	恐龙尾巴	community
+diorama	立体模型	community
+diorite bricks	闪长岩砖块	community
+diorite golem	闪长岩傀儡	community
+diorite pillar	闪长岩柱	community
+dirt patch	泥土块	community
+disabled	已禁用	community
+disappeared	消失了	community
+disappearewd	消失了	community
+disc collection	唱片收藏	community
+disco balloon	迪斯科气球	community
+discord invite	Discord 邀请	community
+discord is bunnyhaver	discord 是 bunnyhaver	community
+discord linking	Discord 绑定	community
+discord server)	Discord 服务器）	community
+discord visibility toggle	Discord 可见性开关	community
+discord: not linked	Discord：未关联	community
+discount	折扣	community
+discover all the biomes in	探索所有生物群系，尽在	community
+discovered	已发现	community
+discovery	探索	community
+display here	此处显示	community
+display plaque	展示牌	community
+diver helmet	潜水头盔	community
+divine dew	神圣甘露	community
+dj booth	DJ 台	community
+dj duncan	DJ 邓肯	community
+do any gesture	做任何手势	community
+do not resell paintings	请勿转售画作	community
+do not waste	不要浪费	community
+do that yes	就这么办	community
+doctor doom's mural	末日博士的壁画	community
+dog plushie	狗狗毛绒玩偶	community
+doing it again	再做一次	community
+dolomite	白云石	community
+dolomite bricks	白云石砖	community
+dolomite dust	白云石粉	community
+dolomite pillar	白云石柱	community
+dolomite stuff	白云石制品	community
+donation	捐赠	community
+donation ideas:	捐赠建议：	community
+donations!	捐赠！	community
+done by shot arrows	由射出的箭完成	community
+done!	完成！	community
+dontations	捐赠	community
+donut balloon	甜甜圈气球	community
+donut signage	甜甜圈招牌	community
+dopde thanks	dopde 谢谢	community
+dorto this is incredible	dorto，这真是太不可思议了	community
+dorto's very cool	dorto的超酷	community
+dotted gift wrap	圆点礼品包装纸	community
+double force saber	双倍原力军刀	community
+double hit	双重打击	community
+double hit iv	双重打击 IV	community
+double-click to mute	双击以静音	community
+double-click to mute it.	双击即可将其静音。	community
+double-click to unmute	双击以取消静音	community
+down and wriggle	倒下并扭动	community
+down now	现在宕机了	community
+down this path	沿着这条路	community
+downstairs, feed	楼下，喂食	community
+dr doom no way	毁灭博士不可能	community
+dr. diggy	迪基博士	community
+drachenklinge	龙刃	community
+dracula robe	德古拉长袍	community
+dragon balloon	龙气球	community
+dragon float cloak	龙形浮空披风	community
+dragon float helmet	龙浮头盔	community
+dragon moa skin	龙恐鸟皮肤	community
+dragon nest	龙巢	community
+dragon statue	龙雕像	community
+dragon wings	龙翼	community
+dried bamboo bundle	干竹捆	community
+dried silt	干淤泥	community
+dried silt gold	干淤泥金	community
+drill	钻头	community
+drill excavator	钻头挖掘机	community
+drilling	钻探	community
+drink a mug	喝一大杯	community
+drip stone	滴水石	community
+drip/lime/strata	滴落/青柠/层岩	community
+dripstone bricks	滴水石砖	community
+dripstone caves	滴水石洞穴	community
+dripstone pillar	滴水石柱	community
+droid racer helmet	机器人赛车头盔	community
+droid racer helmet (antennae)	机器人赛车头盔（天线）	community
+droid racer helmet (goggles)	机器人赛车头盔（护目镜）	community
+droid racer helmet (visor)	机器人赛车头盔（面罩）	community
+drone hover	无人机悬停	community
+drop points here	在这里投放点数	community
+dropped from killed mobs	击杀生物掉落	community
+dropshaft	掉落竖井	community
+drown it	淹死它	community
+drowned, skeleton	溺尸, 骷髅	community
+drugi kamen	第二块石头	community
+drum kit	架子鼓	community
+drum major	鼓乐队队长	community
+drumset	架子鼓	community
+drunken sailor	醉酒水手	community
+dry leaf litter	干枯落叶	community
+dudettes and all inbetween	姐妹们以及介于两者之间的各位	community
+due stand still	到期时保持不动	community
+duh	呃	community
+dum dum	笨蛋	community
+dumpster dealz	垃圾箱特惠	community
+dungeon cage	地牢笼	community
+dustin t. dust	达斯汀·T·达斯特	community
+dusty sherd	尘土陶片	community
+duty calls	职责在召唤	community
+dynamite	炸药	community
+dzieki	谢谢	community
+each copy of og	每份og	community
+each purchase has a #% chance to come with a finish!	每次购买都有 #% 的几率附带炫彩！	community
+each purchase has a 0.55% chance to come with a finish!	每次购买都有 0.55% 的几率附带炫彩！	community
+eals	交易	community
+earth	大地	community
+earth balloons	大地气球	community
+earth bender	土系法师	community
+earth day event	地球日活动	community
+earth day excl	地球日专属	community
+earth day exclusive	地球日限定	community
+earthsmoonandsun	地球月亮和太阳	community
+easter basket	复活节篮子	community
+easter crate	复活节补给箱	community
+easter crate exclusive	复活节补给箱专属	community
+easter egg hat	复活节彩蛋帽	community
+easter excl	复活节专属	community
+easy nowaday	现在轻松多了	community
+echo block	回响方块	community
+echo fork	回响叉	community
+echo glass	回音玻璃	community
+echo glass:	回响玻璃：	community
+edge	边缘	community
+edit with balloon	用气球编辑	community
+edm	电子舞曲	community
+edm aura	电子舞曲光环	community
+edm aura (noteless)	电子舞曲光环（无音符）	community
+edm headset	EDM 耳机	community
+edm headset (ears)	EDM 耳机（耳部）	community
+edvard grieg	爱德华·格里格	community
+eels	鳗鱼	community
+efficiency iv	效率 IV	community
+efficiency v	效率 V	community
+efforts of a 1:1	一比一复刻的	community
+egg basket	鸡蛋篮	community
+egg hunt	寻蛋活动	community
+eggplant	茄子	community
+eggplant crate	茄子箱	community
+eggplant seeds	茄子种子	community
+eggs	鸡蛋	community
+ego	自负	community
+ehehehe	嘿嘿嘿	community
+ehh	呃	community
+eine kleine nachtmusik	一首小夜曲	community
+ej cao	嘿	community
+elder spine	远古脊刺	community
+electric guitar	电吉他	community
+electric piano	电钢琴	community
+electric piano gesture	电钢琴动作	community
+elephant inflatable	充气大象	community
+eletric	电	community
+elevator this way	电梯 这边走	community
+elevator-#	电梯-#	community
+elevator-2	电梯-2	community
+elf hat	精灵帽	community
+elf's message	精灵的消息	community
+elite	精英	community
+elite rank	ELITE 等级	community
+elixir of youth	青春灵药	community
+ellur	艾露尔	community
+embarassing	尴尬	community
+emerald bricks	绿宝石砖块	community
+emerald pillar	绿宝石柱	community
+emerald(s) collected (#/#)	已收集绿宝石（#/#）	community
+emerald(s) collected (2/2)	已收集绿宝石（2/2）	community
+emoji	表情	community
+emote	表情动作	community
+emotes	表情动作	community
+empty nets	空网	community
+enchant slots:	附魔槽位:	community
+enchant slots: (0/1)	附魔槽位: (0/1)	community
+enchant slots: (0/2)	附魔槽位: (0/2)	community
+enchant slots: (0/3)	附魔槽位: (0/3)	community
+enchant slots: (0/4)	附魔槽位: (0/4)	community
+enchant slots: (0/5)	附魔槽位: (0/5)	community
+enchant slots: (1/2)	附魔槽位: (1/2)	community
+enchant slots: (1/3)	附魔槽位: (1/3)	community
+enchant slots: (10/10)	附魔槽位: (10/10)	community
+enchant slots: (11/11)	附魔槽位: (11/11)	community
+enchant slots: (2/2)	附魔槽位: (2/2)	community
+enchant slots: (2/4)	附魔槽位: (2/4)	community
+enchant slots: (2/5)	附魔槽位: (2/5)	community
+enchant slots: (3/5)	附魔槽位: (3/5)	community
+enchant slots: (4/5)	附魔槽位: (4/5)	community
+enchant slots: (5/5)	附魔槽：(5/5)	community
+enchant slots: (6/6)	附魔槽：(6/6)	community
+enchant slots: (7/7)	附魔槽位: (7/7)	community
+enchant to only receive	附魔为仅接收	community
+enchanting	附魔	community
+enchants related to this item	与此物品相关的附魔	community
+end	结束	community
+end island	末地岛	community
+end pearl	末影珍珠	community
+end stone pillar	末地石柱	community
+ender pearl collected (#/#)	末影珍珠已收集（#/#）	community
+ender pearl collected (2/2)	末影珍珠已收集（2/2）	community
+endergized made	末影化制作	community
+endermet	末影螨	community
+endervennom	末影毒液	community
+ending soon	即将结束	community
+enemies from a distance	从远处攻击敌人	community
+energy	能量	community
+energy bow skin	能量弓皮肤	community
+enforced wooden crate	加固木箱	community
+enjoy	享受	community
+enter	进入	community
+enter the nether dimension	进入下界维度	community
+enter your realm	进入你的领域	community
+entity	实体	community
+envoy's guise	使者伪装	community
+equip	装备	community
+equip a cosmetic in cosmo's	在 Cosmo's 装备一件装饰品	community
+erik satie	埃里克·萨蒂	community
+erm	呃	community
+escaped	逃脱了	community
+eshe pod etu muziku	听点音乐吧	community
+eternal bass	永恒低音	community
+eternal edge	永恒之刃	community
+ethereal armillary	天境浑天仪	community
+ethereal lekythos	空灵细颈瓶	community
+eto borsh uzhe	这已经是罗宋汤了	community
+eto kto	这是谁	community
+eto moy raion	这是一个测试	community
+eto polniy barni chokopie	这完全是胡言乱语	community
+eto real'no kripovo	这真是该死的加密垃圾	community
+eto top	等等，顶部	community
+even sprinklers.	洒水器。	community
+event crates	活动补给箱	community
+event mobs	事件生物	community
+event paintings	活动画作	community
+event token	活动代币	community
+event tokens	活动代币	community
+events	活动	community
+everyday	每天	community
+everyone	所有人	community
+everyone wins	全员获胜	community
+evidently	显然	community
+evil creatures	邪恶生物	community
+evil illegal sprits	邪恶非法精灵	community
+evil mob drops	邪恶生物掉落物	community
+evil tumbleweed	邪恶风滚草	community
+evoker robe	唤魔者长袍	community
+ew	呃	community
+ew puke horse	呃，呕吐马	community
+exactly	恰好	community
+excavating	挖掘	community
+excavating iii	挖掘 III	community
+excl	专属	community
+exclusive	专属	community
+exclusive bundle	专属礼包	community
+exclusive or-bit plush promotion	专属 0R-Bit 毛绒玩偶促销	community
+exhibits below!:	下方展品！	community
+exit	退出	community
+exit here	从此处离开	community
+exotic hardware	异域硬件	community
+exp	经验	community
+exp farm	经验农场	community
+expand view	展开视图	community
+expansion	扩展	community
+expensive cause	昂贵的代价	community
+experience:	经验：	community
+explode on impact when shot	射击时命中即爆炸	community
+explodes on mob impact	命中生物即爆炸	community
+explodes shortly after	爆炸后不久	community
+exploration banner	探索旗帜	community
+explore remnants	探索遗迹	community
+explorer's torch	探险者火把	community
+explosive	爆炸	community
+explosive iv	爆炸 IV	community
+extra decor	额外装饰	community
+extra frog lights	额外青蛙灯	community
+extra or news articles	更多 OR 新闻文章	community
+extra wool	额外羊毛	community
+extraqted	已提取	community
+eyeball	眼球	community
+eyeball balloon	眼球气球	community
+eyy	嘿	community
+f# tuning fork	F# 音叉	community
+f. tom	F. 汤姆	community
+fabrick	法布里克	community
+fabrick furniture	法布里克家具	community
+fabrick please	fabrick 请	community
+fabrick's furniture	法布里克家具店	community
+fabricks	法布里克	community
+fabricks a little broken	法布里克有点坏了	community
+fabricks and crates	法布里克与补给箱	community
+fact	事实	community
+faded hair	褪色发丝	community
+fair	公平	community
+fair lights	灯会	community
+fair point	有道理	community
+fairy balloon	精灵气球	community
+fairy tree	仙灵树	community
+fall damage	摔落伤害	community
+fallen raven balloon	堕落渡鸦气球	community
+fallen raven skull	堕落渡鸦头骨	community
+fallen raven wings	堕落渡鸦之翼	community
+falling	下落	community
+falls and teleportation	坠落与传送	community
+fame	声望	community
+fancy boots	高品质靴子	community
+fancy shmanzy	花里胡哨	community
+fang charm	獠牙护符	community
+farm fresh!	农场新鲜！	community
+farm notes	农场笔记	community
+farmer kit	农民套装	community
+farming	耕种	community
+farming banner	农耕旗帜	community
+farming guide	耕种指南	community
+farming is lame	种田太无聊了	community
+fast food	快餐	community
+fast food crate	快餐补给箱	community
+fast food crate exclusive	快餐补给箱专属	community
+fast run	快速跑酷	community
+fat cat	胖猫	community
+feather falling iv	摔落缓冲 IV	community
+feather(s) collected (#/#)	已收集羽毛（#/#）	community
+feather(s) collected (2/2)	已收集羽毛（2/2）	community
+featured	精选	community
+featured badge	精选徽章	community
+fedora	软呢帽	community
+feed to sniffers	喂给嗅探兽	community
+feedback time	反馈时间	community
+feeding sniffers!	喂食嗅探兽！	community
+feeling generous today	今天感觉很大方	community
+fermented spider	发酵蜘蛛	community
+fertilized	已施肥	community
+fertilizer	肥料	community
+fertilizer:	肥料：	community
+festive	节庆	community
+festive bells	节日铃铛	community
+festive candles	节日蜡烛	community
+festive cow plushie	节日奶牛毛绒玩偶	community
+festive crate	节庆补给箱	community
+festive crate exclusive	节庆补给箱专属	community
+festive cutout	节日剪纸	community
+festive lamppost	节日路灯	community
+festive pickaxe skin	节庆镐皮肤	community
+festive tree	节日树	community
+fewer	更少	community
+fields	田地	community
+fields actually look open	田野看起来确实开阔	community
+fight	战斗	community
+fight tickets	战斗通行证	community
+fighters	战士	community
+filing cabinet	文件柜	community
+filozof	哲学家	community
+filter	筛选	community
+filter:	过滤器：	community
+finally	终于	community
+find	查找	community
+find a new song	寻找一首新歌	community
+find badger at his cabin on	前往以下地点的小屋寻找老獾：	community
+finding	寻找	community
+fine	精细	community
+finish chance	炫彩几率	community
+finish of what	什么炫彩	community
+finish token	炫彩代币	community
+finish tokens	炫彩代币	community
+finishes	炫彩	community
+fir beam	冷杉木梁	community
+fir forest	冷杉森林	community
+fir log	冷杉原木	community
+fir paper lantern	冷杉纸灯笼	community
+fir planks	冷杉木板	community
+fir sled	冷杉雪橇	community
+fire aspect ii	火焰附加 II	community
+fire flower	火焰花	community
+fire hydrant	消防栓	community
+fired up	燃起来了	community
+fireflies.	萤火虫。	community
+fireplace	壁炉	community
+firework backpack	烟花背包	community
+firework stuff	烟花物品	community
+fireworks	烟花	community
+first blood	首次击杀	community
+first build / home	首次建造 / 家园	community
+first item ever	第一件物品	community
+fish	鱼	community
+fish be getting stuck	鱼被卡住了	community
+fish bowl helmet	鱼缸头盔	community
+fish bowl helmet (green)	鱼缸头盔（绿色）	community
+fish entry added!	已添加鱼类条目！	community
+fish lantern balloon	鱼灯气球	community
+fishin + donations	钓鱼 + 捐赠	community
+fishin update was peak	钓鱼更新堪称巅峰	community
+fishing	钓鱼	community
+fishing barrel	钓鱼木桶	community
+fishing barrels	钓鱼桶	community
+fishing boat	钓鱼船	community
+fishing guide	钓鱼指南	community
+fixed somehow, very sad	不知怎么修好了，太可惜了	community
+flame fist	烈焰拳套	community
+flamingo floaty	火烈鸟浮圈	community
+flashlight	手电筒	community
+flat cactus	扁平仙人掌	community
+flight in realms	领域内飞行	community
+flint and steel before it	打火石之前	community
+floating clouds	漂浮云朵	community
+floral	花卉	community
+floral bow skin	繁花弓皮肤	community
+floral crate	繁花补给箱	community
+floral crate exclusive	花卉补给箱专属	community
+floral gift wrap	花卉礼品包装纸	community
+floral paint screen	繁花彩绘屏	community
+floral shield cross finish token	花盾十字终点令牌	community
+floral shovel skin	花卉铲皮肤	community
+floral sword skin	花卉剑皮肤	community
+flow in sniffer	嗅探兽流入	community
+flower basket	花篮	community
+flower bouquet	花束	community
+flower bucket hat	花朵渔夫帽	community
+flower crown	花冠	community
+flower petal hat	花瓣帽	community
+flower shield skin	繁花盾皮肤	community
+flower umbrella	花伞	community
+flower wagon	花车	community
+flowerbud crown	花苞王冠	community
+flowers to draw	花朵以吸引	community
+flowy	飘逸	community
+flushed gesture	脸红动作	community
+flute	长笛	community
+flute too	长笛也是	community
+fly	飞行	community
+fly balloon	飞行气球	community
+flying dutchman	飞翔的荷兰人	community
+foam finger	泡沫手指	community
+follow gold	跟随黄金	community
+following you	正在跟随你	community
+fontaine prelude	枫丹序曲	community
+food	食物	community
+food and arrows	食物和箭矢	community
+food anywhere	随处进食	community
+food stall	小吃摊	community
+food, leather.	食物，皮革。	community
+football helmet	橄榄球头盔	community
+foothills	山麓	community
+for # chicken	#个鸡肉	community
+for # steak	获得#个牛排	community
+for # wool	需要#个羊毛	community
+for 16 steak	获得16个牛排	community
+for 32 chicken	32个鸡肉	community
+for 32 wool	需要32个羊毛	community
+for admins	仅供管理员	community
+for almost #	将近#	community
+for almost 3	将近3	community
+for assistance	寻求帮助	community
+for everything	为了这一切	community
+for experience	用于经验	community
+for free	免费	community
+for free stuff	免费物品	community
+for greek tragedies	用于希腊悲剧	community
+for higher price	以更高价格	community
+for it	为此	community
+for mayor, mayo!	选市长，就选 Mayo！	community
+for rubies	用红宝石	community
+for sir green.	给格林先生。	community
+for the help	寻求帮助	community
+for the spire tps	用于尖塔传送点	community
+for thee.	给你。	community
+for this one	这一个	community
+for windows	适用于 Windows	community
+for you	为你	community
+fora	论坛	community
+force baby carrier	强制婴儿背带	community
+force of habit	习惯使然	community
+force saber	原力光剑	community
+force trooper helmet	原力骑兵头盔	community
+foregone fragment	往昔碎片	community
+forest	森林	community
+forge	锻造	community
+fork	叉子	community
+forker	分叉者	community
+forsaken slate	遗弃石板	community
+fortune iii	时运 III	community
+found 2	找到 2 个	community
+found another	又找到一个	community
+found it	找到了	community
+founded - #	成立于 - #	community
+founder's fountain	创始人喷泉	community
+founders fountain	创始人喷泉	community
+fountain	喷泉	community
+fountain not for sale	喷泉不出售	community
+foxes/party pigs	狐狸/派对猪	community
+foyer	门厅	community
+fracture forge	裂隙熔炉	community
+fragmented memories	破碎的记忆	community
+fragments from brushed blocks	刷扫方块掉落的碎片	community
+fragments in the archeology table	考古台中的碎片	community
+fragments in the archeoloy table	组装25件文物	community
+fragments:	碎片：	community
+framed wooden crate	带框木箱	community
+frankenstein hat	弗兰肯斯坦之帽	community
+free	免费	community
+free food	免费食物	community
+free test ride!	免费试骑！	community
+fresh	新鲜	community
+friday = #+	星期五 = #+	community
+friday = 18+	星期五 = 18+	community
+friend	朋友	community
+friend request toggle	好友请求开关	community
+friend teleport toggle	好友传送开关	community
+friend's realm	好友领域	community
+friendly faces	友善面孔	community
+friends exploring:	好友探索：	community
+friends with /party invite	与好友组队邀请	community
+friendship	友谊	community
+frigid alloy	极寒合金	community
+frigid alloys	极寒合金	community
+froggy chair	青蛙椅	community
+froggy hat	青蛙帽	community
+froggy mentioned	蛙蛙提到	community
+from behind without alerting	从背后悄无声息地	community
+from breaking once!	以免损坏一次！	community
+from collect	来自 /collect	community
+from different mayors	来自不同的镇长	community
+from explosions	来自爆炸	community
+from fabricks	来自法布里克家具店	community
+from fire and lava	来自火焰与熔岩	community
+from garden crate	来自花园补给箱	community
+from mined blocks	从挖掘的方块中获得	community
+from most sources	来自大多数来源	community
+from please	来自 please	community
+from projectile sources	来自弹射物来源	community
+from something you made	来自你制作的东西	community
+fromdeltarune	来自deltarune	community
+front gate of origin isles.	起源群岛前门。	community
+front row = #rb	前排 = #rb	community
+front row = 50rb	前排 = 50rb	community
+frost	霜寒	community
+frost core	霜核	community
+frost leaves	霜叶	community
+frost mage helmet	霜法师头盔	community
+frost mage staff	霜法师法杖	community
+frost shard	霜寒碎片	community
+frost shard(s) collected (#/#)	已收集霜冻碎片（#/#）	community
+frost shard(s) collected (5/5)	已收集霜冻碎片（5/5）	community
+frost shards	霜冻碎片	community
+frost spell	冰霜法术	community
+frost table	霜冻台	community
+frostbite pieces	霜咬碎片	community
+frosted grass	霜覆草	community
+frosted spruce leaves	覆霜云杉叶	community
+frostlander hammer	霜境战锤	community
+frozen pegasus	冰霜天马	community
+fruit crown	水果王冠	community
+fruits	水果	community
+fruits of labor balloon	劳动成果气球	community
+fry pack	油炸套餐	community
+fu	福	community
+fuerte hermosura/bold and brash	热烈之美/大胆而奔放	community
+fuffero	福费罗	community
+full refill:	完全补充：	community
+fulluy enchanted too	完全附魔了	community
+fun	有趣	community
+fun and playing	玩耍和娱乐	community
+fun fact	冷知识	community
+fun things	有趣的东西	community
+funfair	游乐场	community
+funfair crate	游乐场补给箱	community
+fungal paper lantern	真菌纸灯笼	community
+fungal planks	真菌木板	community
+fungal sled	真菌雪橇	community
+fungle planks	真菌木板	community
+fur pelt	毛皮	community
+furniture	家具	community
+furniture store	家具商店	community
+furnitures	家具	community
+further	进一步	community
+gahh	嘎啊	community
+gain experience when	获得经验当	community
+gain more experience	获得更多经验	community
+galaxy	星系	community
+gallery	画廊	community
+gallons of fun	乐趣无穷	community
+gaming	游戏	community
+ganderbeam	鹅颈梁	community
+gar	加尔	community
+garden	花园	community
+garden chair	花园椅	community
+garden crate	花园补给箱	community
+garden crate exclusive	花园补给箱专属	community
+garden fountain	花园喷泉	community
+garden lamppost	花园路灯	community
+garden lantern	花园灯笼	community
+garden rebar	花园钢筋	community
+garden sand	花园沙	community
+garden table	花园桌	community
+gauntlets	护手	community
+gay	男同	community
+gday everyone	大家好	community
+gear	装备	community
+gems	宝石	community
+genderfluid	流性别	community
+genius word	天才词汇	community
+genshin impact mentioned	提到了原神	community
+genshin mention	原神相关提及	community
+gest/cost/skin	手势/费用/皮肤	community
+gesture	动作	community
+gesture crate key	动作补给箱钥匙	community
+gestures	动作	community
+get	获得	community
+get #	获得 #	community
+get 777	获得 777	community
+get every aether song	获取全部天境歌曲	community
+get it right	搞对了	community
+get new cosmetics	获取全新外观饰品	community
+get or-bucks	获取 OR币	community
+get the invite	获取邀请	community
+get to it asap.	尽快开始吧。	community
+get what	获得什么	community
+get your gifts	领取你的礼物	community
+getting an upgrade	升级装备	community
+getting hot!	越来越热了！	community
+getting warm	渐渐温暖	community
+geyser	间歇泉	community
+ghast tear(s) collected (#/#)	恶魂之泪收集数量（#/#）	community
+ghast tear(s) collected (1/1)	恶魂之泪收集数量（1/1）	community
+ghast versus blight	恶魂对战枯疫	community
+ghost neon sign	幽灵霓虹灯牌	community
+ghost pirate cutlass	幽灵海盗弯刀	community
+ghost pirate hat	幽灵海盗帽	community
+ghoul o'lantern	食尸鬼南瓜灯	community
+gi goatking	GI 山羊王	community
+giant flower	巨型花	community
+giant forge	巨型锻造台	community
+gift	礼物	community
+gift of the ages	岁月馈赠	community
+gift sack	礼包袋	community
+gift to a friend	赠送给好友	community
+gifts	礼物	community
+gigantic base	巨型基地	community
+gilded gift wrap	镀金礼品包装纸	community
+gilded metal	镀金金属	community
+gingerbread	姜饼	community
+gingerbread man	姜饼人	community
+gingerbread woman	姜饼女	community
+giorno's theme (shortened) v#	乔鲁诺的主题曲（缩短版）V#	community
+giorno's theme (shortened) v2	乔鲁诺的主题曲（缩短版）V2	community
+giraffe helmet	长颈鹿头盔	community
+giraffe plushie	长颈鹿毛绒玩具	community
+give away room	赠送房间	community
+gives	给予	community
+glacial bow skin	冰川弓皮肤	community
+glacial crown	冰川之冠	community
+glacial hoe skin	冰川锄皮肤	community
+glacial shovel skin	冰川铲皮肤	community
+glacial wings	冰川之翼	community
+glare	怒目怪	community
+glass panes	玻璃板	community
+glaze	釉	community
+gleaming aercloud	闪耀天境云	community
+gleaming dart	闪亮飞镖	community
+gleaming gummy swet	闪亮软糖史维特	community
+gleaming paracloud	闪耀滑翔云	community
+gleaming skyroot log	闪耀天境木原木	community
+glen	格伦	community
+glide down	滑翔而下	community
+glistering berries	闪烁浆果	community
+glistering berry sack	闪烁浆果袋	community
+glistering curio	闪耀古玩	community
+glistering laurel	闪耀月桂	community
+glistering melon	闪烁的西瓜	community
+glitch marauder helmet finish token	故障掠夺者头盔成品令牌	community
+global chat	全局聊天	community
+globe balloon	地球仪气球	community
+globe rug	地球仪地毯	community
+gloom grime	幽暗污垢	community
+glow berrie(s) collected (#/#)	已收集发光浆果（#/#）	community
+glow berrie(s) collected (5/5)	已收集发光浆果（5/5）	community
+glowstone crystal	荧石水晶	community
+gnight!	晚安！	community
+gnome hat	侏儒帽	community
+go	去	community
+go away	走开	community
+go home	回家	community
+go slep	去睡吧	community
+go. when the bell	走。当钟声响起时	community
+goals	目标	community
+goat/zebra/donk	山羊/斑马/驴	community
+god bless mayo	愿蛋黄酱保佑	community
+god damn it	该死的	community
+goddamn garbage	该死的垃圾	community
+going down	正在下降	community
+going platinum	迈向铂金	community
+going up	向上传送	community
+gold	金	community
+gold and void	金与虚空	community
+gold bricks	金砖块	community
+gold honse wow	金色马 wow	community
+gold morning	早上好	community
+gold pillar	金柱	community
+gold rain	金雨	community
+gold sprinkler	金洒水器	community
+gold thumb	金拇指	community
+golden apples	金苹果	community
+golden banana	金香蕉	community
+golden chilli	金辣椒	community
+golden corn	金玉米	community
+golden eggplant	金茄子	community
+golden goods fertilizer	金坷垃肥料	community
+golden lettuce	金莴苣	community
+golden mango	金芒果	community
+golden pineapple	金菠萝	community
+golden santa hat	金色圣诞帽	community
+golden skyroot ivy	金色天根常春藤	community
+golden skyroot leaves	金色天境树叶	community
+golden sprinkler	金洒水器	community
+goldenwarriorm	黄金战士	community
+goldfish	金鱼	community
+gone	已消失	community
+gone again	又不见了	community
+gonk plushie	Gonk 毛绒玩偶	community
+good	好	community
+good as new	完好如新	community
+good dog	好狗狗	community
+good idea	好主意	community
+good mob drops	优质生物掉落物	community
+good mornin starfish crew	早上好，海星团队	community
+good night	晚安	community
+good night demi	晚安 demi	community
+good night!	晚安！	community
+good question	好问题	community
+good rest!	好好休息！	community
+good times good times	美好时光 美好时光	community
+goodbye	再见	community
+goodbye everyone	大家再见	community
+goodnight	晚安	community
+goodnight everyone!	大家晚安！	community
+goose balloon	鹅气球	community
+gorilla mask	大猩猩面具	community
+gosh	天哪	community
+gosh mayo	天哪，蛋黄酱	community
+gothic axe skin	哥特斧皮肤	community
+gothic crate	哥特补给箱	community
+gothic crate exclusive	哥特补给箱专属	community
+gothic crate:	哥特补给箱：	community
+gothic shovel skin	哥特铲子皮肤	community
+grand piano	三角钢琴	community
+granite bricks	花岗岩砖块	community
+granite pillar	花岗岩柱	community
+grats	恭喜	community
+grave robber	盗墓者	community
+gravedigger's cemetery	掘墓人墓园	community
+graveslate	墓碑板岩	community
+graveslate bricks	墓板砖	community
+graveslate pillar	墓碑岩柱	community
+graveslate stuff	墓碑石板材料	community
+gravestones	墓碑	community
+gravitite	重力矿	community
+gravitite axe	重力矿斧	community
+gravitite boots	重力矿靴子	community
+gravitite bricks	重力矿砖	community
+gravitite chestplate	重力矿胸甲	community
+gravitite crystal	重力水晶	community
+gravitite crystal block	重力矿水晶块	community
+gravitite helmet	重力矿头盔	community
+gravitite hoe	重力矿锄	community
+gravitite horse armor	重力矿马铠	community
+gravitite in the aether	天境中的重力矿	community
+gravitite ingot	重力矿锭	community
+gravitite leggings	重力矿护腿	community
+gravitite ore	重力矿石	community
+gravitite pickaxe	重力矿镐	community
+gravitite pillar	重力矿柱	community
+gravitite repulsor	重力矿斥力器	community
+gravitite shield	重力矿盾	community
+gravitite shovel	重力矿锹	community
+gravitite spear	重力矿矛	community
+gravitite sprinkler	重力矿洒水器	community
+gravitite sword	重力矿剑	community
+gravitite upgrade	重力矿升级	community
+gravity hammer	重力锤	community
+gray concrete bricks	灰色混凝土砖块	community
+gray fungal planks	灰色真菌木板	community
+gray quilted wool	灰色绗缝羊毛	community
+gray terracotta shingles	灰色陶瓦瓦片	community
+great fairy's fountain	大妖精之泉	community
+great plans	宏伟计划	community
+green beacon farm	绿色信标农场	community
+green concrete bricks	绿色混凝土砖块	community
+green crystal block	绿水晶块	community
+green crystal bricks	绿色水晶砖块	community
+green crystal lantern	绿色水晶灯笼	community
+green crystal shard	绿色水晶碎片	community
+green fungal planks	绿色真菌木板	community
+green open world	绿色开放世界	community
+green people	绿人	community
+green quilted wool	绿色绗缝羊毛	community
+green seedling	绿色幼苗	community
+green terracotta shingles	绿色陶瓦瓦片	community
+greenhouse	温室	community
+greensleeves	绿袖子	community
+grim vessel	幽暗容器	community
+grimoss	幽暗苔	community
+grimoss block	幽暗苔块	community
+grimrock	幽暗岩	community
+grimrock bricks	幽暗岩砖	community
+grimrock pillar	幽暗岩柱	community
+grimweed	幽暗草	community
+grimweed block	幽暗草块	community
+grind stone	磨石	community
+grizzly	灰熊	community
+gross	恶心	community
+grown in planter boxes	在种植箱中培育	community
+grows crops one day	作物生长加速一天	community
+grows crops traded by jacko	种植 Jacko 交易的作物	community
+growth in planter boxes	种植箱中的生长	community
+growth:	生长进度：	community
+grumble through.	嘟囔着抱怨。	community
+guarantees golden crop	保证金色作物	community
+gud point	好观点	community
+guessed so	猜到了	community
+gullet	吞噬怪	community
+gullets	吞噬怪	community
+gum gum	口香糖	community
+gummy swet	软糖史维特	community
+gunpowder collected (#/#)	已收集火药（#/#）	community
+gunpowder collected (2/2)	已收集火药（2/2）	community
+gymnop	裸盖菇	community
+hai	嗨	community
+hair buns	丸子头	community
+half	一半	community
+half a heart	半颗心	community
+half a hunger bar	半格饥饿值	community
+hallo	你好	community
+halloween	万圣节	community
+halloween excl	万圣节专属	community
+halloween exclusive	万圣节限定	community
+halloween mobs	万圣节怪物	community
+halloween stuff	万圣节物品	community
+hallway	走廊	community
+halo	光环	community
+hammerhead shark	锤头鲨	community
+hampter	仓鼠	community
+hand em over	把手伸过来	community
+handmade sleds:	手工雪橇：	community
+hang between two blocks	悬挂在两个方块之间	community
+hang in there <#	坚持住 <#	community
+hang in there <3	坚持住 <3	community
+hang up collectibles	挂起收藏品	community
+hanging coat	悬挂外套	community
+hanging wisteria pot	悬挂紫藤花盆	community
+hao	好	community
+happens	发生	community
+happy arthur	快乐亚瑟	community
+happy birthday!	生日快乐！	community
+happy birthday! =d	生日快乐！=D	community
+happy christler	圣诞快乐	community
+happy homes	快乐家园	community
+happy to help	乐意效劳	community
+harming	伤害	community
+harold's	harold的	community
+harolds honey	哈罗德的蜂蜜	community
+harpoon bow skin	鱼叉弓皮肤	community
+harvert crate:	丰收补给箱：	community
+harvest	丰收	community
+harvest crate	丰收补给箱	community
+harvest crate exclusive	丰收补给箱专属	community
+harvest obsidian with a diamond	用钻石采集黑曜石	community
+harvester	收割者	community
+harvesting planter crops	收获种植箱作物	community
+harvet crate	丰收补给箱	community
+has been suggested	已被建议	community
+has important	有重要	community
+hatch all the color variants	孵化所有颜色变种	community
+hatched egg	孵化蛋	community
+hatched egg hat	孵化蛋帽	community
+hats	帽子	community
+haunted castle	闹鬼城堡	community
+have a few	有几个	community
+have a good one	祝你有美好的一天	community
+have fun	玩得开心	community
+have fun then~	那就玩得开心点吧~	community
+have looting	拥有抢夺	community
+have marathon #	有马拉松 #	community
+have marathon 3	有马拉松 3	community
+have similar	拥有相似的	community
+hay bale bench	干草捆长椅	community
+hay cover	干草覆盖	community
+hay wagon	干草车	community
+haybird	干草鸟	community
+headphones	耳机	community
+headphones hat	耳机帽	community
+headphones move your horse	耳机让你的马移动	community
+heal pets	治疗宠物	community
+healing	治疗	community
+hear about updates first	抢先了解更新动态	community
+heard	听到了	community
+heard so far	目前听到的	community
+heart balloon	心形气球	community
+heart crown	心之皇冠	community
+heart headband	爱心发带	community
+heart lamp	心之灯	community
+heart neon sign	心形霓虹灯牌	community
+heart of origin isles	起源群岛之心	community
+heart shovel skin	心形铲皮肤	community
+heart staff	心之杖	community
+heart sword skin	心形剑皮肤	community
+heart top hat	爱心高顶礼帽	community
+heart wings	心形之翼	community
+heavy core	沉重核心	community
+heist	抢劫	community
+hell	地狱	community
+hellohello	你好你好	community
+hellohelo	你好你好	community
+helloo	你好呀	community
+helloo sam	你好，山姆	community
+hellow	你好	community
+helmets	头盔	community
+helo	你好	community
+helo ther	你好呀	community
+heloo	你好	community
+help	帮助	community
+herald crown	传令官之冠	community
+herald crown (dimmed)	传令官之冠（黯淡）	community
+herald crown (wingless)	传令官之冠（无翼）	community
+herald crown (wings)	传令官之冠（翅膀）	community
+herald lance	传令长枪	community
+herald light	传令灯	community
+herald wings	传令官之翼	community
+herald wings (dimmed)	传令官之翼（黯淡）	community
+herald wings (ringless)	传令官之翼（无环）	community
+herald wings (rings)	传令官之翼（戒指）	community
+here	这里	community
+here everyone	这里的所有人	community
+hermit crab	寄居蟹	community
+hermit crab crawl	寄居蟹爬行	community
+hermit shell	隐士贝壳	community
+hewoo	你好呀	community
+heya	嗨呀	community
+heya gian	嘿呀 gian	community
+heya goat	嘿，山羊	community
+heya kukz	嘿呀 kukz	community
+heya leaks	嘿呀 leaks	community
+heya love!	嘿，亲爱的！	community
+heya!	嘿！	community
+heya~	嘿呀~	community
+heymynameisgoku	我叫悟空	community
+heyo	嘿哟	community
+hidden in the depths	深藏地底	community
+high striker	大力锤	community
+highblock mace	高堡重锤	community
+highest price	最高价格	community
+highest rarity	最高稀有度	community
+hiya	嗨呀	community
+hog hide	疣猪皮	community
+hog hood	疣猪兜帽	community
+hogweed	豚草	community
+holckster's	Holckster的	community
+hold up	等一下	community
+holidays	节日	community
+hollow bones	空洞之骨	community
+holo blade	全息之刃	community
+holo board	全息板	community
+holo visor	全息护目镜	community
+holy	神圣	community
+holy unlocked memory	神圣解锁记忆	community
+holy yap	天哪，废话真多	community
+holystone brick slab	圣石砖台阶	community
+holystone brick stairs	圣石砖楼梯	community
+holystone bricks	圣石砖	community
+holystone pillar	圣石柱	community
+home	传送点	community
+home slots	传送点槽位	community
+homes	传送点	community
+honey	蜂蜜	community
+honey wand	蜂蜜魔杖	community
+hongbao sack	红包袋	community
+honse	马	community
+hop on for y1	来玩 y1 吧	community
+hopefully it gets accepted	希望它能通过审核	community
+hoppers portrait	漏斗肖像	community
+horn collection	角收集	community
+horns	角	community
+horror	恐怖	community
+horror slop	恐怖劣作	community
+horse lacquer screen	马漆屏风	community
+hospitable	热情好客	community
+hostile mobs badge	敌对生物徽章	community
+hostile paradise	敌对天堂	community
+hot air balloon	热气球	community
+hotdog signage	热狗招牌	community
+house for fellow	同伴小屋	community
+house of the month	本月最佳房屋	community
+hover board	悬浮滑板	community
+how to play &	如何游玩 &	community
+how to play & rules	玩法与规则	community
+howdy	你好	community
+howdy hete	你好呀	community
+howve you been blue	你最近怎么样，blue	community
+hrtf	头相关传输函数	community
+huangshan pine on ah	拍卖行上的黄山松	community
+hub	大厅	community
+huge even	巨大且均匀	community
+huge fan	超级粉丝	community
+humble	谦逊	community
+hungarian dance no. 5	匈牙利舞曲第五号	community
+hydrangea bush	绣球花丛	community
+hypeman historian	气氛组历史学家	community
+ice bucket challenge	冰桶挑战	community
+ice caves	冰洞	community
+ice stuff/icicles	冰柱	community
+ice wand	冰魔杖	community
+ice wands	冰霜法杖	community
+iceologer	冰术师	community
+iceologers do crazy damage	冰术士造成的伤害高得离谱	community
+icestone brick slab	冰石砖台阶	community
+icestone brick stairs	冰石砖楼梯	community
+icestone bricks	冰石砖	community
+icestone pillar	冰石柱	community
+icestone tiles	冰石瓷砖	community
+icey places	冰封之地	community
+icicle	冰锥	community
+idea.	想法。	community
+idle song is nice	待机时的曲子不错	community
+ievan polkka	伊娃的波尔卡	community
+if fail to follow	若未能遵守	community
+if going to refill	如果要补充	community
+if only	要是……就好了	community
+if you are stolen	如果你被盗	community
+if you have any	如果你有任何	community
+if you interested	如果你感兴趣	community
+if you need it	如果你需要的话	community
+if you recieve	如果你收到	community
+ignore the signs	无视告示牌	community
+iguano camps	鬣蜥营地	community
+iguano mask	鬣蜥面具	community
+iii	三	community
+ik	我	community
+ik ik	我知道我知道	community
+ik just tryna help	我只是想帮个忙	community
+ik this song	我知道这首歌	community
+ill decompose you	我会把你拆解掉	community
+ill make another platform	我会再建一个平台	community
+ill pass	我就不去了	community
+ill take any books	我什么书都要	community
+ill try that out	我会试试看	community
+illager	灾厄村民	community
+imas puni mobilited	伊玛斯·普尼·莫比利泰德	community
+imp	小恶魔	community
+important tools	重要工具	community
+impossible atp	这根本不可能	community
+imposter	冒牌货	community
+impressive	令人赞叹	community
+improves underwater vision	改善水下视野	community
+in #game-chat	在 #game-chat 中	community
+in a fish	一条鱼	community
+in bundle:	礼包内含：	community
+in dripstone caves	在滴水石洞穴中	community
+in game, to fall damage	在游戏中，受到坠落伤害	community
+in here no lights	在这里没有灯光	community
+in it.	洞穴。	community
+in like	喜欢	community
+in loving memory	深切缅怀	community
+in meetings.	在会议中。	community
+in museum	在博物馆中	community
+in overworld chests	在主世界箱子中	community
+in party	队伍中	community
+in progress:	进行中：	community
+in realm	在领地内	community
+in ruined structures	在废墟结构中	community
+in the aehter	在天境中	community
+in the open world	在开放世界中	community
+in the team	在团队中	community
+in total	总计	community
+in vanilla yes	在原版中确实如此	community
+included	已包含	community
+incomplete - put together fragments in an	未完成 — 请在考古台上拼合碎片	community
+increase all your	提升你所有的	community
+increases amount of items	增加物品数量	community
+increases attack damage	提高攻击伤害	community
+increases chance of catching	提高捕捉几率	community
+increases chance of getting	提高获得几率	community
+increases damage dealt	提高造成的伤害	community
+increases durability of item by	增加物品耐久度	community
+increases knockback	增加击退	community
+increases knockback dealt	增加造成的击退	community
+increases mining speed	提高挖掘速度	community
+increases movement speed	提高移动速度	community
+increases ore and block drops	提高矿石和方块的掉落数量	community
+increases quality of crops	提高作物品质	community
+increases speed when	速度提升时	community
+increases sprint speed	增加冲刺速度	community
+increases the speed	提升速度	community
+increases walking speed	提升行走速度	community
+incredible	难以置信	community
+incredibly laughable	可笑至极	community
+incredibly poor	非常糟糕	community
+indeed	确实	community
+infernal fabric	炼狱织物	community
+information about	关于……的信息	community
+ingredients such	材料如下	community
+insert fragments to	放入碎片	community
+inside please	请进	community
+instantly restore shattered	立即恢复破碎	community
+instead	改为	community
+instrument	乐器	community
+instrumentsya	乐器呀	community
+intentional	有意的	community
+interesting	有趣	community
+intermediate:	中级：	community
+into anvil.	放入铁砧。	community
+into artifacts	化为文物	community
+into fire	踏入火焰	community
+into the depths	深入深渊	community
+inv ful	背包已满	community
+inventory to place it here	物品栏以放置于此	community
+inventory upon death	死亡时物品栏	community
+invite sent	邀请已发送	community
+invite to party	邀请加入队伍	community
+invite to realm	邀请至领域	community
+invite to trade	邀请交易	community
+iron	铁	community
+iron armor	铁质盔甲	community
+iron bricks	铁砖块	community
+iron chair	铁椅	community
+iron coffee table	铁制茶几	community
+iron ingots	铁锭	community
+iron man	钢铁侠	community
+iron morning	铁晨	community
+iron pillar	铁柱	community
+iron sprinkler	铁洒水器	community
+is an instrument; double-click to mute it.	对应一种乐器；双击即可将其静音。	community
+isles	岛屿	community
+isles gate	群岛之门	community
+issues dm	问题私信	community
+it becomes glass	它会变成玻璃	community
+it chill	挺 chill 的	community
+it dark	天黑了	community
+it does not	它不会	community
+it feels too small	感觉太小了	community
+it fits right there	正好放在那里	community
+it floats	它会漂浮	community
+it happening so quick	发生得真快	community
+it happens	时有发生	community
+it happens sometime	有时会发生	community
+it has a purpose	它自有其用途	community
+it iiisss	就——是——这样	community
+it is fine	没问题	community
+it is good	很好	community
+it is true though	不过这是真的	community
+it looks good	看起来不错	community
+it spreads	它蔓延开来	community
+it still happening	它仍在发生	community
+it sucks	太糟了	community
+it that rare	这算稀有吗	community
+it uses sleeping bags	它使用睡袋	community
+it was nice	真不错	community
+it was not	并不是	community
+it was orange	它是橙色的	community
+it was really annoying	这真的很烦人	community
+item cannot be removed	物品无法移除	community
+item fully disappears	物品完全消失	community
+item in inventory to wrap	要包裹的物品栏物品	community
+item name	物品名称	community
+items	物品	community
+items when opened	开启后获得的物品	community
+ivy pergola	常春藤凉棚	community
+jackhammer gesture	手提钻手势	community
+jacko	杰克	community
+jacko's harvest waltz	杰克丰收圆舞曲	community
+jackolantern=#	南瓜灯=#	community
+jackolantern=4	南瓜灯=4	community
+jade	翡翠	community
+jade crown	翡翠王冠	community
+jade damus	玉髓	community
+jade mask	翡翠面具	community
+jade rabbit statue	玉兔雕像	community
+janky though	不过有点卡顿	community
+jarona	贾罗纳	community
+javablossom	Java花	community
+jaz	爵士	community
+jeez	天哪	community
+jelly parfait	果冻芭菲	community
+jellyfish balloon	水母气球	community
+jellyfish hat	水母帽	community
+jellyfish lantern	水母灯笼	community
+jer je malo zbunjujuce	有点让人困惑	community
+jester hat	小丑帽	community
+jester in cosmo's!	Cosmo 外观店的小丑！	community
+jester key	小丑钥匙	community
+jester's carnival tent!	小丑狂欢节帐篷！	community
+jetpack	喷气背包	community
+jewelry pile	珠宝堆	community
+jingle	叮当	community
+jingle bell	圣诞铃铛	community
+jingle bells	铃儿响叮当	community
+jingle bells #	铃儿响叮当 #	community
+jingle bells 1	铃儿响叮当 1	community
+jingle bells 2	铃儿响叮当 2	community
+jk	开玩笑	community
+joenn	乔恩	community
+johann pachelbel	约翰·帕赫贝尔	community
+johann sebastian bach	约翰·塞巴斯蒂安·巴赫	community
+johannes brahms	约翰内斯·勃拉姆斯	community
+john philip sousa	约翰·菲利普·苏萨	community
+johnson	约翰逊	community
+join date:	加入日期：	community
+jojo - giorno giovanna	jojo - 乔鲁诺·乔巴纳	community
+jolly all the way	一路欢欣	community
+jos ti veliki fali	你缺的还挺多	community
+journal	日志	community
+jug or the hare.	壶或野兔。	community
+jump twice to take	连跳两次即可起飞	community
+jungle	丛林	community
+jungle beam	丛林梁木	community
+jungle friend.	丛林之友。	community
+jungle leaves collected (#/#)	已收集丛林树叶 (#/#)	community
+jungle leaves collected (1/6)	已收集丛林树叶 (1/6)	community
+jungle leaves collected (2/6)	已收集丛林树叶 (2/6)	community
+jungle paper lantern	丛林纸灯笼	community
+jungle sled	丛林雪橇	community
+juperpanda	朱珀熊猫	community
+kakie barni	卡基谷仓	community
+kamuisouls	神威之魂	community
+kapitan	卡皮坦	community
+kasyf is infamous atp	kasyf 现在可是臭名昭著了	community
+kasyf love small kids	kasyf 喜欢小孩	community
+keep getting moved	总是被移动	community
+keep it	保留	community
+keep up the work	继续加油	community
+keep your precious	保留你的珍贵	community
+keeping an eye	留意着	community
+kewl	酷	community
+key binds	按键绑定	community
+key binds skill	按键绑定技能	community
+keyboard piano	键盘钢琴	community
+keys	钥匙	community
+kick	踢出	community
+kilkoe	基尔科	community
+kilkoe's profile	kilkoe的个人资料	community
+kill it	击杀它	community
+kill the 1%!	消灭那 1%！	community
+kill the memes	终结梗图	community
+kill the snails	击杀蜗牛	community
+killed	击杀	community
+kind old sun	善良的旧日	community
+kitchen	厨房	community
+kitchen cabinet	厨房橱柜	community
+kitchen crate	厨房补给箱	community
+kitchen island	厨房岛台	community
+kitical	基蒂卡尔	community
+kk nw	好的，没问题	community
+klassic price	经典价格	community
+knight armor	骑士护甲	community
+knight helmet	骑士头盔	community
+knight shield skin	骑士盾皮肤	community
+knitted hat	针织帽	community
+knockback ii	击退 II	community
+knocked out	被击倒	community
+knocks down the whole tree	击倒整棵树	community
+koa pickaxe skin	科阿镐皮肤	community
+kodda cleaning sdelaesh	kodda 清理 做得好	community
+koi	锦鲤	community
+koi pond	锦鲤池	community
+koi spirits	锦鲤之灵	community
+kong	金刚	community
+korobeiniki	科罗布奇基	community
+korphoula	科孚拉	community
+krampus	坎卜斯	community
+kristoffer zetterstrand	克里斯托弗·泽特斯特兰德	community
+krol please hush	krol 请安静	community
+kudri clab	库德里俱乐部	community
+kukuruzking	库库鲁兹金	community
+kupi	购买	community
+kyanite	蓝晶石	community
+kyanite bricks	蓝晶石砖	community
+kyanite pillar	蓝晶石柱	community
+kyanite slate	蓝晶板岩	community
+kynite	基岩	community
+kynite stuff	Kynite 物品	community
+la cucaracha	蟑螂之歌	community
+la peace	和平	community
+lababoon	拉巴布	community
+labor in origin relms	在起源领域劳作	community
+lady emily	艾米丽女士	community
+ladybug wings	瓢虫翅膀	community
+lakse ovde nekako	这里感觉有点冷清	community
+lamp stand	灯架	community
+lan	局域网	community
+land far and wide	远至四方	community
+lanshan	蓝山	community
+lantern lake	灯笼湖	community
+lanternfish	灯笼鱼	community
+lap/red/cop/gol	圈/红/警/金	community
+lapis	青金石	community
+lapis lazuli bricks	青金石砖块	community
+lapis lazuli pillar	青金石柱	community
+laptop	笔记本电脑	community
+large bag o' soil	大袋土壤	community
+large book row	大型书架排	community
+large book stack	大叠书堆	community
+large brazier	大型火盆	community
+large cooked fish	大份熟鱼	community
+large curtain	大窗帘	community
+large hammock	大吊床	community
+large igloo	大型冰屋	community
+large log stack	大原木堆	community
+large orange mycena	大型橙色小菇	community
+large papel picado streamer	大型剪纸彩旗串	community
+large pine tree	大型松树	community
+large plank pile	大木板堆	community
+large present	大礼物盒	community
+large rusted gear	大型锈蚀齿轮	community
+larp	角色扮演	community
+larry.	拉里。	community
+larsy	拉尔西	community
+lasso	套索	community
+lasso/glove/grim	套索/手套/阴森	community
+last good year	最后的美好时光	community
+last online	最后在线	community
+last online:	最后在线：	community
+last seen	最后在线	community
+last seen:	最后在线：	community
+laughing	大笑	community
+lawn flamingo	草坪火烈鸟	community
+lawnmower	割草机	community
+laying bottle	放置瓶	community
+leaf wings	叶翼	community
+leaf/cold/dry	叶/冷/干	community
+leafy pale armor	叶纹苍白护甲	community
+leafy pale helmet	叶纹苍白头盔	community
+learn more about archeology	了解更多关于考古的信息	community
+learn more about auctions	了解更多关于拍卖行的信息	community
+learn more about badges	了解更多关于徽章的信息	community
+learn more about cosmetics	了解更多关于装饰品的信息	community
+learn more about farming	了解更多关于农耕的信息	community
+learn more about fishing	了解更多钓鱼玩法	community
+learn more about painting	了解更多关于绘画的信息	community
+learn more about profiles	了解更多关于档案的信息	community
+learn more about realms	了解更多关于领域的信息	community
+learn more about relics	了解更多关于遗物的信息	community
+learn more about rubies	了解更多关于红宝石的信息	community
+learn more about social	了解更多关于社交的信息	community
+learn more about streaks	了解更多关于连签	community
+learn more about the navigator	了解更多关于导航员的信息	community
+leat/mutt/feath	皮革/杂种/羽毛	community
+leather collected (#/#)	已收集皮革（#/#）	community
+leather collected (4/4)	已收集皮革（4/4）	community
+leaver down	离开者已倒下	community
+leaves	树叶	community
+leaving in:	剩余时间：	community
+leech	吸血	community
+leech iii	吸血 III	community
+leech iv	吸血 IV	community
+left-click to add	左键添加	community
+left-click to buy	左键购买	community
+left-click to invite to party	左键点击邀请加入队伍	community
+left-click to link your discord account!	左键点击绑定你的 Discord 账号！	community
+left-click to move the ingredients	左键移动材料	community
+left-click to preview	左键预览	community
+left-click to purchase	左键购买	community
+left-click to redeem rewards	左键领取奖励	community
+left-click to reveal	左键点击以显示	community
+left-click to sell	左键点击出售	community
+left-click to show recipes	左键点击查看配方	community
+left-click to teleport	左键点击传送	community
+left-click to toggle	左键点击切换	community
+left-click to travel	左键点击前往	community
+left-click to view	左键点击查看	community
+left-click to view item reward	左键查看物品奖励	community
+left-click to view profile	左键点击 to 查看资料	community
+left-click to visit realm	左键点击访问领域	community
+left-click: copy a note	左键：复制音符	community
+legacy	旧版	community
+legenda	传说	community
+legendary axe	传说斧	community
+legendary bow	传说之弓	community
+legendary chandelier	传奇吊灯	community
+legendary hoe	传说锄	community
+legendary pickaxe	传说镐	community
+legendary shard	传说碎片	community
+legendary shield	传说盾牌	community
+legendary shovel	传说锹	community
+legendary spear	传说长矛	community
+legendary stand	传奇摊位	community
+legendary sword	传说剑	community
+leggings	护腿	community
+leggins	绑腿	community
+legit	合法	community
+lei necklace	花环项链	community
+lei necklace (cool)	雷伊项链（清凉）	community
+lei necklace (default)	花环项链（默认）	community
+lei necklace (warm)	花环项链（暖色）	community
+lemon	柠檬	community
+leone's	Leone的	community
+lepo je	很好	community
+lesbian	女同性恋	community
+less	更少	community
+lettuce	生菜	community
+lettuce crate	生菜箱	community
+lettuce day	生菜日	community
+lettuce seeds	生菜种子	community
+level 1:	等级 1:	community
+level 2:	等级 2:	community
+library	图书馆	community
+lies	谎言	community
+life ring	生命之戒	community
+life series in general	总的来说《生命系列》	community
+light blue concrete bricks	淡蓝色混凝土砖块	community
+light blue fungal planks	淡蓝色真菌木板	community
+light blue quilted wool	淡蓝色绗缝羊毛	community
+light blue terracotta shingles	淡蓝色陶瓦瓦片	community
+light gray concrete bricks	淡灰色混凝土砖块	community
+light gray fungal planks	浅灰色真菌木板	community
+light gray quilted wool	浅灰色绗缝羊毛	community
+light gray terracotta shingles	淡灰色陶瓦瓦片	community
+lighting	光照	community
+lightning	闪电	community
+lightning rod placed	避雷针已放置	community
+liike profits are required	需要利润	community
+lijepo stajalo	搭配得很好看	community
+lil pantheon	小万神殿	community
+limbos choco bunny	林波的巧克力兔子	community
+lime concrete bricks	黄绿色混凝土砖块	community
+lime fungal planks	青柠真菌木板	community
+lime quilted wool	青柠色绗缝羊毛	community
+lime stone	黄绿色石头	community
+lime terracotta shingles	青柠色陶瓦瓦片	community
+limestone	石灰岩	community
+limestone bricks	石灰岩砖	community
+limestone pillar	石灰岩柱	community
+lin lit	点亮	community
+link discord	绑定 Discord	community
+linked gesture:	已关联动作：	community
+linked gesture: gold rain	关联手势：金雨	community
+linked gesture: jingle bell	关联手势：铃儿响叮当	community
+linked gesture: manta ray	已关联动作：蝠鲼	community
+linked gesture: raven hover	关联手势：渡鸦悬停	community
+list	列表	community
+list copy of copy	副本列表的副本	community
+list copy of og #	og # 的列表副本	community
+list copy of og 4	og 4 的列表副本	community
+little gup	小古普	community
+llamilatte	羊驼拿铁	community
+loam	壤土	community
+local chat test	本地聊天测试	community
+local demon	本地恶魔	community
+local pumpkins too!	还有本地南瓜！	community
+local shrooms.	本地蘑菇。	community
+locations that mean the most	最重要的地点	community
+locked	未解锁	community
+locked map	已锁定地图	community
+locked outfit slot	已锁定的套装槽位	community
+log bundle	原木礼包	community
+logodestro	徽标破坏者	community
+logs	原木	community
+long	长	community
+long story	说来话长	community
+long-haul flight	长途飞行	community
+looking around	环顾四周	community
+looking for rocketboots	寻找火箭靴	community
+looking for spires	寻找尖塔	community
+looking stylish	有型有款	community
+looks amazing	看起来棒极了	community
+looks the amazing	看起来棒极了	community
+looks weird from front	从正面看有点奇怪	community
+looksies	外观展示	community
+loot table for fragments	碎片战利品表	community
+looting iii	抢夺 III	community
+lost enderman	迷失末影人	community
+lost gift	丢失的礼物	community
+lots of unfinished stuff	大量未完成的内容	community
+lotus lantern	莲花灯笼	community
+lounge gesture	休息室动作	community
+lovely crate	浪漫补给箱	community
+lovely crate exclusive	浪漫补给箱专属	community
+lovely gift wrap	浪漫礼盒包装纸	community
+lovely kitty backpack	浪漫猫咪背包	community
+lovely kitty backpack (grumpy)	浪漫猫咪背包（暴躁款）	community
+lovely kitty backpack (happy)	浪漫猫咪背包（快乐）	community
+lovely kitty backpack (love)	浪漫猫咪背包（爱恋）	community
+lovely kitty backpack (lucky)	浪漫猫咪背包（幸运）	community
+lovely kitty balloon	可爱的猫咪气球	community
+lovely kitty balloon (grumpy)	可爱的猫咪气球（不高兴）	community
+lovely kitty balloon (happy)	可爱猫咪气球（开心）	community
+lovely kitty balloon (love)	可爱猫咪气球（爱心）	community
+lovely kitty balloon (lucky)	可爱猫咪气球（幸运）	community
+lovely kitty beanie	浪漫猫咪毛线帽	community
+lovely kitty beanie (grumpy)	浪漫猫咪毛线帽（不爽）	community
+lovely kitty beanie (happy)	浪漫猫咪毛线帽（开心）	community
+lovely kitty beanie (love)	浪漫猫咪毛线帽（爱心）	community
+lovely kitty beanie (lucky)	浪漫猫咪毛线帽（幸运）	community
+lovely little maple forest.	浪漫的小枫树林。	community
+lovely ribbon	浪漫丝带	community
+low numbers this evenenign	今晚人数不多	community
+low stock	库存不足	community
+low water	水量不足	community
+lowered hunger like lunge	降低饥饿消耗，类似突进	community
+lowered steampunk goggles	低垂蒸汽朋克护目镜	community
+lowest price	最低价	community
+lowest rarity	最低稀有度	community
+lowmist	低雾	community
+lright from spawn's entrance	从出生点入口处向右	community
+luck of the sea iii	海之眷顾 III	community
+luckily	幸运的是	community
+lucky cat	招财猫	community
+lucky cat inflatable	幸运猫充气玩偶	community
+lucky orb	幸运球	community
+lucky orb iii	幸运球 III	community
+ludwig van beethoven	路德维希·范·贝多芬	community
+lunar	月之	community
+lunar banners	新春旗帜	community
+lunar bow skin	新春弓皮肤	community
+lunar crate	新春补给箱	community
+lunar crate exclusive	新春补给箱专属	community
+lunar crate key	新春补给箱钥匙	community
+lunar crown	新春王冠	community
+lunar decor	月之装饰	community
+lunar dragon balloon	月龙气球	community
+lunar dragon hat	新春龙帽	community
+lunar dragon plushie	月龙毛绒玩偶	community
+lunar dragon statue	新春龙雕像	community
+lunar enderman plushie	月相末影人毛绒玩偶	community
+lunar fan	月球迷	community
+lunar horse balloon	月神马气球	community
+lunar horse plushie	新春马毛绒玩偶	community
+lunar horse statue	新春骏马雕像	community
+lunar lantern	新春灯笼	community
+lunar lion float	新春舞狮气球	community
+lunar new year	农历新年	community
+lunar new year exclusive	农历新年限定	community
+lunar rabbit balloon	月兔气球	community
+lunar rabbit mask	新春兔面具	community
+lunar rabbit plushie	新春兔毛绒玩偶	community
+lunar rug	新春地毯	community
+lunar serum	新春血清	community
+lunar shield skin	月神之盾皮肤	community
+lunar shovel skin	月影铲皮肤	community
+lunar snake balloon	月蛇气球	community
+lunar snake plushie	新春蛇毛绒玩偶	community
+lunar snake statue	新春蛇雕像	community
+lunar stuff	月球物品	community
+lunar tiger helmet	新春虎头盔	community
+lunar tiger lantern	月虎灯笼	community
+lunar tiger plushie	新春虎毛绒玩偶	community
+lunge iii	突进 III	community
+lure iii	诱饵 III	community
+lush	繁茂	community
+lute	鲁特琴	community
+luv letter(p#)	情书（第#页）	community
+luv letter(p1)	情书（第1页）	community
+luv letter(p2)	情书（下）	community
+luv letter(p3)	情书（第3页）	community
+lyre	里拉琴	community
+ma bio na ah	我的生物	community
+machine flip	机器翻转	community
+machine or fix #	机器或修复 #	community
+machine or fix 1	机器或修复 1	community
+machine rather	机器	community
+macleod - spinning monkeys (#)	macleod - 旋转猴子 (#)	community
+macleod - spinning monkeys (256)	macleod - 旋转猴子 (256)	community
+magenta concrete bricks	品红色混凝土砖块	community
+magenta fungal planks	品红色真菌木板	community
+magenta quilted wool	品红色绗缝羊毛	community
+magenta terracotta shingles	品红色陶瓦瓦片	community
+magic	魔法	community
+magic banner	魔法旗帜	community
+magic book stack	魔法书堆	community
+magic broom	魔法扫帚	community
+magic candles	魔法蜡烛	community
+magic cauldron	魔法坩埚	community
+magic mirror	魔法镜	community
+magic shop	魔法商店	community
+magic shop currently wip	魔法商店目前正在开发中	community
+magic train	魔法列车	community
+magma	岩浆	community
+magma cream collected (#/#)	已收集岩浆膏 (#/#)	community
+magma cream collected (5/5)	已收集岩浆膏 (5/5)	community
+magma cube farm	岩浆怪农场	community
+magma farm	岩浆农场	community
+mahi mahi	鲯鳅	community
+mail box	邮箱	community
+main menu	主菜单	community
+mainly is win+g	主要是按 Win+G	community
+major health	主要生命值	community
+make a come back	卷土重来	community
+make a new	制作一个新的	community
+make be pretty	让它变得漂亮	community
+make you lucky	让你好运连连	community
+make your tools shrieker-proof	让你的工具防尖啸怪	community
+makes drops automatically get	让掉落物自动获得	community
+makes experience go towards	使经验值流向	community
+makes ore drops automatically get	使矿石掉落物自动获得	community
+making	正在制作	community
+making history	创造历史	community
+man tiki totem	提基图腾	community
+manage realm	管理领域	community
+mangler	撕裂者	community
+mango	芒果	community
+mango basket	芒果篮	community
+mango crate	芒果箱	community
+mango day	芒果日	community
+mango pit	芒果坑	community
+mangrove beam	红树木梁	community
+mangrove paper lantern	红树木纸灯笼	community
+mangrove sled	红树雪橇	community
+mangrove swamp	红树林沼泽	community
+manta ray	蝠鲼	community
+manta ray balloon	蝠鲼气球	community
+mantis armor	螳螂护甲	community
+mantis armor (leafy)	螳螂护甲（叶饰）	community
+mantis armor (orchid)	螳螂护甲（兰花）	community
+mantis armor (pads)	螳螂护甲（护垫）	community
+mantis claws	螳螂爪	community
+mantis mask	螳螂面具	community
+mantis mask (lowered)	螳螂面具（放下）	community
+mantis mask (maskless)	螳螂面具（无面具）	community
+mantis mask (raised)	螳螂面具（抬起）	community
+many	许多	community
+map art not paint	地图画不是画	community
+map arts are signed	地图画已签名	community
+maple beam	枫木梁	community
+maple forest	枫叶森林	community
+maple leaf balloon	枫叶气球	community
+maple leaf crown	枫叶王冠	community
+maple leaf wings	枫叶之翼	community
+maple paper lantern	枫木纸灯笼	community
+maple planks	枫木木板	community
+maple shield skin	枫木盾牌皮肤	community
+maple shovel skin	枫木铲皮肤	community
+maple sled	枫木雪橇	community
+maple tree	枫树	community
+maps	地图	community
+marathon	马拉松	community
+marathon ii	马拉松 II	community
+marathon iii	马拉松 III	community
+marauder	掠夺者	community
+marauder and everything	掠夺者及所有内容	community
+marauder augments	掠夺者强化	community
+marauder bindings	掠夺者护腕	community
+marauder bindings (green)	掠夺者束带（绿色）	community
+marauder compass	掠夺者指南针	community
+marauder down	掠夺者倒下	community
+marauder exclusive loot	掠夺者专属战利品	community
+marauder helmet	掠夺者头盔	community
+marauder horn	掠夺者之角	community
+marauder master	掠夺者大师	community
+marauder plaque	掠夺者牌匾	community
+marauder release exclusive	掠夺者上线专属	community
+marauder roar	掠夺者咆哮	community
+marauder roar gesture	掠夺者咆哮动作	community
+marauder speedrunner	掠夺者速通者	community
+marauder stallion	掠夺者骏马	community
+marauder stallion balloon	掠夺者骏马气球	community
+marauder trophy	掠夺者奖杯	community
+marigold arch	金盏花拱门	community
+market stall at origin isles.	起源岛的市场摊位。	community
+marketplace	市场	community
+marshmallow bunny	棉花糖兔	community
+marshmallow stick	棉花糖棒	community
+mascot dog helmet	吉祥物狗狗头盔	community
+masked twisted helmet	面具扭曲头盔	community
+maskless twisted helmet	无面扭曲头盔	community
+match	比赛	community
+materials	材料	community
+materials suppliers:	材料供应商：	community
+max enchants	最大附魔	community
+maximum level:	最大等级:	community
+may balloons	五月气球	community
+may blimp	五月飞艇	community
+may day bundle exclusive	五月节礼包专属	community
+may day excl	五一特惠	community
+may day exclusive	五一限定	community
+may portrait	五月肖像	community
+mayo	蛋黄酱	community
+mayo for mayo	蛋黄酱换蛋黄酱	community
+mayo for mayor!	支持蛋黄酱当市长！	community
+mayo inc.	蛋黄酱公司	community
+mayo is a patron	蛋黄酱是赞助者	community
+mayo it happened again	可能又发生了	community
+mayo mart	蛋黄酱超市	community
+mayo mart!	蛋黄酱集市！	community
+mayo supremacy!	蛋黄酱至上！	community
+mayo! mayo!	蛋黄酱！蛋黄酱！	community
+mayoholetm	蛋黄酱洞TM	community
+mayor may plushie	五月市长毛绒玩偶	community
+mayoshaft tm	蛋黄酱竖井 TM	community
+mayoshafttm	蛋黄酱轴TM	community
+mayotown museum:	mayotown博物馆：	community
+me2	我也是	community
+means	方式	community
+media	媒体	community
+medieval	中世纪	community
+medieval candelabra	中世纪烛台	community
+medieval cart	中世纪手推车	community
+medieval chair	中世纪椅子	community
+medieval crate	中世纪补给箱	community
+medieval crate exclusive	中世纪补给箱专属	community
+medieval table	中世纪桌子	community
+meditative	冥想	community
+medusa hat	美杜莎之帽	community
+megavbyte	兆字节	community
+meh	一般	community
+mellotron.	电子琴	community
+melon crate	西瓜箱	community
+members	成员	community
+memorial	纪念	community
+memory photos	记忆照片	community
+menu screen	菜单界面	community
+meow	喵	community
+merays	梅雷斯	community
+mesa	台地	community
+messages on or off	开启或关闭	community
+metal crate	金属补给箱	community
+metal minecart	金属矿车	community
+metal scaffolding	金属脚手架	community
+meteor on crack!	陨石开裂！	community
+microphone	麦克风	community
+microwave	微波炉	community
+middle row = #rb	中间行 = #rb	community
+middle row = 25rb	中间行 = 25rb	community
+mine	我的	community
+mineing	采矿	community
+miner cap	矿工帽	community
+minerals	矿物	community
+miners.	矿工。	community
+mineshafts and underground mostly	主要分布在地下与矿井中	community
+miniature lighthouse	迷你灯塔	community
+minimum is here	最低值在这里	community
+mining crate	采矿箱	community
+mining crate exclusive	限定采矿箱	community
+mining tools	采矿工具	community
+misc.e	杂项.e	community
+mischievous gift	调皮礼物	community
+mission to help all	帮助所有人的任务	community
+misspelled stealer	拼写错误的窃取者	community
+mistral staff	凛风法杖	community
+mm	嗯	community
+mmh	嗯嗯	community
+mne	嗯呢	community
+mne ochen strashno	我非常害怕	community
+moa	恐鸟	community
+moa # aechor seeds	恐鸟 # 个天境种子	community
+moa 3 aechor seeds	恐鸟 3 个天境种子	community
+moa at spawn	出生点的恐鸟	community
+moa egg	恐鸟蛋	community
+moa plushie	恐鸟毛绒玩偶	community
+moas are living gods	恐鸟是活着的神明	community
+moas there jumps back	恐鸟会向后跳	community
+mob:	生物：	community
+mobs	生物	community
+mobs / plushie	生物 / 毛绒玩具	community
+mobs where you please	随心放置生物	community
+moby dick	白鲸	community
+mocktail	无酒精鸡尾酒	community
+mod larsha	拉尔沙模组	community
+modern desk	现代书桌	community
+modern plant	现代植物	community
+modern sofa left	现代沙发·左	community
+modern sofa middle	现代沙发中间段	community
+modern sofa ottoman	现代沙发脚凳	community
+modern sofa right	现代沙发（右）	community
+modern wardrobe	现代衣橱	community
+modest mussorgsky	穆索尔斯基	community
+mohawk hair	莫西干发型	community
+moisture:	湿度：	community
+moldy teacup iiis	发霉的茶杯 iii	community
+molten beenie finish token	熔融便帽炫彩代币	community
+molten net finish token	熔融下界完成令牌	community
+mona lisa	蒙娜丽莎	community
+monday = pg	星期一 = PG	community
+mondays are scary	周一真可怕	community
+money	金币	community
+money rain gesture	金钱雨动作	community
+money sack	钱袋	community
+monkey backswag	猴子背包	community
+monkey mode gesture	猴子模式动作	community
+monkey plushie	猴子毛绒玩具	community
+monster slayer gear	怪物克星装备	community
+moobloom	哞花	community
+moon neon sign	月亮霓虹灯牌	community
+mooncake	月饼	community
+moonlight sonata	月光奏鸣曲	community
+moonshroom	月光菇	community
+moose antlers	驼鹿鹿角	community
+more	更多	community
+more categories	更多分类	community
+more fish	更多鱼类	community
+more home slots	更多传送点槽位	community
+more jumps	更多跳跃次数	community
+more listings from seller	更多来自该卖家的商品	community
+more money	更多金钱	community
+more simple times	更简单的时光	community
+more soon	更多内容即将推出	community
+morning pepole	早上好，各位	community
+morph	变形	community
+morph bot gauntlet	变形机器人护手	community
+morph bot helmet	变形机器人头盔	community
+morph bot thrusters	变形机器人推进器	community
+morph bundle exclusive	变形礼包专属	community
+mortal coil	凡尘之缚	community
+moss collected (#/#)	苔藓已收集 (#/#)	community
+moss collected (2/2)	苔藓已收集 (2/2)	community
+mossy grimrock bricks	苔藓幽暗岩砖	community
+mossy holystone	苔藓圣石	community
+mossy packed aether dirt bricks	苔藓天境压实砖	community
+mossy packed loam bricks	苔藓压实壤土砖	community
+mossy pale armor	苔藓苍白盔甲	community
+mossy pale hood	苔藓苍白兜帽	community
+most important	最重要的	community
+most paying	付费最多	community
+most recent	最近	community
+moth antennae	飞蛾触角	community
+moth wings	飞蛾翅膀	community
+motherbear	熊妈妈	community
+moths	飞蛾	community
+move	移动	community
+mower is fabricks now	割草机现在是法布里克的了	community
+mowing gesture	割草动作	community
+mozda	莫兹达	community
+mozhet naidutsya eshe goi	也许还能找到更多	community
+msg	消息	community
+mu posaljem sliku	我发张图片	community
+much for any	多谢	community
+much more welcoming	更加热情友好	community
+mud day	泥巴日	community
+mud hut	泥屋	community
+mud stuff	泥巴物品	community
+muddy pig	泥猪	community
+muerte crate	亡灵节补给箱	community
+muerte crate # tickets	亡灵节补给箱 # 票券	community
+muerte crate 500 tickets	亡灵节补给箱 500 票券	community
+muerte crate exclusive	亡灵节补给箱专属	community
+mug hat	马克杯帽	community
+multiple	多个	community
+multiple arrows at once	一次射出多支箭	community
+multiple personalities	多重人格	community
+murder mystery	密室杀手	community
+murder mystery rules	谋杀之谜规则	community
+murky rubble	浑浊碎石	community
+museum	博物馆	community
+museum of artifacts	文物博物馆	community
+mushroom cap	蘑菇帽	community
+mushroom stuff	蘑菇物品	community
+music	音乐	community
+music crate	音乐补给箱	community
+music crate exclusive	音乐补给箱专属	community
+music is peak	音乐绝赞	community
+music room	音乐室	community
+music sheet	乐谱	community
+music suggestions	音乐推荐	community
+musics hard	音乐太难了	community
+must be elite	必须是 ELITE	community
+must be mvp	必须是 MVP	community
+must be mythic	必须是 MYTHIC	community
+must be pro	必须是 PRO	community
+must be ultra	必须是 ULTRA	community
+must be vip	必须是 VIP	community
+must be {{0}}	必须是 {{0}}	community
+must be {{0}} or higher	必须是 {{0}} 或更高等级	community
+must eep	必须小睡	community
+musume	娘	community
+mute	静音	community
+muted	已静音	community
+mvp rank	MVP 等级	community
+my auctions	我的拍卖	community
+my pets	我的宠物	community
+mycena toadstool cloak	毒伞菇斗篷	community
+mycena toadstool hat	小菇伞帽	community
+mysticyuki	神秘雪希	community
+mythic	神话	community
+mythic rank	MYTHIC 等级	community
+na brzinu nesto	快速来点东西	community
+na prodaju	出售	community
+na razie zlootojmy	先搜刮一下吧	community
+najs	不错	community
+name	名称	community
+name it netanyahu	把它命名为 Netanyahu	community
+named by xtro!	由 Xtro 命名！	community
+named items	命名物品	community
+named sloppy joe	名叫邋遢乔	community
+namemc nema vise imena	NameMC 上没有更多名字了	community
+namestiti	名称	community
+naohuah	纳瓦	community
+natural light	自然光	community
+nautical crown	航海王冠	community
+nautical tentacles	航海触手	community
+naveki vechnie	永久	community
+navigate around origin isles using	使用四种不同气球之一	community
+navigate north to travel	向北前往	community
+navigator	导航员	community
+nbri reg/red/blu	nbri 常规/红色/蓝色	community
+ne razumem nista	我什么都不明白	community
+ne znal kto eto	不知道这是谁	community
+neat	整洁	community
+negotiate	谈判	community
+nellerfamily	内勒家族	community
+net	网	community
+neth brick stuff	下界砖块材料	community
+nether	下界	community
+nether brick pillar	下界砖柱	community
+nether hunter gear	下界猎人装备	community
+nether hunter mask	下界猎手面具	community
+nether portal station	下界传送门站	community
+nether quart ore	下界石英矿石	community
+netherack	下界岩	community
+netherite	下界合金	community
+netherite bricks	下界合金砖块	community
+netherite pillar	下界合金柱	community
+neurodiverge +	神经分歧 +	community
+neutrals.	中立。	community
+new	新	community
+new area	新区域	community
+new law	新法规	community
+new ranks	新等级	community
+new spawn is cozier	新的出生点更温馨了	community
+new year	新年	community
+newest first	最新优先	community
+newspaper	报纸	community
+next available:	下一个可用：	community
+next bundle	下一个礼包	community
+next cycle:	下一周期：	community
+next finish	下一个炫彩	community
+next recipe	下一个配方	community
+next reset:	下次重置：	community
+next stop:	下一站：	community
+next to badger	在老獾旁边	community
+next to collection!	就在收藏旁边！	community
+next to cosmos	在宇宙旁边	community
+ni kan	你看	community
+nicee	不错	community
+nicee leaks	不错的爆料	community
+night dxn!	晚安 dxn！	community
+night everybody!	大家晚安！	community
+night on bald mountain	秃山之夜	community
+nikonayo	尼康纳哟	community
+nima ne	你妈呢	community
+no active streak	当前无连签记录	community
+no crop	未种植	community
+no crops	未种植	community
+no fertilizer	未施肥	community
+no more	没有了	community
+no more baby mod	不再有幼年管理员	community
+no more rubies after event!	活动结束后不再有红宝石！	community
+no soil	无土壤	community
+no water	缺水	community
+nod:	点头：	community
+noice	不错	community
+noice ggz	不错，打得好	community
+nokia ringtone full band	诺基亚铃声完整版	community
+nomad axe skin	游牧斧皮肤	community
+nomad helmet	游牧头盔	community
+nomad shield skin	游牧者盾牌皮肤	community
+non	非	community
+non e yet jesta	还没有，杰斯塔	community
+non-binary	非二元性别	community
+nonchalant	漫不经心	community
+noot noot	咕咕噗噗	community
+nostalgia hit	怀旧感涌上心头	community
+not a ad	不是广告	community
+not a single one	一个都没有	community
+not actually	并非如此	community
+not bad finish	不错的炫彩	community
+not de fih	不是鱼	community
+not done yet	尚未完成	community
+not enchanted	未附魔	community
+not enough or	不足或	community
+not enough or-bucks	OR币不足	community
+not even you	连你也不例外	community
+not fully yet	尚未完全就绪	community
+not gross	不恶心	community
+not holding balloon	未手持气球	community
+not holding prop	未持有道具	community
+not illegal	不违规	community
+not in chat though	不过别在聊天里说	community
+not inhumane	并非不人道	community
+not it	不是它	community
+not leaving the server	不离开服务器	community
+not linked	未绑定	community
+not only black	不只是黑色	community
+not owned	未拥有	community
+not per se	并非如此	community
+not platinum	不是铂金	community
+not sure	不确定	community
+not tamed	未驯服	community
+not the train	不是那趟列车	community
+not today, thank you	今天不行，谢谢	community
+not too rare	不算太稀有	community
+not too sure	不太确定	community
+not watered	未浇水	community
+not wearing back swag	未装备背饰	community
+not wearing hat	未戴帽子	community
+not yet	尚未	community
+not yet sadly	可惜还没有	community
+note length	音符长度	community
+noteblock music	音符盒音乐	community
+notes: #/#	音符：#/#	community
+nothin	没什么	community
+nothing	无	community
+nothing inside	里面什么都没有	community
+nothing too crazy	没什么太夸张的	community
+notyourlyn	不是你的林恩	community
+nov 10th	11月10日	community
+november cat	十一月猫	community
+novice archeologist	新手考古学家	community
+novice fashionista	时尚新手	community
+novice hero	新手英雄	community
+now	现在	community
+now glare	现在眩光	community
+now you got money	现在你有钱了	community
+nu da	怒达	community
+nu riko nuu	努里科努	community
+nuggets	金粒	community
+nuh	不行	community
+nuh uh	不行哦	community
+nun	修女	community
+nymph balloon	宁芙气球	community
+nymph crown	宁芙王冠	community
+nymph wings	宁芙之翼	community
+o right	哦，对了	community
+o yesyes	哦耶耶	community
+o1 platform	o1 平台	community
+oak	橡木	community
+oak beam	橡木梁	community
+oak paper lantern	橡木纸灯笼	community
+oak sled	橡木雪橇	community
+oak/fir/oakl	橡木/冷杉木/橡木	community
+oarfish	皇带鱼	community
+oasis	绿洲	community
+obsidian/crying	黑曜石/哭泣的黑曜石	community
+obtain an iron ingot	获得一个铁锭	community
+obtained by completing badger	完成老獾挑战获取，可用于	community
+obviously	显然	community
+ocean	海洋	community
+ocean spirit fins	海洋之灵鳍	community
+ocean spirit fist	海洋之灵拳套	community
+ocean spirit hat	海洋之灵帽	community
+ocean sunfish	翻车鱼	community
+ocean, shoreline	海洋，海岸线	community
+ocean, shoreline, tropical	海洋、海岸线、热带	community
+oceans	海洋	community
+octarock	八爪章鱼	community
+oculus orchid	目镜兰花	community
+odd moa egg	奇异恐鸟蛋	community
+oddaje	提交	community
+ode to joy	欢乐颂	community
+of arrows from just one	仅一支箭	community
+of being on origin realms	在Origin Realms上	community
+of measurement	测量单位	community
+of mining blocks	挖掘方块	community
+of or take flight	或起飞	community
+of previously	之前的	community
+of price range	价格范围内	community
+of the changes	的改动	community
+of the moa	恐鸟的	community
+of the month	本月最佳	community
+of the platnter boxes	种植箱的	community
+of this realm	此界的	community
+of timmy.	蒂米。	community
+office blinds	办公室百叶窗	community
+office chair	办公椅	community
+offline access toggle	离线访问开关	community
+og tutlr	老龟	community
+ohk	好的	community
+ohoh	哦哦	community
+ohohoh	哦哦哦	community
+oi	嗨	community
+oil lamppost	油灯柱	community
+okaay	好的	community
+okey have nice donut	好的，祝你享用美味的甜甜圈	community
+okies	好嘞	community
+okokokokokokokok	好的好的好的好的好的好的好的好的	community
+old world	旧世界	community
+oldest first	最早优先	community
+oldies	老歌	community
+on a crafting table	在工作台上	community
+on discord server	在 Discord 服务器上	community
+on fire when shot	射击时着火	community
+on fire!	着火了！	community
+on here and such	在这里之类的	community
+on it chief	遵命，长官	community
+on norm	正常	community
+on sale	出售	community
+on which item you	在哪个物品上你	community
+on yt livestream.	在YouTube直播中。	community
+on, flip switches	开启，拨动开关	community
+on. count to #.	继续。数到#。	community
+on. count to 21.	继续。数到21。	community
+onaj	在	community
+once	一次	community
+once done	完成后	community
+one	一	community
+one goat escaped	一只山羊逃跑了	community
+one mo	等一会儿	community
+one of four different balloons	在起源群岛周围导航	community
+one sec	稍等	community
+ones so	那些	community
+onion crate	洋葱箱	community
+online. do please	在线。请执行。	community
+online:	在线:	community
+only a bit	只有一点点	community
+only required once per harvest.	使用一次即可。	community
+oo	哦哦	community
+oo cool	哦酷	community
+oo desi girk	哦，德西·吉尔克	community
+oo nice challenge	哦，不错的挑战	community
+oo nice leaks!	哦，不错的爆料！	community
+oo niec	不错	community
+oo rainbow display	哦，彩虹展示	community
+oo vending machine	哦，自动售货机	community
+oop	哎呀	community
+oops	哎呀	community
+open	打开	community
+open art gallery	开放艺术画廊	community
+open book	打开的书	community
+open cardboard box	打开纸板箱	community
+open listing	上架拍卖	community
+open shop	打开商店	community
+open webstore	打开网页商店	community
+open wooden crate	敞口木箱	community
+open world	开放世界	community
+open world orange	开放世界橙色	community
+open world red	开放世界红	community
+open world yellow	开放世界黄色	community
+open worlds	开放世界	community
+opens the open world	开启开放世界	community
+opposite fabricks	对面的法布里克	community
+ops	管理员	community
+options in enchant tables	附魔台选项	community
+or a lunge spear	或者来一把突刺长矛	community
+or a sideways h	或者一个横着的 H	community
+or arda	或 阿尔达	community
+or bucks	OR币	community
+or cc	或 cc	community
+or dropped	或掉落	community
+or fishing is fun	起源领域钓鱼很有趣	community
+or gesture a token holds	或手势一个令牌持有	community
+or had pvp	或者进行过 PvP	community
+or is gayphobes ig	或者说恐同者吧	community
+or less spawnin	或更少生成	community
+or looted through the world.	或通过世界掠夺获得。	community
+or make map artr	或者制作地图画	community
+or maybe christmas crates	又或者是圣诞补给箱	community
+or media room	起源领域媒体室	community
+or music	或音乐	community
+or no	还是没有	community
+or not	是否	community
+or prison	起源领域监狱	community
+or something	之类的	community
+or something nerdy	或者什么书呆子气的东西	community
+or theater	或剧院	community
+or wait	还是等等吧	community
+or wood-like blocks	或类似木材的方块	community
+or zoglin	或僵尸疣猪兽	community
+or-bit balloon	环绕气球	community
+or-bit helmet	0R-Bit 头盔	community
+or-bit portrait	轨道肖像	community
+or-buck	OR币	community
+or-bucks	OR币	community
+or-bucks!	OR币!	community
+orange basket	橙色篮子	community
+orange concrete bricks	橙色混凝土砖块	community
+orange crystal block	橙色水晶块	community
+orange crystal bricks	橙色水晶砖块	community
+orange crystal lantern	橙色水晶灯笼	community
+orange fir leaves	橙色冷杉树叶	community
+orange fungal planks	橙色菌木木板	community
+orange mycena	橙色小菇	community
+orange mycena collected (#/#)	已采集橙色小菇 (#/#)	community
+orange mycena collected (2/2)	已采集橙色小菇 (2/2)	community
+orange open world	橙色开放世界	community
+orange quilted wool	橙色绗缝羊毛	community
+orange terracotta shingles	橙色陶瓦瓦片	community
+orb	球	community
+orb harvester	宝珠收割机	community
+orb harvester iii	宝珠收割者 III	community
+orbis	奥比斯	community
+orbucks	OR币	community
+orchid & melody	兰花与旋律	community
+order.	命令。	community
+ore backpack	矿石背包	community
+ore pile	矿石堆	community
+organ	管风琴	community
+organized	已整理	community
+origin anthem	起源颂歌	community
+origin isles	起源群岛	community
+origin realms	起源领域	community
+origin realms during april fools	origin realms 愚人节期间	community
+original books	原版书籍	community
+originals ones	原版	community
+originrealms	起源领域	community
+originsmega	起源超级	community
+orinanduno	奥瑞与乌诺	community
+ornate gift wrap	华丽礼品包装纸	community
+ornate table	华丽桌子	community
+ouch	哎哟	community
+out for secrets	寻找秘密	community
+out of # machine	#台机器中的	community
+out of 26 machine	26台机器中的	community
+out of it	不在状态	community
+out of order	故障	community
+out of stock	缺货	community
+outdated	过时	community
+outdated joke	过时的笑话	community
+outfit slot	套装槽位	community
+outfit slot #	套装槽位 #	community
+outfit slot 1	套装槽位 1	community
+outfit slot 2	套装槽位 2	community
+outfit slot 3	套装槽位 3	community
+outfits	套装	community
+ovens here	这里的烤箱	community
+over here	这边	community
+over world	主世界	community
+overgrown garden bust	蔓生花园半身像	community
+overstimulating room	过度刺激房间	community
+overture of origin	起源序曲	community
+ovo ti je lijepo	哇，这真漂亮	community
+ow	开放世界	community
+own balloon lead toggle	气球牵引开关	community
+owned	已拥有	community
+owned first	已拥有第一	community
+owner:	所有者:	community
+owner: holckster	所有者：holckster	community
+pa da	啪嗒	community
+pac neon sign	霓虹灯牌	community
+packed aether dirt	压实天境泥土	community
+packed aether dirt bricks	压实天境土砖	community
+packed ashen sand	紧实灰烬沙	community
+packed dirt	压实泥土	community
+packed dirt slab	压实泥土台阶	community
+packed garden sand	压实花园沙	community
+packed ice bricks	浮冰砖块	community
+packed ice pillar	浮冰柱	community
+packed loam	紧实壤土	community
+packed loam bricks	压实壤土砖	community
+packed red sand	紧实红沙	community
+packed sand	压实沙	community
+packed snow	压实雪	community
+packed snow bricks	压实雪砖	community
+page # / #	第 # 页 / 共 # 页	community
+paintbrush	画笔	community
+painting table	画作台	community
+painting table was it	是画桌吗	community
+pair with rockets	与火箭配对	community
+pal	朋友	community
+palace crate	宫殿补给箱	community
+palace crate exclusive	宫殿补给箱专属	community
+palace lantern	宫殿灯笼	community
+pale armor	苍白盔甲	community
+pale axe	苍白斧	community
+pale garden	苍白花园	community
+pale grimweed	苍白幽暗草	community
+pale grimweed block	苍白幽暗草块	community
+pale helmet	苍白头盔	community
+pale oak beam	苍白橡木梁	community
+pale oak paper lantern	苍白橡木纸灯笼	community
+pale oak sled	苍白橡木雪橇	community
+pale roots	苍白之根	community
+palm beam	棕榈梁	community
+palm paper lantern	棕榈纸灯笼	community
+palm planks	棕榈木板	community
+palm sapling	棕榈树苗	community
+palm sled	棕榈雪橇	community
+pan	平底锅	community
+pancake stack	煎饼叠	community
+panda backpack	熊猫背包	community
+paper bin	纸篓	community
+paper chandelier	纸吊灯	community
+paper lamps	纸灯笼	community
+paracloud	滑翔云	community
+paradise crate	热带天堂补给箱	community
+paradise crate exclusive	热带天堂补给箱专属	community
+parlor	客厅	community
+parrot balloon	鹦鹉气球	community
+party hat	队伍帽子	community
+party time	派对时间	community
+passage	通道	community
+patch gift wrap	补丁礼品包装	community
+patpatpatpatpatpatpat	摸摸摸摸摸摸摸摸	community
+pattern collection	图案收藏	community
+pay more for what	多花钱买什么	community
+paying it	支付它	community
+payments on or off	付款开或关	community
+peaceful zone	和平区域	community
+peach redbull	蜜桃红牛	community
+peak	巅峰	community
+peak idea	绝妙点子	community
+peak update	巅峰更新	community
+peanut	花生	community
+peanut's pet shop	花生宠物店	community
+peanut's pets	花生宠物店	community
+pebble	卵石	community
+pebbles/rocks	卵石/岩石	community
+peering pale oak log	苍白橡木原木	community
+pellet drum	颗粒鼓	community
+penguin balloon	企鹅气球	community
+penguin balloons	企鹅气球	community
+penguin beanie	企鹅毛线帽	community
+penguin carrier	企鹅背篓	community
+penguin carrier tier ii	企鹅背架 II 阶	community
+penguin carrier tier iii	企鹅背架 III 阶	community
+penguin carrier tier iv	企鹅背架 IV 阶	community
+penguin carrier tier v	企鹅背架 V 级	community
+penguin farm	企鹅农场	community
+penguin feather	企鹅羽毛	community
+penguin flag	企鹅旗帜	community
+pennant	三角旗	community
+pennants	彩旗	community
+people who hunt spires	猎杀尖塔的人	community
+perfect timing	时机完美	community
+perform gestures and pick	做出动作并拾取	community
+performing jab attacks	正在施展刺拳攻击	community
+perma frost	永久冻土	community
+permafrost	永冻层	community
+personal note	个人留言	community
+personalities	个性	community
+pet bed	宠物窝	community
+pet shop	宠物商店	community
+pet stuff	宠物用品	community
+pet token	宠物代币	community
+pet tokens	宠物代币	community
+petrify	石化	community
+petrify iv	石化 IV	community
+petrify v	石化	community
+pets	宠物	community
+pets farm	宠物农场	community
+pff	噗	community
+pfft	噗	community
+pharaoh crown	法老之冠	community
+pharaoh's curse gesture	法老诅咒动作	community
+phew	呼	community
+phoenix balloon	凤凰气球	community
+photo standee	照片立牌	community
+phyg	飞猪	community
+physical rubbies	实体卢比	community
+pick a good biome	选一个好生物群系	community
+pickaxe	镐	community
+picked up from mined blocks	从挖掘的方块中获得	community
+pickle	腌黄瓜	community
+pie	派	community
+pie man	派人	community
+piercing ii	穿透 II	community
+piercing iv	穿透 IV	community
+piggish gold	猪猪金	community
+pigtails hair	双马尾发型	community
+piku lives here	piku住在这里	community
+piku postal	piku 邮政	community
+piku;s house	piku的房子	community
+pilgrim hat	朝圣者之帽	community
+pin	置顶	community
+pineapple	菠萝	community
+pineapple basket	菠萝篮	community
+pineapple seeds	菠萝种子	community
+pineness	松木感	community
+pink aubrieta	粉色南庭荠	community
+pink concrete bricks	粉红色混凝土砖块	community
+pink dolpin is cute	粉色海豚很可爱	community
+pink fungal planks	粉色菌木木板	community
+pink quilted wool	粉色绗缝羊毛	community
+pink sheep	粉红色绵羊	community
+pink terracotta shingles	粉色陶瓦瓦片	community
+piranha	食人鱼	community
+pirate	海盗	community
+pirate axe skin	海盗斧皮肤	community
+pirate chest	海盗宝箱	community
+pirate hat	海盗帽	community
+pirate hoe skin	海盗锄头皮肤	community
+pirate hook	海盗钩	community
+pirate outfit	海盗套装	community
+pirate shovel skin	海盗铲皮肤	community
+pisat ovdje elite	在这里写 ELITE	community
+pitch fork	干草叉	community
+pizza here	披萨来了	community
+place	放置	community
+place a token first	请先放置一枚代币	community
+place blocks from further	从更远处放置方块	community
+place recipe	放置配方	community
+place shattered item	将破碎的物品	community
+place your barrel	放置你的木桶	community
+plague doctor mask	瘟疫医生面具	community
+plant stuff	种植物品	community
+plant-like blocks	植物类方块	community
+planter box	种植箱	community
+planter box to grow higher	种植箱，可培育更高	community
+planter boxes	种植箱	community
+planting	种植	community
+plat and twine	铂金与麻线	community
+platforms	平台	community
+platinum	铂金	community
+platinum axe	铂金斧	community
+platinum block	铂块	community
+platinum boots	铂金靴子	community
+platinum bow	铂金弓	community
+platinum bricks	铂金砖块	community
+platinum chestplate	铂金胸甲	community
+platinum equipment	铂金装备	community
+platinum helmet	铂金头盔	community
+platinum hoe	铂金锄	community
+platinum ingot	铂金锭	community
+platinum leggings	铂金护腿	community
+platinum pickaxe	铂金镐	community
+platinum pillar	铂金柱	community
+platinum shovel	铂金锹	community
+platinum spear	铂金长矛	community
+platinum sprinkler	铂金洒水器	community
+platinum sword	铂金剑	community
+platnium bow	铂金弓	community
+play da violin	拉小提琴	community
+played similar game before	以前玩过类似的游戏	community
+player settings	玩家设置	community
+playthrough	通关流程	community
+playtime:	游戏时长：	community
+plunger	皮搋子	community
+plushie	毛绒玩偶	community
+plushies	毛绒玩偶	community
+podozhgi	请稍等	community
+point	点	community
+poiti poiskat' ih chtoli	行吧，那就去找找它们	community
+pokee	戳一戳	community
+polar	极地	community
+polish packed ice	抛光浮冰	community
+polished basalt bricks	磨制玄武岩砖块	community
+polished basalt tiles	磨制玄武岩砖	community
+polished blackstone pillar	磨制黑石柱	community
+polished blue nether bricks	磨制蓝色下界砖	community
+polished dolomite	抛光白云石	community
+polished dripstone	磨制滴水石	community
+polished graveslate	抛光墓碑板	community
+polished grimrock	磨制幽暗岩	community
+polished holystone	抛光圣石	community
+polished icestone	抛光冰石	community
+polished kyanite	抛光蓝晶石	community
+polished limestone	抛光石灰岩	community
+polished mud	抛光泥	community
+polished nether bricks	磨制下界砖	community
+polished packed ice	磨制浮冰	community
+polished prismarine	抛光海晶石	community
+polished quicksoil	抛光流沙	community
+polished red nether bricks	磨制红下界砖	community
+polished silt	抛光淤泥	community
+polished slate	抛光板岩	community
+polished soulsand	磨制灵魂沙	community
+polished strata	磨制层岩	community
+pond	池塘	community
+ponytail hair	马尾发型	community
+poor starfalls	可怜的星落	community
+poor swirls	劣质漩涡	community
+pop chorus	流行合唱	community
+popcorn bucket	爆米花桶	community
+popular realm	热门领域	community
+popular wraith	热门怨灵	community
+porous dolomite	多孔白云岩	community
+porta potty	便携厕所	community
+porto	波尔图	community
+portrait hallway	肖像走廊	community
+pose limbs, equip armor	摆姿势四肢，装备盔甲	community
+poseidon's crown	波塞冬之冠	community
+poseidon's robe	波塞冬长袍	community
+position:	位置：	community
+position: 304, 65, 201	位置：304, 65, 201	community
+position: 344, 66, 233	坐标：344, 66, 233	community
+possessed chiseled soul bricks	附魂雕纹灵魂砖	community
+pot hat	锅帽	community
+pot of coins	金币罐	community
+pot of gold	金罐	community
+pot smashing game	砸罐子游戏	community
+potato crate	马铃薯箱	community
+potion balloon	药水气球	community
+potion station	药水台	community
+potions to sell	出售的药水	community
+pots	药水	community
+potted forest fern	盆栽森林蕨	community
+potted glowshroom	盆栽发光菇	community
+potted roses	盆栽玫瑰	community
+power rune	力量符文	community
+power rune:	力量符文:	community
+power v	力量 V	community
+prank pack	恶作剧礼包	community
+preach	说教	community
+pread the madness	传播疯狂	community
+present pile	礼物堆	community
+press f# to see	按 F# 查看	community
+press f3 to see	按 F3 查看	community
+press play	按播放	community
+pressure plate	压力板上	community
+presure plate	压力板	community
+presure plate.	压力板。	community
+preview	预览	community
+previewing backpack	预览背包	community
+previous finish	上一个炫彩	community
+previous recipe	上一个配方	community
+price	价格	community
+price - #k	价格 - #k	community
+price:	价格:	community
+price: $159.99	价格: $159.99	community
+price: $21.99	价格: $21.99	community
+price: $299.99	价格: $299.99	community
+price: $44.99	价格: $44.99	community
+price: $8.99	价格: $8.99	community
+price: $84.99	价格: $84.99	community
+prices from ah	来自ah的价格	community
+prices judged	价格已判定	community
+pride	骄傲	community
+pride month excl	骄傲月专属	community
+pride scarf	彩虹围巾	community
+printing machine	打印机	community
+prioritise orange	优先选择橙色	community
+prism crystal lantern	棱镜水晶灯笼	community
+prismarine pillar	海晶石柱	community
+prismarine stuff	海晶石相关物品	community
+prismarine tiles	海晶石砖	community
+private chat	私聊	community
+private message toggle	私信开关	community
+prize room	奖品室	community
+prizes here!	奖励在这里！	community
+pro	专业	community
+pro rank	PRO 等级	community
+procrastinator	拖延者	community
+produce multiplier fertilizer	产量倍增肥料	community
+product	产品	community
+professorjolobo	乔洛博教授	community
+proficient archeologist	熟练考古学家	community
+proficient fashionista	时尚熟手	community
+proficient hero	熟练英雄	community
+profile	档案	community
+progress	进度	community
+progress:	进度:	community
+progress: 25/54	进度: 25/54	community
+progress: 9/56	进度: 9/56	community
+projectile	弹射物	community
+propel forward upon	向前推进时	community
+propel through the air when	在空中推进时	community
+props	道具	community
+props and balloons	道具与气球	community
+props and balloons using	道具和气球使用	community
+proshu	请	community
+protect your gear	保护你的装备	community
+protection #s for #k	#k 换 # 秒保护	community
+protection iii	保护 III	community
+protection iv	保护 IV	community
+protection rune	保护符文	community
+protection rune applied	保护符文已生效	community
+protection rune:	保护符文:	community
+provide the info	提供信息	community
+prvo zena doceka muza	首先，妻子迎接丈夫	community
+pst	私聊	community
+public realms	公开领域	community
+public xp farm	公共经验农场	community
+puff	噗噗	community
+puffer	河豚	community
+pumpkin beanie	南瓜毛线帽	community
+pumpkin crate	南瓜箱	community
+pumpkin patch	南瓜地	community
+pumpkin shield skin	南瓜盾牌皮肤	community
+pumpkin spirit	南瓜灵	community
+pumpkin=2	南瓜=2	community
+punch ii	击退 II	community
+punch to open catalog	左键点击打开目录	community
+punch to open catalogue	左键点击打开目录	community
+punching and re-summon	挥拳并重新召唤	community
+punk axe skin	朋克斧皮肤	community
+punk bat sword skin	朋克蝙蝠剑皮肤	community
+punk bundle exclusive	朋克礼包专属	community
+punk hat	朋克帽	community
+purchase	购买	community
+purchase or-bucks	购买 OR币	community
+purchase stack	购买一组	community
+purchased from jacko's market	购自杰克的市场	community
+purchased from jeckyl's	购自杰克尔商店	community
+purchases at ch	在ch购买	community
+pure cyan solid map	纯青色纯色地图	community
+pure despair	纯粹的绝望	community
+purple beacon enchantment library	紫色信标附魔图书馆	community
+purple concrete bricks	紫色混凝土砖块	community
+purple crystal block	紫色水晶块	community
+purple crystal bricks	紫色水晶砖块	community
+purple crystal lantern	紫色水晶灯笼	community
+purple fungal planks	紫色真菌木板	community
+purple loot pot	紫色战利品罐	community
+purple open world	紫色开放世界	community
+purple quilted wool	紫色绗缝羊毛	community
+purple terracotta shingles	紫色陶瓦瓦片	community
+purpur stuff	紫珀物品	community
+push mower	推草机	community
+put away	收起	community
+pyramid relic	金字塔遗物	community
+quad spin	四连抽	community
+quartz	石英	community
+quartz block	石英块	community
+quartz collected (#/#)	已收集石英 (#/#)	community
+quartz collected (4/4)	已收集石英 (4/4)	community
+quartz stuff	石英制品	community
+queue for your	排队等待你的	community
+quick charge iii	快速装填 III	community
+quicker in planter boxes	在种植箱中更快	community
+quicksoil brick slab	速沙砖台阶	community
+quicksoil brick stairs	速沙砖楼梯	community
+quicksoil bricks	速沙砖	community
+quilt	被子	community
+quit	退出	community
+quiver	箭袋	community
+r elise	艾莉丝	community
+r. tom	R. 汤姆	community
+raccoon hat	浣熊帽	community
+radiation in less	辐射减少	community
+radish crate	萝卜箱	community
+raid banner	突袭旗帜	community
+raid helmet	突袭头盔	community
+rainbow	彩虹	community
+rainbow aura	彩虹光环	community
+rainbow catrin cloak	彩虹猫铃斗篷	community
+rainbow cloud balloon	彩虹云气球	community
+rainbow cloud wings	彩虹云翼	community
+rainbow ear muffs	彩虹耳罩	community
+rainbow fedora finish token	彩虹软呢帽炫彩代币	community
+rainbow fish	彩虹鱼	community
+rainbow net finish token	彩虹网完成令牌	community
+rainbowfish	彩虹鱼	community
+raining or through the water	下雨时或穿过水中	community
+raised steampunk goggles	蒸汽朋克护目镜	community
+ramps at high speeds	高速坡道	community
+random	随机	community
+random bad	随机不良	community
+random energy	随机能量	community
+random finish	随机炫彩	community
+random one	随机一个	community
+random teleport	随机传送	community
+range: high	范围：高	community
+range: low	范围：低	community
+rank	等级	community
+rank up to unlock	升级以解锁	community
+rank.	等级.	community
+ranks	会员等级	community
+ranks as a bonus reward.	等级作为额外奖励。	community
+ranks, cosmetics and more	等级、外观饰品及更多内容	community
+rare items need to apply	稀有物品需申请	community
+rare mobs	稀有生物	community
+rare nets	稀有网	community
+rare relic, furniture, lots of money, cosmetics, potential for a finish	稀有遗物、家具、大量金钱、外观、炫彩潜力	community
+rare/leg key	稀有/传说钥匙	community
+rares	稀有物品	community
+rascal	淘气鬼	community
+rate was horrible	评分太差了	community
+raven hover	渡鸦悬浮	community
+ravin's house	ravin的房子	community
+ravin's side yard	Ravin的侧院	community
+raw copper collected (#/#)	已采集粗铜（#/#）	community
+raw copper collected (5/5)	已采集粗铜（5/5）	community
+raw gold collected (#/#)	已采集粗金（#/#）	community
+raw gold collected (3/3)	已采集粗金（3/3）	community
+raw meats	生肉	community
+raw turkey	生火鸡	community
+ray hoarder	光线囤积者	community
+ray oil	光线油	community
+ray's face reveal	ray 露脸	community
+ray, for storm	ray，用于 Storm	community
+reach #m	达到 #m	community
+reach your yearly anniversary	达到你的年度周年纪念	community
+read these gohan	读读这些悟饭	community
+reading lectern	阅读讲台	community
+ready to harvest	可收获	community
+ready to roll (#-#)	准备就绪（#-#）	community
+ready to roll (0-249)	准备就绪（0-249）	community
+realm	领域	community
+realm access	领域访问权限	community
+realm banned!	领域封禁！	community
+realm chat toggle	领域聊天开关	community
+realm forever.	领域永恒。	community
+realm invitation toggle	领域邀请开关	community
+realm just yet	领域暂时还不行	community
+realm menu	领域菜单	community
+realm of the month	本月最佳领域	community
+realm settings	领域设置	community
+realm stuff	领域物品	community
+realm tp	领域传送	community
+realm visitor	领域访客	community
+realms	领域	community
+reaper scythe	死神镰刀	community
+reaper sucks	死神真垃圾	community
+recently sold	最近售出	community
+recipes: anvil	配方：铁砧	community
+recipes: gravitite sword	配方：重力矿剑	community
+recipes: gray dye (#/#)	配方：灰色染料（#/#）	community
+recipes: gray dye (1/2)	配方：灰色染料（1/2）	community
+recipes: legendary pickaxe	配方：传说镐	community
+recipes: legendary sword	配方：传说之剑	community
+recipes: painting table	配方：画作台	community
+recipes: shadow sword	配方：暗影剑	community
+recipes: spirit sword	配方：灵魂剑	community
+recreation. -s	努力。——S	community
+red concrete bricks	红色混凝土红砖块	community
+red crystal	红色水晶	community
+red crystal block	红水晶块	community
+red crystal bricks	红色水晶红砖块	community
+red crystal lantern	红色水晶灯笼	community
+red envelope	红包	community
+red fungal planks	红色真菌木板	community
+red man	红人	community
+red nether	红色下界	community
+red nether brick pillar	红色下界砖柱	community
+red open world	红色开放世界	community
+red quilted wool	红色绗缝羊毛	community
+red sand stone	红沙石头	community
+red seedling	红色幼苗	community
+red stone	红色石头	community
+red stone tools	红石工具	community
+red terracotta shingles	红陶瓦	community
+red toadstool cloak	红色毒蕈斗篷	community
+red toadstool hat	红色毒蕈帽	community
+redeem	兑换	community
+redeem rewards	兑换奖励	community
+redeem this cosmetic at	前往此处兑换该外观：	community
+redeem this finish at	前往此处兑换该炫彩：	community
+redeem this gesture at	前往此处兑换该动作：	community
+redeem tokens	兑换代币	community
+redeem tokens for cosmetics	兑换代币获取外观	community
+redstone	红石	community
+redstone collected (#/#)	红石收集完成（#/#）	community
+redstone collected (7/7)	红石收集完成（7/7）	community
+reduces damage taken	受到的伤害降低	community
+reduces damage taken from	减少来自以下来源的伤害：	community
+reduces hunger consumption	降低饥饿消耗	community
+reduces time needed to	减少所需时间：	community
+reduces wait time between	减少等待时间，间隔为	community
+reef	珊瑚礁	community
+references the blockstate	引用了方块状态	community
+refill	加满	community
+refresh	刷新	community
+regicide	弑君	community
+region	区域	community
+regions:	区域：	community
+reimzon	雷姆宗	community
+reindeer antlers	驯鹿鹿角	community
+relic	遗物	community
+relic armor	遗物盔甲	community
+relic armors	遗物盔甲	community
+relic armors and gravitite	遗物盔甲与重力矿	community
+relic upgrade	遗物升级	community
+reload crossbow arrows	装填弩箭	community
+reminder:	提示：	community
+remove and collect item	下架并取回物品	community
+remove quantity	移除数量	community
+removed it -mayo	已移除 -mayo	community
+ren lei	人类	community
+rename outfit	重命名套装	community
+repairing armor and held items	修复盔甲和手持物品	community
+replica mayor hat	复刻市长帽	community
+repulsors & more	斥力器及更多	community
+reputation t-t	声望 T-T	community
+request	请求	community
+requests on or off	请求开启或关闭	community
+required	所需	community
+requires elite	需要 ELITE	community
+requires {{0}}	需要 {{0}}	community
+requires {{0}} or higher	需要 {{0}} 或更高等级	community
+res and strenght	抗性与力量	community
+reset aether	重置天境	community
+reset your overworld	重置你的主世界	community
+resident	居民	community
+resin block	树脂块	community
+resin pillar	树脂柱	community
+resource world	资源世界	community
+resources!	资源！	community
+respiration ii	水下呼吸 II	community
+respiration iii	水下呼吸 III	community
+rest wall, goat	休息墙，山羊	community
+restore into artifacts	复原为文物	community
+restore shattered tools	修复破碎的工具	community
+restricted to a limited time event	仅限于限时活动	community
+resurrect gesture	复活动作	community
+resurrects	复活	community
+retreat	撤退	community
+retreat iii	撤退 III	community
+retro bit	复古比特	community
+retro bit beanie	复古 0R-Bit 毛线帽	community
+retro bit beanie (tamagotchi)	复古比特便帽（电子宠物）	community
+retro bit pack	复古比特包	community
+retro bit pack (tamagotchi)	复古比特包（电子宠物）	community
+retro jukebox	复古唱片机	community
+returns trident back	将三叉戟返还	community
+reverts to previous book	恢复到上一本书	community
+revive an oxidized copper golem	复活一个氧化铜傀儡	community
+revolving door	旋转门	community
+rewards # items	奖励 # 个物品	community
+rewards 3 items	奖励 3 个物品	community
+rewards earned:	已获得奖励：	community
+rewards:	奖励：	community
+rick	瑞克	community
+rid of the books.	把那些书处理掉。	community
+ride	骑乘	community
+right click it	右键点击它	community
+right on time	来得正好	community
+right treatment	正确治疗	community
+right-click furniture to paint it	右键点击家具进行涂色	community
+right-click to cancel friend invite	右键取消好友邀请	community
+right-click to cycle	右键循环切换	community
+right-click to delete	右键删除	community
+right-click to pin realm	右键点击以固定领域	community
+right-click to preview	右键预览	community
+right-click to show uses	右键点击以显示用途	community
+right-click to target the nearest	右键点击以锁定最近的	community
+right-click to view all worlds	右键点击查看所有世界	community
+right-click to view locked by	右键查看解锁条件	community
+right-click: paste a note	右键：粘贴音符	community
+riptide ii	激流 II	community
+riptide iii	激流 III	community
+road to riches	致富之路	community
+robbed in brawd daylight	光天化日之下被抢	community
+robodroid	机器人德洛伊德	community
+robodroid (hologram)	机器人德洛伊德（全息影像）	community
+robodroid (idling)	机器人（待机中）	community
+robot commander arms	机器人指挥官手臂	community
+robot commander helmet	机器人指挥官头盔	community
+robotpantaloons	机器人裤	community
+robots	机器人	community
+rock	岩石	community
+rocket boots	火箭靴	community
+rocket emporium!	火箭商店！	community
+rocket materials	火箭材料	community
+rocket rider gesture	火箭骑手动作	community
+rocket shop	火箭商店	community
+rockets, sandal	火箭，凉鞋	community
+rocketship	火箭飞船	community
+rofamo's bone	rofamo的骨头	community
+role	角色	community
+role:	角色：	community
+roles	角色	community
+roll three new book	随机生成三本新书	community
+rolled galaxy tuba	滚动的星系大号	community
+room	房间	community
+room down here	这里的房间	community
+rope	绳索	community
+rose gold axe skin	玫瑰金斧皮肤	community
+rose gold sword skin	玫瑰金剑皮肤	community
+rose staff	玫瑰法杖	community
+rose trellis	玫瑰藤架	community
+rose wings	玫瑰之翼	community
+rose wings:	玫瑰之翼：	community
+rot buys orbucks	ROTM 购买 OR币	community
+rot/string/web	腐烂/线/蛛网	community
+rotating visitors	轮换访客	community
+rotm	本月最佳领域	community
+rotten flesh collected (#/#)	已收集腐肉（#/#）	community
+rotten flesh collected (7/7)	已收集腐肉（7/7）	community
+round 2	第 2 回合	community
+route4	路线4	community
+royal banner	皇家旗帜	community
+royal crown	皇家王冠	community
+royal curtain	皇家窗帘	community
+royal throne	皇家王座	community
+rubber balloon	橡胶气球	community
+rubber duckie hat	橡皮鸭帽	community
+rubies	红宝石	community
+rubies is monies	红宝石就是钱	community
+rubies:	红宝石：	community
+rubies: 15,508	红宝石：15,508	community
+rubies: 24,307	红宝石：24,307	community
+ruby	红宝石	community
+ruby block	红宝石块	community
+ruby bricks	红宝石砖块	community
+ruby deposit	红宝石矿藏	community
+ruby exchange	红宝石兑换	community
+ruby payment toggle	红宝石支付开关	community
+ruby pillar	红宝石柱	community
+rude indeed	确实很无礼	community
+rudolph the red-nosed reindeer	红鼻子驯鹿鲁道夫	community
+rue star	芸香星	community
+ruh roh raggy	糟糕了，拉吉	community
+rules	规则	community
+run	跑	community
+runes/souls	符文/灵魂	community
+runic statue	符文雕像	community
+rusted minecart	生锈的矿车	community
+rustic crate	乡村补给箱	community
+rustic waterwheel	乡村水车	community
+rustic windmill	乡村风车	community
+rustin peece	锈蚀碎片	community
+rusty	锈蚀	community
+rusty's hat	锈蚀之帽	community
+s is scout	S 是侦察兵	community
+saber spin	军刀旋转	community
+sadly	很遗憾	community
+safari hat	狩猎帽	community
+sage of wraiths	怨灵贤者	community
+said	说	community
+saint fonto in armour	圣丰托铠甲	community
+saint moalas	圣莫阿拉斯	community
+sakura breeze	樱花微风	community
+sakura sakura	樱花 樱花	community
+saloon bench	酒馆长椅	community
+saloon chair	酒馆椅	community
+saloon lantern	酒馆灯笼	community
+saloon sign	酒馆招牌	community
+saloon table	酒馆桌	community
+salty	咸味	community
+salvage	打捞	community
+salvaging table	回收台	community
+samo	仅	community
+samuel berg - 5	塞缪尔·伯格 - 5	community
+samurai gauntlet	武士护手	community
+samurai helmet	武士头盔	community
+samurai outfit	武士套装	community
+samurai swords	武士刀	community
+sandstone stuff	砂岩制品	community
+sandy limestone bricks	沙质石灰岩砖	community
+santa arthur	圣诞老人亚瑟	community
+santa hat	圣诞帽	community
+sao;s pc died	sao的电脑坏了	community
+sapling	树苗	community
+saplings	树苗	community
+sasvim slucajno	纯属偶然	community
+satori maiden	悟道少女	community
+sauce	酱料	community
+sauce ofcourse	当然是酱汁	community
+saucegirl	酱汁女孩	community
+savagewyrm	野蛮巨龙	community
+savanna	热带草原	community
+save and switch between	保存并在多个之间切换	community
+save to slot	保存至槽位	community
+saxophone	萨克斯风	community
+say cheese	说茄子	community
+scaffolding archway	脚手架拱门	community
+scaffolding beam	脚手架梁	community
+scarab wings	圣甲虫之翼	community
+scarecrow hat	稻草人之帽	community
+scartissue-red hot chilli pepper	疤痕红辣椒	community
+scary cause of dark	黑暗带来的惊悚感	community
+scavenger hunt	寻宝活动	community
+scientistmonique	科学家monique	community
+scoria caves	熔渣洞穴	community
+scott joplin	斯科特·乔普林	community
+scouts' campsite	侦察兵营地	community
+screenshot	截图	community
+screw coords holy	坐标真是见鬼了	community
+scroll down	向下滚动	community
+scroll up	向上滚动	community
+sculpture	雕塑	community
+scythe for orbucks	用 OR币购买的长柄镰刀	community
+scythe spin	镰刃回旋	community
+sea	海洋	community
+sea grass	海草	community
+sea leviathan balloon	海洋利维坦气球	community
+sea shell	海贝壳	community
+search capture net	搜索捕捉网	community
+seaside	海滨	community
+seasonal	季节限定	community
+seasonal and regular crates	季节补给箱与常规补给箱	community
+seasonal first	赛季首胜	community
+seba help	seba 帮助	community
+sec	秒	community
+sec dashey	秒	community
+second	第二	community
+seconds	秒	community
+secret	秘密	community
+secretary	秘书	community
+secrets	秘密	community
+seed on a stick	串在棍上的种子	community
+seedling	幼苗	community
+seeds	种子	community
+seeds:	种子：	community
+seems to play normaly	似乎运行正常	community
+select	选择	community
+select a friend to send	选择一位好友发送	community
+select back swag	选择背饰	community
+select balloon	选择气球	community
+select items to withdraw	选择要取出的物品	community
+select quantity	选择数量	community
+select shade	选择色调	community
+sell	出售	community
+sell it for #k	以 # 万出售	community
+sell price:	售价:	community
+sell price: 10	售价: 10	community
+sell price: 4	售价: 4	community
+sell price: 6	售价: 6	community
+sell price: 8	售价: 8	community
+sell price: 80	售价: 80	community
+seller:	卖家:	community
+sells for:	售价：	community
+sells for: #	售价：#	community
+sells for: 132	售价：132	community
+sells for: 150	售价：150	community
+sells for: 16	售价：16	community
+sells for: 21	售价：21	community
+sells for: 228	售价：228	community
+sells for: 230	售价：230	community
+sells for: 256	售价：256	community
+sells for: 366	售价：366	community
+sells for: 384	售价：384	community
+sells for: 54	售价：54	community
+sells for: 550	售价：550	community
+sells for: 640	售价：640	community
+sensor	传感器	community
+series first	系列首发	community
+server	服务器	community
+server guides	服务器指南	community
+server side mods	服务端模组	community
+service	服务	community
+set bed	设窝	community
+set chat advertisements	设置聊天广告	community
+set chat mention	设置聊天提及	community
+set off shriekers	触发尖啸体	community
+set profile discord link	设置个人资料 Discord 链接	community
+set receiving private	设置接收私信	community
+set receiving ruby	设置接收红宝石	community
+set receiving teleport	设置传送点接收	community
+set slot drop	设置槽位掉落	community
+set status	设置状态	community
+set visitor access to your	将访客访问权限设置为你的	community
+set without balloon	无气球套装	community
+set your own balloon lead	设置你自己的气球牵引绳	community
+set your realm chat	设置你的领域聊天	community
+set your status	设置你的状态	community
+sets targets on fire	使目标着火	community
+settings menu	设置菜单	community
+severely.	严重。	community
+sha	沙	community
+sha esho prikol budet	沙 埃绍 普里科尔 布杰特	community
+shadow boots	暗影靴子	community
+shadow chestplate	暗影胸甲	community
+shadow cloak	暗影披风	community
+shadow helmet	暗影头盔	community
+shadow leggings	暗影护腿	community
+shadows for # seconds	获得 # 秒暗影效果	community
+shadows for 5 seconds	获得 5 秒暗影效果	community
+shako hat	沙科帽	community
+shamrock balloon	三叶草气球	community
+shamrock crate	三叶草补给箱	community
+shamrock crate exclusive	三叶草补给箱专属	community
+shamrock hat	三叶草帽	community
+shamrock umbrella	三叶草雨伞	community
+shanghai	上海	community
+share the chaos	分享混乱	community
+shared	共享	community
+shared where	共享位置	community
+shark	鲨鱼	community
+shark balloon	鲨鱼气球	community
+shark hat	鲨鱼帽	community
+shark headpiece	鲨鱼头饰	community
+shark tail	鲨鱼尾	community
+shark tooth harpoon	鲨鱼牙鱼叉	community
+sharpness v	锋利 V	community
+shattered legendary pickaxe	破碎传说镐	community
+shatteredshield	破碎之盾	community
+shattershore beach	碎岸海滩	community
+sheepuff	蓬蓬羊	community
+sheepuff plushie	蓬蓬羊毛绒玩偶	community
+sheet	乐谱	community
+sheet is finished.	乐谱已完成。	community
+shelf fungus	架生菌	community
+shelf to da stairs	架子到楼梯	community
+shell sword skin	贝壳剑皮肤	community
+shelves or something	架子之类的	community
+shenanigins	恶作剧	community
+shh ultim	嘘，终极	community
+shibetsu(p#)	标津(p#)	community
+shibetsu(p1)	标津(p1)	community
+shield cross	盾牌十字纹	community
+shift	潜行	community
+shift-click to buy stack	按住 Shift 点击购买整组	community
+shift-click to move as many as possible	按住 Shift 点击以尽可能多地移动	community
+shift-click to sell all	按住 Shift 点击可全部出售	community
+shift-click to unfriend	Shift点击取消好友	community
+shift-click to withdraw	Shift 点击取出	community
+shingles	木瓦	community
+shiny and sharp	闪亮锋利	community
+shmigot	什米戈特	community
+shock dart	电击飞镖	community
+shoes!	鞋子！	community
+shoji block	障子方块	community
+shoji lamp	障子灯	community
+shoji room divider	障子屏风	community
+shoot	射击	community
+shoot an unlimited amount	射击无限量	community
+shoot three crossbow arrows	射出三支弩箭	community
+shop	商店	community
+shop ads	商店广告	community
+shop beneath	下方商店	community
+shopowner:	店主：	community
+shopping district	购物区	community
+shops + exp farm	商店 + 经验农场	community
+shoreline	海岸线	community
+shoreline, tropical	海岸线，热带	community
+short	短	community
+short & sweet	短小精悍	community
+should holckster	应该 holckster	community
+shouts toggle	喊话开关	community
+show items	显示物品	community
+shrieker	尖啸体	community
+shriekers off	尖啸体关闭	community
+shrink view	缩小视野	community
+shroomlight>	菌光体>	community
+si	是	community
+siema	你好	community
+sign music sheet	签名乐谱	community
+signed music sheet	签名乐谱	community
+signs been here	告示牌曾在此	community
+signs in the realm	领域内的告示牌	community
+silence. introspection.	寂静。内省。	community
+silenced skull helmet	静默骷髅头盔	community
+silly	搞怪	community
+sillyokner	傻乐	community
+silt	淤泥	community
+silt bricks	淤泥砖	community
+silt stuff	淤泥材料	community
+sing	唱歌	community
+sing-along. put	跟着唱。放	community
+siphon	虹吸	community
+six	六	community
+size:	尺寸：	community
+sketchi first dibs	sketchi 优先挑选	community
+sketchy guide	可疑指南	community
+sketchy paintings	可疑的画作	community
+ski	滑雪	community
+ski goggles	滑雪护目镜	community
+ski hat	滑雪帽	community
+skid's ruby	skid的红宝石	community
+skidsrus	滑板专卖店	community
+skiis	滑雪板	community
+skin	皮肤	community
+skin token	皮肤代币	community
+skin tokens	皮肤代币	community
+skulk	潜声	community
+skull and roses	骷髅与玫瑰	community
+skull helmet	骷髅头盔	community
+sky/mountains	天空/山脉	community
+skyak	天境牦牛	community
+skyline reverie	天际遐想	community
+skyroot beam	天境木梁	community
+skyroot door	天根木门	community
+skyroot paper lantern	天境纸灯笼	community
+skyroot planks	天根木板	community
+skyroot slab	天境根木台阶	community
+skyroot sled	天根雪橇	community
+skyroot stairs	天根木楼梯	community
+skyroot trapdoor	天境木活板门	community
+sladkih snov	甜梦	community
+slate	板岩	community
+slate bricks	板岩砖	community
+slate pillar	板岩柱	community
+slatted wooden crate	板条木箱	community
+slay your first monster	击杀你的第一只怪物	community
+sled	雪橇	community
+sled materials	雪橇材料	community
+sleds #	雪橇 #	community
+sleds 1	雪橇 1	community
+sleigh!	雪橇！	community
+sleighing	乘雪橇	community
+slime/end pearl	史莱姆/末影珍珠	community
+slot lock toggle	槽位锁定开关	community
+slot machine	老虎机	community
+slot rune	槽位符文	community
+slots	槽位	community
+small bag o' soil	小袋泥土	community
+small book row	小型书架	community
+small curtain	小窗帘	community
+small easter egg	小型复活节彩蛋	community
+small flower streamers	小花彩带	community
+small lilypads	小型睡莲	community
+small little garage shops	小巧的车库小店	community
+small log stack	小原木堆	community
+small lunar lantern	小型新春灯笼	community
+small lunar streamers	小号新春彩带	community
+small origin banner	小型起源旗帜	community
+small papel picado streamer	小型剪纸彩旗串	community
+small paper pile	小纸堆	community
+small present	小礼物	community
+small wooden table	小型木桌	community
+smart	智能	community
+smart race	智能竞速	community
+smartercob	更智能的补给箱	community
+smash	猛击	community
+smash it	砸碎它	community
+smelted from mined blocks	由开采的方块熔炼而成	community
+smikle	斯米克尔	community
+smile neon sign	微笑霓虹灯牌	community
+smithing	锻造	community
+smoked eel	烟熏鳗鱼	community
+smol	小小	community
+smooth	平滑	community
+smooth ashen sandstone	平滑灰烬砂岩	community
+smooth dolomite	光滑白云岩	community
+snail	蜗牛	community
+snail eyes	蜗牛眼	community
+snail farm.	蜗牛农场。	community
+snail shell	蜗牛壳	community
+snail shell(s) collected (#/#)	已收集蜗牛壳（#/#）	community
+snail shell(s) collected (2/2)	已收集蜗牛壳（2/2）	community
+snail/smallf/fish	蜗牛/小鱼/鱼	community
+snake armor	蛇形护甲	community
+snake armor armorless	蛇形盔甲 无甲	community
+snake armor default	蛇形盔甲默认	community
+snake balloon	蛇形气球	community
+snake gesture	蛇形动作	community
+snake helmet	蛇形头盔	community
+snake helmet armorless	蛇形头盔 无护甲	community
+snake helmet default	蛇形头盔默认	community
+snapback	棒球帽	community
+snapback (back)	棒球帽（背饰）	community
+snapback (front)	棒球帽（正面）	community
+snapback (side)	侧扣棒球帽（侧戴）	community
+snare	陷阱	community
+sneak	潜行	community
+sneak to exit the wardrobe	按 Shift 退出衣橱	community
+sneak to leave the wardrobe	按 Shift 退出衣橱	community
+sniffer bus	嗅探巴士	community
+sniffer haching	嗅探兽孵化	community
+sniffer/horse	嗅探兽/马	community
+snip	剪取	community
+snorkel mask	潜水镜	community
+snow bricks	雪砖块	community
+snow globe	雪地球	community
+snow man	雪人	community
+snow mobile gesture	雪地摩托动作	community
+snowball pile	雪球堆	community
+snowman helmet	雪人头盔	community
+snowman ornament	雪人挂饰	community
+snowman suit	雪人套装	community
+snowy peak	雪峰	community
+soap	肥皂	community
+soapynebula	肥皂星云	community
+social	社交	community
+soil	土壤	community
+soil downstairs	楼下土壤	community
+soil is consumed when the	当作物开始生长时会消耗	community
+soil-like blocks	类土壤方块	community
+soil:	土壤：	community
+soiled	脏污	community
+solar panel	太阳能板	community
+solar staff	太阳法杖	community
+solar system model	太阳系模型	community
+sold to kiomi	已售给kiomi	community
+solo aye	单人模式	community
+some changes	一些改动	community
+some pickles on.	一些腌黄瓜。	community
+somehow	不知怎么地	community
+something	某物	community
+something something fork	某些东西，某些叉子	community
+sometimes	有时	community
+soneji wdym	soneji 你什么意思	community
+song	歌曲	community
+song birbz	歌鸟	community
+song book :o	歌本 :O	community
+songbird	鸣鸟	community
+songbook	歌本	community
+soo	所以	community
+soon	即将推出	community
+sorryy	抱歉	community
+sort:	排序：	community
+sorta	有点	community
+sory	抱歉	community
+soul bottle	灵魂瓶	community
+soul brick stuff	灵魂砖块材料	community
+soul bricks	灵魂砖块	community
+soul collector	灵魂收集者	community
+soul collector iii	灵魂收集者 III	community
+soul of blaze	烈焰之魂	community
+soul of blitz	闪击之魂	community
+soul of cave spider	灵魂 of 洞穴蜘蛛	community
+soul of zombie	僵尸之魂	community
+soul sand road	灵魂沙之路	community
+soul scythe	灵魂镰刀	community
+soul scythe tier ii	灵魂镰刀 II 阶	community
+soul scythe tier iii	灵魂镰刀 III 阶	community
+soul scythe tier iv	灵魂镰刀 IV 阶	community
+soul scythe tier v	灵魂镰刀 V 阶	community
+soul soil collected (#/#)	灵魂土已收集（#/#）	community
+soul soil collected (10/10)	灵魂土已收集（10/10）	community
+soul speed ii	灵魂疾行 II	community
+soulcreeper	灵魂苦力怕	community
+sound like	听起来像	community
+sounds good	听起来不错	community
+sounds good though	听起来不错	community
+sounds nice, sounds nice	听起来不错，听起来不错	community
+sounds on or off	音效开或关	community
+soup pot	汤锅	community
+soups	汤	community
+sovereign treasure	君主宝藏	community
+sowing	播种	community
+sowing ii	播种 II	community
+sowing iii	播种 III	community
+soy es muy inteligente	我非常聪明	community
+space	空间	community
+space buggy	太空越野车	community
+space crate	太空补给箱	community
+space crate exclusive	太空补给箱专属	community
+space junker bundle exclusive	太空拾荒者礼包专属	community
+space junker drone	太空拾荒无人机	community
+space junker helmet	太空拾荒者头盔	community
+spaceru and spacera	太空露与太空拉	community
+spartan helmet	斯巴达头盔	community
+spartan robe	斯巴达长袍	community
+spasibo	谢谢	community
+spawn	出生点	community
+spawn camping	出生点蹲守	community
+spawn shop	出生点商店	community
+spawn token	生成代币	community
+spawn tokens	生成代币	community
+spawn what more often	更频繁地生成什么	community
+spawner	刷怪笼	community
+spawner fragment	刷怪笼碎片	community
+spawnpoint	重生点	community
+speak with the origin isles	与起源群岛对话	community
+speakeasy please	请讲	community
+speaker	扬声器	community
+spears	长矛	community
+special reading lectern	特殊阅读台	community
+spectacular	壮观	community
+spectertide	旁观潮汐	community
+speed-grow fertilizer	速生肥料	community
+spell book	法术书	community
+spellcasting gesture	施法动作	community
+spend	花费	community
+spend more than	花费超过	community
+spider dance intro	蜘蛛之舞前奏	community
+spider legs	蜘蛛腿	community
+spider, blitz,blaze	蜘蛛、闪电战、烈焰人	community
+spike trap	尖刺陷阱	community
+spiked hair	尖刺发型	community
+spinkto city poster	斯宾克托城市海报	community
+spire	尖塔	community
+spires	尖塔	community
+spires also drop crates	尖塔也会掉落补给箱	community
+spires is lottery simulator	尖塔是抽奖模拟器	community
+spirit axe	灵魂斧	community
+spirit boots	灵魂靴	community
+spirit bow	灵魂弓	community
+spirit chestplate	灵魂胸甲	community
+spirit dragons	灵魂龙	community
+spirit helmet	灵魂头盔	community
+spirit hoe	灵魂锄	community
+spirit leggings	灵魂护腿	community
+spirit pickaxe	灵魂镐	community
+spirit shovel	灵魂铲	community
+spirit sword	灵魂剑	community
+spirits	灵魂	community
+spiritual sand	灵沙	community
+splash	水花	community
+splash potions	喷溅药水	community
+splendor sun	光辉之日	community
+splintered wood	碎裂木	community
+split tips	拆分提示	community
+spooky	幽灵	community
+spooky axe skin	惊悚斧皮肤	community
+spooky bow skin	惊悚弓皮肤	community
+spooky crate	惊悚补给箱	community
+spooky crate exclusive	惊悚补给箱专属	community
+spooky serum	惊悚血清	community
+spooky shovel skin	幽灵铲子皮肤	community
+spooky spider plushie	惊悚蜘蛛毛绒玩偶	community
+spooky sword skin	幽灵剑皮肤	community
+spoonful.	一勺。	community
+spor/glow/sweet	孢子/发光/甜	community
+spore medic mask	孢子医师面具	community
+sporeling	孢子灵	community
+spork	叉勺	community
+spot light	聚光灯	community
+spring	春天	community
+spring crate key	春季补给箱钥匙	community
+spring decor	春季装饰	community
+spring exclusive	春季限定	community
+spring pig plushie	春季小猪毛绒玩具	community
+spring serum	春日精华液	community
+spring swing	春日秋千	community
+spring yard sign	春季庭院标牌	community
+sprinkler dance gesture	洒水舞动作	community
+sprite'om	精灵'om	community
+sproutling	幼苗	community
+spruce	云杉	community
+spruce beam	云杉木梁	community
+spruce leaves collected (#/#)	云杉树叶已收集（#/#）	community
+spruce leaves collected (8/8)	云杉树叶已收集（8/8）	community
+spruce paper lantern	云杉纸灯笼	community
+spruce sled	云杉雪橇	community
+sprul/junl/soul	sprul/junl/灵魂	community
+square	正方形	community
+squib bistro	哑炮小酒馆	community
+squid anatomy	鱿鱼解剖	community
+st patrick's day	圣帕特里克节	community
+staff	法杖	community
+staff only	仅限工作人员	community
+staffs	法杖	community
+stage event exclusive	阶段活动专属	community
+stage light	舞台灯光	community
+stain	污渍	community
+stairs. which will it	楼梯。会是哪个呢	community
+stalk bundle	茎秆捆	community
+stalls or something	摊位之类的	community
+stand in your way	挡路之人	community
+stand next to a pet bed to make it this pet's bed	站在宠物窝旁即可将其设为这只宠物的窝	community
+stand on it	站在上面	community
+standing mirror	落地镜	community
+star	星	community
+star neon sign	星芒霓虹灯牌	community
+star of mayocraft	五月星	community
+star quality crops.	星级品质的作物。	community
+starlight isles	星光群岛	community
+starlitstelle	星辉stelle	community
+starry blanket cloak	星夜毯披风	community
+start game	开始游戏	community
+start of an adventure	冒险的开始	community
+starter kit	新手礼包	community
+state:	状态：	community
+statue	雕像	community
+status:	状态：	community
+stay here	留在这里	community
+staying	正在停留	community
+stealing demi's cookies	偷走黛米的饼干	community
+steampunk airship	蒸汽朋克飞艇	community
+steampunk hat	蒸汽朋克之帽	community
+steampunk sailor	蒸汽朋克水手	community
+steampunk sailor bundle	蒸汽朋克水手套装	community
+steampunk top hat	蒸汽朋克高顶礼帽	community
+steampunk wings	蒸汽朋克之翼	community
+stellar hat	星辉之帽	community
+steve's pictures	Steve的图片	community
+stick bundle	木棍礼包	community
+sticks and string	木棍与线	community
+sticky dynamite	黏性炸药	community
+stil cool	还是很酷	community
+stock #	库存 #	community
+stock 1	库存 1	community
+stock: #	库存：#	community
+stock: 15	库存：15	community
+stock: 3	库存：3	community
+stock: 6	库存：6	community
+stock: 7	库存：7	community
+stocks:	股票：	community
+stoi tut	站住	community
+stone age	石器时代	community
+stone garden lamp	石制花园灯	community
+stone mosaic	石质马赛克	community
+stone pillar	石柱	community
+stone-like blocks	类石方块	community
+stones	石头	community
+stool	凳子	community
+stop	停止	community
+stop breakdancing and move	别跳霹雳舞了，快动起来	community
+stop the ragebait	别再无脑引战了	community
+storage	存储	community
+storage chests	储物箱	community
+storage/books	存储/书籍	community
+store	商店	community
+store furniture	家具商店	community
+store opens	商店开门了	community
+storm tropper ah aim	风暴兵啊瞄准	community
+storyteller	说书人	community
+strange	奇异	community
+strata	层岩	community
+strata bricks	层岩砖	community
+strata golem	层岩傀儡	community
+strata pillar	层岩柱	community
+strategies	策略	community
+strategy	策略	community
+straw hat	草帽	community
+strawberry	草莓	community
+stray, wither skel	流浪者，凋灵骷髅	community
+straysketch bar	流浪素描酒吧	community
+streak highscore:	最高连签纪录：	community
+streak highscore: 11	连胜最高分：11	community
+streaks	连签	community
+street05	街道05	community
+striking the ground	敲击地面	community
+striped gift wrap	条纹礼品包装纸	community
+stripped bayou log	去皮河口原木	community
+structure to activate it	激活它的结构	community
+structures	结构	community
+stuff	物品	community
+stuff in chests	箱子里的物品	community
+stuff v^	物品 v^	community
+stuffs	物品	community
+stuffv^	物品v^	community
+stumble through.	跌跌撞撞地走过。	community
+stupid pink virus	愚蠢的粉色病毒	community
+subtract	减去	community
+subway	地铁	community
+successfully listed your item on the auction house!	成功将你的物品上架到拍卖行！	community
+such a bop	太带感了	community
+such as bucketed fish	例如桶装鱼	community
+sucks	太逊了	community
+sugar cane bundle	甘蔗礼包	community
+sugar skull balloon	糖骷髅气球	community
+sugar skull mask	糖骷髅面具	community
+sugar, ghast tear	糖, 恶魂之泪	community
+suit case	手提箱	community
+summer	夏日	community
+summer chicken plushie	夏日小鸡毛绒玩偶	community
+summer crate key	夏日补给箱钥匙	community
+summer dolphin plushie	夏日海豚毛绒玩偶	community
+summer excl	夏日专属	community
+summer exclusive	夏日限定	community
+summer serum	夏日精华液	community
+summer squid plushie	夏日鱿鱼毛绒玩偶	community
+summon a friendly imp	召唤一只友好的小恶魔	community
+summon floating ice chunks	召唤浮冰碎块	community
+summons a lightning bolt	召唤闪电	community
+sun hat	遮阳帽	community
+sun spell	日辉法术	community
+sun's grace	日曜恩典	community
+sun's grace mace	日曜恩典重锤	community
+sunbathe	日光浴	community
+sunbound robe	日辉长袍	community
+sunbound robe (default)	日辉长袍（默认）	community
+sunbound robe (padless)	日辉长袍（无垫肩）	community
+sunbound serpent balloon	日辉蛇气球	community
+sunflower umbrella	向日葵伞	community
+sunshroom	阳光菇	community
+super	超级	community
+super small house	超小房屋	community
+super useful	非常实用	community
+superbitesk	超级咬合	community
+suppliers:	供应商：	community
+support the server and get	支持服务器并获得	community
+surf	冲浪	community
+surfboard	冲浪板	community
+surround with a prismarine ring	用海晶石环包围	community
+suspicion.	怀疑。	community
+suspicious gravel or sand	可疑的沙砾 or 沙子	community
+swamp hut	沼泽小屋	community
+sweeping	横扫	community
+sweeping edge iii	横扫之刃 III	community
+sweet	甜心	community
+sweet berrie(s) collected (#/#)	甜浆果收集进度（#/#）	community
+sweet berrie(s) collected (6/6)	甜浆果收集进度（6/6）	community
+sweet dreams	甜蜜梦境	community
+swet	史维特	community
+swetball	史维特球	community
+swift ceramic	迅捷陶瓷	community
+swift sneak ii	迅捷潜行 II	community
+swift sneak iii	迅捷潜行 III	community
+swimbee	泳蜂	community
+swinish spear skin	野猪长矛皮肤	community
+switch forward!	切换前进！	community
+swords	剑	community
+tab	Tab 键	community
+tab to mute it.	标签页即可将其静音。	community
+tabby	虎斑猫	community
+tabby cat	虎斑猫	community
+tadpoles/frogs	蝌蚪/青蛙	community
+tag your item	标记你的物品	community
+tainted nether bricks	腐化下界砖块	community
+tak da	谢谢	community
+take	拿取	community
+take a look around	四处看看	community
+take back	夺回	community
+taken	已被占用	community
+tall	高	community
+tall #	高 #	community
+tall 2	高 2	community
+tall dead bush	高枯灌木	community
+tall grimweed	高幽暗草	community
+tall hedge	高树篱	community
+tall pale grimweed	高苍白幽暗草	community
+tam portal	驯服传送门	community
+tape door	胶带门	community
+target successfully bombed	目标已被成功轰炸	community
+tarracotta	陶瓦	community
+task board	任务板	community
+task complete! you have progressed your streak! + # rubies and # badger coins	任务完成！你的连签进度已推进！+ # 红宝石与 # 獾币	community
+tasks completed!	任务完成！	community
+tattered bank	破旧银行	community
+tatteredshield	破烂的盾牌	community
+tea setting	茶具套装	community
+teddy bear	泰迪熊	community
+teddy helmet	泰迪头盔	community
+tehe is the goat	tehe 是最棒的	community
+tehe von doom	特赫·冯·杜姆	community
+tehe's donation box	Tehe的捐赠箱	community
+teleport	传送	community
+teleport request toggle	传送请求开关	community
+teleport to origin isles	传送至起源群岛	community
+teleport to your realm	传送到你的领域	community
+telescope	望远镜	community
+television helmet	电视头盔	community
+temple arcade	神殿街机	community
+temple of airjitzu	气术神庙	community
+tera	太拉	community
+terracotta shingles	陶瓦瓦片	community
+test	测试	community
+tetra	四元	community
+textile cloth	纺织布料	community
+tha birb	那只鸟	community
+thanksgiving	感恩节	community
+thanksgiving exclusive	感恩节限定	community
+thankss!	谢谢！	community
+that 63 gullets	那63只吞噬怪	community
+that could work	这或许可行	community
+that famous	那款著名的	community
+that is awesomee	太棒了	community
+that makes 21 signatures	这样就有 21 个签名了	community
+that makes no difference.	那没什么区别。	community
+that one is chunky	那个可真够敦实的	community
+that sucks what	真糟糕，怎么回事	community
+that too	那个也是	community
+that was a vibe	那感觉真不错	community
+that was fun!	太有趣了！	community
+that was last promo	那是上一次促销	community
+that works	可以	community
+that would be cooll	那会很酷	community
+thatch gift wrap	茅草礼品包装纸	community
+the aether	天境	community
+the architect	建筑师	community
+the armoured saint porto	装甲圣徒波尔图	community
+the artist	艺术家	community
+the avengers theme	复仇者联盟主题曲	community
+the back	背面	community
+the barrister	律师	community
+the best sensei	最棒的老师	community
+the broken record!	破唱片！	community
+the cemetery	墓地	community
+the colliseum	竞技场	community
+the community is terrible	这个社区太糟糕了	community
+the cost	费用	community
+the coveted book	梦寐以求的书	community
+the crate	补给箱	community
+the crates can drown	补给箱会被水淹没	community
+the dealer is: out	庄家状态：OUT	community
+the dj booth	DJ 台	community
+the ender dragon	末影龙	community
+the entertainer	表演者	community
+the epicness	史诗感	community
+the favourite	最爱	community
+the first time	第一次	community
+the forest of origin isles.	起源群岛的森林。	community
+the forth angler	第四名钓鱼者	community
+the globe rug	地球仪地毯	community
+the god fork	神之叉	community
+the handyman	杂务工	community
+the heck	搞什么鬼	community
+the helper	助手	community
+the hills	山丘	community
+the hounds	猎犬	community
+the isle of the dead	死亡之岛	community
+the key	钥匙	community
+the landlord	地主	community
+the latest updates	最新更新	community
+the lawyer	律师	community
+the left in barrel	桶中剩余	community
+the lore	背景故事	community
+the mods get copper	管理员获得铜	community
+the new spawn	新出生点	community
+the old tree	老树	community
+the open world	开放世界	community
+the original	原版	community
+the originals too	原版内容也是	community
+the orpd cases	orpd 箱子	community
+the outsider	异乡人	community
+the pelicans.	鹈鹕队。	community
+the penguin	企鹅	community
+the pool	水池	community
+the rat	老鼠	community
+the real spire taxi	真正的尖塔出租车	community
+the reporter	记者	community
+the robbers hut	强盗小屋	community
+the shining main theme	闪灵主题曲	community
+the stage is set	舞台已就绪	community
+the stars and stripes forever	星条旗永不落	community
+the statue	雕像	community
+the story	故事	community
+the streamer	主播	community
+the stuff	东西	community
+the sub place	子领域	community
+the summer of kikujiro(p1)	菊次郎的夏天（上）	community
+the summer of kikujiro(p2)	菊次郎的夏天（下）	community
+the sun	太阳	community
+the top	顶部	community
+the traitors!	叛徒！	community
+the triumph of dortianity	多蒂安教的胜利	community
+the vanquisher	征服者	community
+the visitors of your realm	你领域的访客	community
+the void	虚空	community
+the weather changes	天气会发生变化	community
+the world	世界	community
+the'yre rare	它们很稀有	community
+themememini	迷你主题	community
+themes	主题	community
+theminimum	最小值	community
+thenamelesspower	无名之力	community
+theo later	西奥·拉特	community
+theorarchives	理论档案	community
+there	这里	community
+there 2	那里有2个	community
+there are big fishes	这里有大鱼	community
+there are hostile mobs	这里有敌对生物	community
+there down there	就在下面	community
+there might be more	可能还有更多	community
+there.	好了。	community
+thers no art aspect	没有艺术方面的内容	community
+theses ones up here	上面这些	community
+this a wip	这是未完成版本	community
+this ai	这个 AI	community
+this by kio	此作品由 kio 制作	community
+this collection is restricted	该收藏已受限	community
+this cosmetic is obtained by putting	该外观需在文物博物馆中	community
+this cosmetic is restricted	此外观不可用	community
+this horse is cool	这匹马真酷	community
+this is a commesion	这是一份委托作品	community
+this is actua;;y beautiful	这真的很美	community
+this is all datapacks	这些都是数据包	community
+this is awesome	这真是太棒了	community
+this is beautiful	这很美	community
+this is carpet right	这是地毯吧	community
+this is cool	这很酷	community
+this is false	这是错误的	community
+this is getting bothering	这越来越烦人了	community
+this is inhumane	这太不人道了	community
+this is massivee	这真是太棒了	community
+this is nice	这很不错	community
+this is nice too	这个也不错	community
+this is the backrooms	这里是后室	community
+this is the gift	这是礼物	community
+this is very	这非常	community
+this is wild	这太狂野了	community
+this map	这张地图	community
+this month	本月	community
+this novment	这个 novment	community
+this one	这个	community
+this tastes	这味道不错	community
+this way	这边走	community
+thisis megas backrooms	这里是Mega后室	community
+thorns ii	荆棘 II	community
+thorns iii	荆棘 III	community
+thorny pale armor	荆棘苍白护甲	community
+thorny pale helmet	荆棘苍白头盔	community
+those are cool	那些很酷	community
+those spawners	那些刷怪笼	community
+through	通过	community
+through multiple targets	穿过多个目标	community
+throw onto wool	扔到羊毛上	community
+thumsbup	点赞	community
+thxx	谢谢	community
+ti si poznat bas	你是个有名的低音	community
+tickets:	票券：	community
+tiki chair	提基椅	community
+tiki coffee table	提基咖啡桌	community
+tiki lounge chair	提基休闲椅	community
+tiki mask	提基面具	community
+tiki sofa	提基沙发	community
+tiki stool	提基木凳	community
+tiki torch	提基火把	community
+timber	木材	community
+time	时间	community
+time (ascending)	时间（升序）	community
+time (descending)	时间（降序）	community
+time left:	剩余时间:	community
+time spent on it	花费的时间	community
+time to try	是时候试试了	community
+time travel(p#)	时间旅行（第#页）	community
+time travel(p1)	时间旅行（第1部分）	community
+time travel(p2)	时间旅行（第2部分）	community
+time travel(p3)	时间旅行（第3页）	community
+time travel(p4)	时间旅行（第4部分）	community
+timmy	蒂米	community
+tip: try fishing in oceans	提示：试试在海洋中钓鱼	community
+tipped dart	淬毒飞镖	community
+tips appreciated)	小费随意，感谢支持)	community
+tnt on ah	拍卖行上的TNT	community
+to # times!	至多#次！	community
+to 2 times!	至多2次！	community
+to a limited time event	限时活动	community
+to ask this question	要问这个问题	community
+to assemble artifacts	以拼合文物	community
+to bed	回窝	community
+to cause mischief	制造恶作剧	community
+to collect fish	收集鱼类	community
+to create a copper golem	制作一个铜傀儡	community
+to enter the aether dimension	进入天境维度	community
+to gather seeds	收集种子	community
+to gesture!	来做出手势！	community
+to get the token	获得代币	community
+to get upstairs	上楼	community
+to give little shade	给予些许阴凉	community
+to grow each day at # am.	每天上午 # 点生长。	community
+to jacko's farming island.	前往jacko的农场岛。	community
+to make	制作	community
+to private or global	私聊或全局	community
+to record stuff	用来记录内容	community
+to refill planter	填充种植箱	community
+to reset it	重置它	community
+to rotate	旋转	community
+to sea creatures	对海洋生物	community
+to shot targets	射击目标	community
+to steal crops	偷取作物	community
+to te tapestry tam	致那幅挂毯	community
+to the void upon death	死亡时掉入虚空	community
+to throw a boulder	投掷巨石	community
+to turn machine	转动机械	community
+to undead mobs	对亡灵生物	community
+to use	使用	community
+to visible or hidden	可见或隐藏	community
+to zoom	给 Zoom	community
+toadstool cloak	毒蕈斗篷	community
+toadstool hat	毒蕈帽	community
+toftbread	托夫特面包	community
+together fragments at the museum	拼合碎片复原获得	community
+together tastesn the best	一起品尝最美味	community
+together with pets	与宠物一起	community
+toilet	马桶	community
+toilet paper staff	卫生纸法杖	community
+token	代币	community
+tokens	代币	community
+tolls, well it tolls	钟声，嗯，它敲响了	community
+tomato crate	番茄箱	community
+tome of renewal	重生之书	community
+tome of reversal	逆转之书	community
+tonight!	今晚！	community
+toodles yalls	各位再见啦	community
+took a long time	花了很长时间	community
+tool in the smithing table	锻造台中的工具	community
+tool skin	工具皮肤	community
+tools	工具	community
+tools #	工具 #	community
+tools 2	工具 2	community
+tools for a price.	工具，但需付出代价。	community
+top	顶部	community
+top hat	高顶礼帽	community
+top ti je ovo	这真是顶级了	community
+top tip:	小提示：	community
+topside	顶层	community
+torch on the ground	地上的火把	community
+torn pages	破损书页	community
+tot	泪目	community
+total flop	彻底失败	community
+total spent:	总消费：	community
+totem of keeping	守护图腾	community
+towers	尖塔	community
+town	城镇	community
+town farm too	城镇农场也是	community
+town hall	市政厅	community
+toxic sporent	剧毒孢子怪	community
+toy car	玩具车	community
+toy crate	玩具箱	community
+toy crate exclusive	玩具补给箱专属	community
+toy hoe skin	玩具锄皮肤	community
+toy pickaxe skin	玩具镐皮肤	community
+toy train	玩具火车	community
+toy trains	玩具火车	community
+toy winder	发条玩具	community
+tp	传送	community
+traditional	传统	community
+traditional finnish	传统芬兰语	community
+train balloon	训练气球	community
+trains tation	列车站	community
+traitors	叛徒	community
+trans	翻译	community
+transforms a normal mob	将普通生物转化	community
+transit block	传送方块	community
+trash bag	垃圾袋	community
+trash properly	正确丢弃垃圾	community
+travel	旅行	community
+travel case	旅行箱	community
+travel to your aether	前往你的天境	community
+travel to your nether	前往你的下界	community
+travel to your overworld	前往你的主世界	community
+travelers - outer wilds	旅行者 - 星际拓荒	community
+traveller camp	旅行者营地	community
+traveller pack	旅行者礼包	community
+treads	履带	community
+treasure room	宝藏室	community
+treba napumpat te pare	需要把那些钱充起来	community
+tree	树	community
+tree puncher	伐木工	community
+treeis still urtled.	树还是被urtled了。	community
+trial chimes	试炼风铃	community
+tribal mask	部落面具	community
+tribal outfit	部落套装	community
+tribal spear skin	部落长矛皮肤	community
+tribal spears	部落长矛	community
+tribal staff	部落法杖	community
+trident/spear	三叉戟/长矛	community
+trop fish	热带鱼	community
+trophy	奖杯	community
+trophy (bronze)	奖杯（青铜）	community
+trophy (gold)	奖杯（金）	community
+trophy (silver)	奖杯（银）	community
+tropic stop spamming tp	tropic 别再刷屏传送了	community
+tropical	热带	community
+tropical flower	热带花	community
+tropical headpiece	热带头饰	community
+tropical headpiece (cool)	热带头饰（清凉）	community
+tropical headpiece (default)	热带头饰（默认）	community
+tropical headpiece (warm)	热带头饰（温暖）	community
+tropical sunset	热带日落	community
+tru	正确	community
+true	是	community
+trumpet	小号	community
+trumpet, violin, flute, lute	小号、小提琴、长笛、鲁特琴	community
+trust	信任	community
+trusted	受信任	community
+truth nuke	真相核弹	community
+tub	浴盆	community
+tuba	大号	community
+tube light	管状灯	community
+tube man	管道人	community
+tube man gesture	充气人动作	community
+tuff fit	凝灰岩套装	community
+tuff golem	凝灰岩傀儡	community
+tuff pillar	凝灰岩柱	community
+tuff summer	凝灰夏日	community
+tuning fork	音叉	community
+turkey	火鸡	community
+turkey balloon	火鸡气球	community
+turkey balloons	火鸡气球	community
+turkey helmet	火鸡头盔	community
+turkey plushie	火鸡毛绒玩具	community
+turkey tail	火鸡尾	community
+turkeyfish	火鸡鱼	community
+turn around	转身	community
+turn what you unlocked	把你解锁的内容翻出来	community
+turnip crate	芜菁箱	community
+turns an adult mob	将成年生物转变	community
+tut kruta	教程	community
+tutorials	教程	community
+twig	树枝	community
+twigling	小枝灵	community
+twine	麻线	community
+twining roots	缠绕根须	community
+twisted gauntlets	扭曲护手	community
+twisted helmet	扭曲头盔	community
+twisted pottery	扭曲陶器	community
+twisted titan	扭曲泰坦	community
+two spruce shelves	两个云杉货架	community
+twuth is checking	twuth 正在检查	community
+twuthbrush	牙刷	community
+tytytyty <3	谢谢谢谢谢谢 <3	community
+ufo balloon	UFO气球	community
+uhh	呃	community
+uhh sorry	呃，抱歉	community
+uhuh	嗯哼	community
+ultra	超级	community
+ultra rank	ULTRA 等级	community
+unavailable in:	在以下情况不可用：	community
+unbreaking ii	耐久 II	community
+unbreaking iii	耐久 III	community
+uncraftable tipped dart	无法合成的药水飞镖	community
+undefeated spirit spire	不败灵魂尖塔	community
+under aether islands.	在天境群岛之下。	community
+under tree at hub	在枢纽的树下	community
+underground	地下	community
+underworld	冥界	community
+undiscovered	未发现	community
+undone (the sweater song)	未完成（毛衣之歌）	community
+undying	不死	community
+unfortunately	很遗憾	community
+unfriend	解除好友	community
+unicycle	独轮车	community
+unknown fish	未知鱼类	community
+unknown origin be careful	未知起源 请小心	community
+unlock by upgrading	通过升级解锁	community
+unlock more auction slots	解锁更多拍卖行槽位	community
+unlock more outfit slots	解锁更多套装槽位	community
+unlock the cosmetic, finish	解锁该外观与炫彩	community
+unlocked	已解锁	community
+unlocked:	已解锁：	community
+unlocks	解锁	community
+unmute	取消静音	community
+up here	在这上面	community
+up here yet.	在上面。	community
+up there too	上面也有	community
+upcoming rewards:	即将发放的奖励：	community
+update	更新	community
+upgrades	升级	community
+uranium is too spicy	铀太辣了	community
+use	使用	community
+use /collect to access	使用 /collect 查看	community
+use a lever	使用拉杆	community
+use a name tag	使用命名牌	community
+use a paracloud tropic	使用滑翔云热带	community
+use fortune 3	使用时运 3	community
+use in anvil to restore	在铁砧中使用以修复	community
+use in archeology table	在考古台使用	community
+use this to craft	用它来制作	community
+use this to repair	用它来修复	community
+use {{0}} to access	使用 {{0}} 查看	community
+used buckets	已使用的桶	community
+used by songbirds for nests	被鸣禽用于筑巢	community
+used it yet)	还没用过）	community
+useful decor	实用装饰	community
+uses: legendary shard (#/#)	用途：传说碎片（#/#）	community
+uses: legendary shard (1/8)	用途：传说碎片（1/8）	community
+uses: legendary sword (#/#)	用途：传说之剑（#/#）	community
+uses: legendary sword (1/26)	用途：传说之剑（1/26）	community
+uses: relic upgrade	用途：遗物升级	community
+uses: spirit axe (#/#)	用途：灵魂斧（#/#）	community
+uses: spirit axe (1/25)	用途：灵魂斧（1/25）	community
+uses: spirit sword (#/#)	用途：灵魂之剑（#/#）	community
+uses: spirit sword (1/26)	用途：灵魂之剑（1/26）	community
+using frost shards as fuel	使用霜冻碎片作为燃料	community
+using soil will allow your	使用土壤可让你的	community
+using the realm menu	正在使用领域菜单	community
+using your inventory	使用你的物品栏	community
+usually inactive	通常不活跃	community
+valentine exclusive	情人节限定	community
+valentine fountain	情人节喷泉	community
+valentines day	情人节	community
+valid	有效	community
+valuable items when fishing	钓鱼时能获得的有价值物品	community
+vanilla	原版	community
+vanishing	消失	community
+vanishing curse	消失诅咒	community
+vanquisher blade	征服者之刃	community
+vaugely	隐约地	community
+vault with momentum	带惯性的宝库	community
+vaulting	翻越	community
+vaulting ii	腾跃 II	community
+vaultkeeper hood	宝库守卫兜帽	community
+veggies	蔬菜	community
+veiled hat	蒙面之帽	community
+vein	矿脉	community
+velocotheraptor	迅猛龙	community
+vending ^	自动售货机 ^	community
+vending ^ books ^	自动售货 ^ 书籍 ^	community
+vending area right downstair	自动售货区就在楼下	community
+vending machine	自动售货机	community
+vending machines	自动售货机	community
+verey fair	非常公平	community
+verity	真实	community
+vertical acacia planks	竖直金合欢木板	community
+vertical baobab planks	竖直猴面包树木板	community
+vertical bayou planks	垂直河口木板	community
+vertical birch planks	竖直白桦木板	community
+vertical bleak planks	竖直枯木板	community
+vertical cherry planks	竖直樱花木板	community
+vertical crimson planks	竖直绯红木板	community
+vertical dark oak planks	竖直深色橡木木板	community
+vertical fir planks	竖直冷杉木板	community
+vertical fungal planks	竖直真菌木板	community
+vertical jungle planks	竖直丛林木板	community
+vertical mangrove planks	竖直红树木板	community
+vertical maple planks	竖直枫木木板	community
+vertical oak planks	竖直橡木木板	community
+vertical pale oak planks	竖直苍白橡木木板	community
+vertical palm planks	竖直棕榈木板	community
+vertical skyroot planks	竖直天空木木板	community
+vertical spruce planks	竖直云杉木板	community
+vertical warped planks	竖向诡异木板	community
+vertical wisteria planks	垂直紫藤木板	community
+viardo	维亚多	community
+victory gesture	胜利手势	community
+videcu treba napraviti lepse	需要把视频做得更好看	community
+view	查看	community
+view all enchantments	查看所有附魔	community
+view auctions	查看拍卖	community
+view bundle	查看礼包	community
+view cosmetic	查看外观	community
+view crate	查看补给箱	community
+view crate contents	查看补给箱内容	community
+view finishes	查看炫彩	community
+view friends	查看好友	community
+view furniture	查看家具	community
+view gesture	查看动作	community
+view item reward	查看物品奖励	community
+view profile	查看资料	community
+view rules	查看规则	community
+view user's auctions	查看用户的拍卖	community
+view your profile	查看你的个人资料	community
+view your rank progress	查看你的等级进度	community
+vigo	维戈	community
+vine	藤蔓	community
+violin	小提琴	community
+vip rank	VIP 等级	community
+visible or hidden	可见或隐藏	community
+visit	访问	community
+visit an open world, gathering	探索开放世界，收集	community
+visit origin isles and interact	访问起源群岛并互动	community
+visit realm	访问领域	community
+visiting rule	访问规则	community
+visiting rules	访问规则	community
+visiting!	访问中！	community
+visitor campsite	访客营地	community
+volatile brew	爆裂药酿	community
+voltage block	电压方块	community
+vot eto	这是什么	community
+vot tak vot	就是这样	community
+w tuba	W 大号	community
+waddup riko	最近怎么样，riko	community
+walk way	步行道	community
+walker	步行者	community
+walking on soul sand	在灵魂沙上行走	community
+wanderer	流浪者	community
+waoh	哇哦	community
+warden can pierce armor	监守者可以穿透护甲	community
+warden devouring steve	监守者吞噬史蒂夫	community
+wardrobe	衣橱	community
+wardrobe at cosmo's cosmetics	Cosmo 外观店的衣橱	community
+warning	警告	community
+warped beam	诡异木梁	community
+warped blighted shroom lantern	诡异枯疫菇灯笼	community
+warped shroom lantern	诡异菌灯笼	community
+warped sled	诡异雪橇	community
+wasd to pan	WASD 平移视角	community
+watch your	小心脚下	community
+water level:	水量：	community
+water tower	水塔	community
+water:	水量：	community
+watered	已浇水	community
+watered in order for your crop	保持浇水，作物才会在	community
+watered:	已浇水：	community
+watering can be done with	可使用以下工具浇水：	community
+watering gesture	浇水动作	community
+watermelon	西瓜	community
+waters	灌溉	community
+waters #x# area	灌溉 #×# 区域	community
+waters a	灌溉	community
+waters a #x# area	灌溉 #×# 区域	community
+waters planter boxes in	自动灌溉种植箱，覆盖	community
+wats up	怎么了	community
+way!	好嘞！	community
+way.	方式。	community
+wdym	你什么意思	community
+weapons	武器	community
+wearing any armor	穿着任意盔甲	community
+weave ponytail hair	编织马尾发型	community
+website	网站	community
+wedge tent	楔形帐篷	community
+weekly newspaper	每周报纸	community
+welcome	欢迎	community
+welcome please	欢迎	community
+welcome to my	欢迎来到我的	community
+welcome to the	欢迎来到	community
+welcome to the aether	欢迎来到天境	community
+welcome to the server	欢迎来到服务器	community
+welcome to the wardrobe! get started by punching to view our catalog. you can also press shift to leave anytime.	欢迎来到衣橱！左键点击即可查看我们的目录，也可以随时按 Shift 键离开。	community
+welcome to the wardrobe! get started by punching to view our catalogue. you can also press shift to leave anytime.	欢迎来到衣橱！左键点击即可查看我们的目录，也可以随时按 Shift 键离开。	community
+welcome to.	欢迎来到。	community
+welcome to.d	欢迎来到.d	community
+welcometo town	欢迎来到小镇	community
+welkome	欢迎	community
+wellerman	威勒曼	community
+welp	好吧	community
+western	西部	community
+western crate	西部补给箱	community
+western hat	西部帽	community
+whaa	哇啊	community
+whaat	什么	community
+whack-a-mob line	打地鼠生物队列	community
+whales = big spenders	鲸鱼 = 大额消费者	community
+where it should fade out to, or use the	淡出结束位置，或使用两侧的	community
+while	当……时	community
+while bridging	搭桥时	community
+white aubrieta	白色南庭荠	community
+white concrete bricks	白色混凝土砖块	community
+white crystal block	白色水晶块	community
+white crystal bricks	白色水晶砖块	community
+white crystal lantern	白色水晶灯笼	community
+white crystal shard	白色水晶碎片	community
+white eyes	白眼	community
+white fungal planks	白色真菌木板	community
+white quilted wool	白色绗缝羊毛	community
+white terracotta shingles	白色陶瓦瓦片	community
+white with blue	白色配蓝色	community
+whole entire life series	整个生命系列	community
+whole sets of cosmetics	整套外观饰品	community
+whyy	为什么	community
+wide present	宽版礼物	community
+wide vase	宽口花瓶	community
+will be realm	将成为领域	community
+will pay obvi	当然会付	community
+will play out.	将会展开。	community
+win #k rubies!	赢取#红宝石！	community
+wind up	上弦	community
+winged sandals	羽翼凉鞋	community
+winged sandals:	翼靴:	community
+wink:	眨眼：	community
+winter crate	凛冬补给箱	community
+winter crate exclusive	凛冬补给箱专属	community
+winter scarf	凛冬围巾	community
+winter warden	凛冬守望者	community
+winter warden antlers	凛冬守望者鹿角	community
+winter warden aura	凛冬守望者光环	community
+winter warden bundle	凛冬守望者礼包	community
+winter warden scythe	凛冬守望者镰刀	community
+winterfest: starlight over origi	冬幕节：星光洒落起源	community
+wip	开发中	community
+wip shopping district expansion	购物区扩建（施工中）	community
+wip still	仍在制作中	community
+wisp cloak	鬼火斗篷	community
+wisp helmet	灵光头盔	community
+wisteria beam	紫藤梁	community
+wisteria paper lantern	紫藤纸灯笼	community
+wisteria planks	紫藤木板	community
+wisteria pot	紫藤花盆	community
+wisteria sled	紫藤雪橇	community
+witam	你好	community
+witch broom	女巫扫帚	community
+witch cauldron	女巫炼药锅	community
+witch hat	女巫帽子	community
+with a blighted compass	使用枯疫指南针	community
+with a music disc	附带一张音乐唱片	community
+with a name tag	使用命名牌	community
+with a note selected, press fade and click	选中音符后，点击「淡出」再点选	community
+with an instrument	使用乐器	community
+with famous america sauce	搭配著名的美式酱汁	community
+with npcs	与NPC一起	community
+with sonic boom	伴随音爆	community
+with sweeping attacks	附带横扫攻击	community
+with the music sheet	使用乐谱	community
+with the sign	带有该告示牌	community
+with toy cars	玩玩具车	community
+with what	用什么	community
+with your name	写上你的名字	community
+withc hits	女巫命中	community
+withdraw	取出	community
+wither slayer	凋灵杀手	community
+without aggravating the bees	不激怒蜜蜂	community
+without even knowing	甚至毫不知情	community
+without ruining the exterior.	不破坏外观。	community
+wizard	巫师	community
+wizard hat	巫师帽	community
+wizard robe	巫师长袍	community
+wizard staff	巫师法杖	community
+wizardry crate	巫师补给箱	community
+wizardry crate exclusive	巫师补给箱专属	community
+wolf helmet	狼头盔	community
+wolf outfit	狼套装	community
+wolf paw	狼爪	community
+wolf tail	狼尾	community
+wolfgang amadeus mozart	沃尔夫冈·阿马德乌斯·莫扎特	community
+wollohmas	沃洛马斯	community
+wonky aswell	也同样歪歪扭扭	community
+wood	木头	community
+wood #	木头 #	community
+wood 2	木头 2	community
+wood 3	木头 3	community
+wood decor	木质装饰	community
+wood/terra #	木头/大地 #	community
+wood/terra 2	木头/大地 2	community
+wooden bench	木制长椅	community
+wooden canoe	木制独木舟	community
+wooden crate	木箱	community
+wooden crates	木质补给箱	community
+wooden dresser	木质梳妆台	community
+wooden sprinkler	木制洒水器	community
+wooden table	木桌	community
+wooden wagon	木质货车	community
+wooden wardrobe	木质衣橱	community
+wooden watering can	木制洒水壶	community
+wooden windmill	木制风车	community
+woodland cabin	林地小屋	community
+woods	森林	community
+wool stuff	羊毛制品	community
+wool stuff #	羊毛物品 #	community
+wool stuff 2	羊毛物品 2	community
+wool/carpet	羊毛/地毯	community
+woop woop	欢呼欢呼	community
+work	工作	community
+working on finishing yellow	正在完成黄色炫彩	community
+works	作品	community
+works on:	适用于：	community
+world:	世界：	community
+world: naohuah's realm	世界：Naohuah的领域	community
+worn leather	磨损的皮革	community
+worth	价值	community
+would be doomed	注定完蛋	community
+would be slightly	会稍微	community
+would be smart	会很明智	community
+would like to buy	想要购买	community
+wowie	哇哦	community
+wowie zowie	哇哦	community
+woww	哇哦	community
+wowzer :o	哇哦 :o	community
+wraith	怨灵	community
+wraith hood	怨灵兜帽	community
+wraith ribs	怨灵之肋	community
+wraiths	怨灵	community
+wrangler	套索匪徒	community
+wrangler bandit	套索匪徒	community
+wrangler bandits	套索匪徒	community
+wranglers	套索匪徒	community
+wrapped gift	包装好的礼物	community
+wriggle	扭动	community
+wriggle or roll.	扭动或翻滚。	community
+wrinkled	皱巴巴	community
+wrong. and feed	错误。以及喂食	community
+wym	什么意思	community
+x-wing	X翼战机	community
+x4 worth	4倍价值	community
+xtros not even here	Xtros 甚至都不在这里	community
+y1 again	又是y1	community
+ya	呀	community
+ya pobegal	你跑吧	community
+ya sha	呀沙	community
+ya sure	你确定	community
+yard leprechaun	庭院小妖精	community
+yay	耶	community
+yay thaks	耶，谢谢	community
+yay! darts	太棒了！飞镖	community
+yayy	好耶	community
+yayy kasy is banned	耶，kasy 被封禁了	community
+yeap	是的	community
+year limited	年限	community
+year long ban inc	封禁一年	community
+year of the dragon exclusive	龙年专属	community
+year of the snake exclusive	蛇年专属	community
+years back too	多年前也是	community
+years never	岁月从未	community
+yeayea	耶耶	community
+yee	耶	community
+yellow beacon auto sorter	黄色信标自动分类器	community
+yellow concrete bricks	黄色混凝土砖块	community
+yellow crystal block	黄色水晶块	community
+yellow crystal bricks	黄色水晶砖块	community
+yellow crystal lantern	黄色水晶灯笼	community
+yellow crystal shard	黄色水晶碎片	community
+yellow fungal planks	黄色真菌木板	community
+yellow has reset	黄色已重置	community
+yellow is placeholder	黄色为占位符	community
+yellow open world	黄色开放世界	community
+yellow quilted wool	黄色绗缝羊毛	community
+yellow terracotta shingles	黄色陶瓦瓦片	community
+yelow balloon	黄色气球	community
+yet	尚未	community
+yeti hunter hood	雪怪猎人兜帽	community
+yeti hunter spears	雪怪猎人长矛	community
+yey	耶	community
+yeyiss	耶伊斯	community
+yielding	产出	community
+yielding ii	屈服 II	community
+yielding iii	产出 iii	community
+yikes	哎呀	community
+yippe	好耶	community
+yk what	你知道吗	community
+you	你	community
+you actually wrote allat	你居然真写了这么多	community
+you are dead.	你死了。	community
+you are here!	你来了！	community
+you are pink ;o	你是粉色的 ;o	community
+you bet	当然	community
+you can also call	你也可以调用	community
+you can donate	你可以捐赠	community
+you can keep it	你可以留着它	community
+you can only talk	你只能说话	community
+you can to lower	你可以降低	community
+you can't pick an origin on here	你无法在这里选择起源	community
+you cannot	你无法做到	community
+you cannot do that here.	你不能在这里这样做。	community
+you cannot have more than 6 auctions at the same time!	你最多只能同时拥有 6 个拍卖！	community
+you composed that? :o	这是你作的？:o	community
+you cool	你真酷	community
+you deserve it	这是你应得的	community
+you don't have any pets yet! visit peanut's pets on origin isles.	你还没有任何宠物！前往起源群岛的 Peanut's Pets 看看吧。	community
+you done it	你做到了	community
+you harass voters	你骚扰选民	community
+you have been rewarded 10 and 10! good job for completing the pick me up badge.	你已获得 10 和 10 的奖励！完成“接住我”徽章干得漂亮。	community
+you have been rewarded 10, 10 and confetti cannon gesture! good job for completing the friendly faces badge.	你已获得 10、10 和彩纸炮手势奖励！恭喜你完成友善面孔徽章。	community
+you have been rewarded 20 and 100! good job for completing the into the depths badge.	你已获得 20 和 100 的奖励！恭喜你完成“深入深渊”徽章。	community
+you have been rewarded 20 and 25! good job for completing the getting an upgrade badge.	你已获得 20 和 25 的奖励！恭喜你完成了“获得升级”徽章。	community
+you have been rewarded 25, 50 and raccoon hat! good job for completing the scavenger hunt badge.	你已获得 25、50 和浣熊帽奖励！恭喜你完成寻宝徽章。	community
+you have been rewarded 30 and 100! good job for completing the diamonds! badge.	你已获得 30 和 100 的奖励！恭喜你完成了钻石徽章。	community
+you have been rewarded 30 and 50! good job for completing the shiny and sharp badge.	你已获得 30 和 50 的奖励！恭喜完成闪亮锋利徽章。	community
+you have been rewarded 500, 2500 and trophy (bronze)! good job for completing the novice hero badge.	你已获得 500、2500 和奖杯（铜）奖励！恭喜完成新手英雄徽章。	community
+you have items to collect!	你有物品待领取！	community
+you have this cosmetic	你拥有这个外观	community
+you like cheese alot	你非常喜欢奶酪	community
+you look gewd	你看起来真不错	community
+you look good!	你看起来不错！	community
+you look like fork	你看起来像把叉子	community
+you miss so much	你错过了太多	community
+you missed the vault	你错过了宝库	community
+you named it	你给它命名了	community
+you need	你需要	community
+you need # more	你还需要 #	community
+you need 1,800 more	你还需要1,800	community
+you need 3,600 more	你还需要3,600	community
+you need 800 more	你还需要 800	community
+you need frost shards	你需要冰霜碎片	community
+you need ice shards	你需要冰碎片	community
+you need music sheets	你需要乐谱	community
+you need some	你需要一些	community
+you recover later	你可以稍后取回	community
+you said tu	你说过 tu	community
+you see cheese naps	你看见奶酪小憩	community
+you too	你也是	community
+you too!	你也是！	community
+you wait	你等待	community
+you will knoww	你会知道的	community
+you!@	你！@	community
+young cypress	幼年柏树	community
+young tree	小树	community
+your badges	你的徽章	community
+your broken lasso	你损坏的套索	community
+your choice	由你选择	community
+your experience	你的经验值	community
+your favorites	你的收藏	community
+your fishing rod	你的钓鱼竿	community
+your home	你的传送点	community
+your homes and spawn	你的传送点和出生点	community
+your inventory is full!	你的物品栏已满！	community
+your listings	你的上架物品	community
+your pet waits at this spot	你的宠物会留在此处待命	community
+your pets	你的宠物	community
+your planter box must be	你的种植箱必须	community
+your potentially rich	你潜在的财富	community
+your profile	你的个人资料	community
+your rank	你的等级	community
+your role!	你的角色！	community
+your rolecard	你的身份卡	community
+your server is cool	你的服务器很酷	community
+your status:	你的状态：	community
+your status: wow!	你的状态：哇！	community
+yours is well	你的是好的	community
+yoyo	溜溜球	community
+yuanbao pile	元宝堆	community
+yuck	恶心	community
+yucky	恶心	community
+yum	美味	community
+yw	你好	community
+yw <3	你好呀 <3	community
+za co go zbanowali	为什么把我封禁了	community
+za la	扎拉	community
+zaberi	扎贝里	community
+zabud' moy nick	忘了我的昵称	community
+zaisu chair	座椅子	community
+zebra	斑马	community
+zephyr balloon	和风气球	community
+zephyr's demise ##/#	和风之陨 ##/#	community
+zephyr's demise #1/6	和风之陨 #1/6	community
+zeus statue	宙斯雕像	community
+zodiac crate	生肖补给箱	community
+zodiac crate exclusive	生肖补给箱专属	community
+zombie & husk	僵尸 & 尸壳	community
+zombie ana	僵尸安娜	community
+{{0}} rank	{{0}} 等级	community
