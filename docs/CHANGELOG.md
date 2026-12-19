@@ -1,5 +1,42 @@
 # 更新日志 / Changelog
 
+## v0.0.6-beta — 公开测试版 (Public Beta)
+
+### 中文
+**重点更新**
+- **同步起源领域（Origin Realms）宠物系统、冬季更新与新弹窗**：
+  - `DialogOverlay` 新增支持 **`minecraft:dialogs/pets`**（18 段无影/带影 PUA 文本条）与 **`minecraft:dialogs/kit`**（`label.png`），全面覆盖宠物列表、详情与花生宠物店（`Peanut's Pets`），并接入 `NameGuard.isOnlyName` 防止误翻玩家名；
+  - 修复宠物领养确认窗 **`Price` / `价格`** 与 **`You have` / `你有`** 对不齐的问题：对 `dialogs/pets` 中非顶栏、非按钮、无阴影的表单标签改用原起点左对齐，与下方红宝石框精准齐边；顶栏、可用/禁用按钮与宠物卡片仍保持居中；
+  - 新增 50+ 条起源领域专属词条与提示词术语（`坎卜斯 / 圣诞老人亚瑟 / DJ 邓肯 / 花生宠物店 / 凛冬守望者 / 冰霜天马 / 圣诞铃铛 / 宠物窝 / 玩具火车 / 熔渣洞穴` 及各宠物物种译名）。
+- **乐谱作曲台（`DialogOverlay`）新增控件适配与提示修复**：
+  - 支持动态匹配 **`Vol <数值>` → `音量 <数值>`**、**`Fade <数值>` → `淡出 <数值>`**（兼容 `s`/`b`/`%`）；
+  - 新增 **`Fade` → 淡出**、**`Fade Off` / `No Fade` → 无淡出**、**`Fade In` → 淡入**、**`Cancel Fade` → 取消淡出**、**`Pick End` → 点选终点** 与新乐器 **`Jingle Bell` → 圣诞铃铛**；单独出现的 `Medium` 默认译为 **`中`**（仅在 `Tempo` 下译 `中速`）；
+  - 补充并去重乐谱悬停与帮助说明词条（`1 note, muted → 1 个音符，已静音`、`Double-click to mute → 双击以静音`、`Fade` 操作说明分句等）。
+- **彻底修复 `70 / 400 LEFT` 误译为 `70 / 400左手` 的跨节点缺陷**：
+  - 在 `TextTranslator` 跨子节点合并管线新增 `matchSplitStockLeft` / `emitMergedStockLeft`，无论服务器把 `70 / 400 LEFT` 拆成 `2 / 3 / 4` 个样式子节点还是 `§` 分段，均合并为 **`剩余 70 / 400`**（保留各自原色，不误吞 `left side` / `left-click`），并补齐 `# / # left`、`#/# left`、`# left` 零消耗词库模板；
+  - 将 `left`、`right`、`down`、`back`、`full`、`fast`、`fancy`、`hard`、`sent`、`done`、`none`、`auto` 加入 `Glossary.COMPOSE_SKIP_WORDS` 禁止拆词硬拼，同时从 `data/vanilla-zh.tsv` 移除纯原版主手设置项 `Left → 左手` 与 `Right → 右手`。
+- **本地 UI 汉化生成脚本（`tools/build_ui_pack.py`）同步最新贴图**：
+  - 同步衣橱主页底部 `Redeem / Withdraw`（**兑换 / 提取**）双按钮与公开领域顶栏右移 `?` 按钮，新增自动镜像同步全部 **26 张 `raised_fonts` 铁砧搜索变体**（保留透明输入框挖空区域）；
+  - 新增 `pets/detail.png`（9 个操作按钮）、`preview_disc/background.png`（**乐器**）、`boss_bar/krampus_title.png`（**坎卜斯**），并补充起源领域全部自定义生物群系与 `santa_arthur.laugh` 字幕（总计 **218 张** 2× 贴图）。
+
+### English
+**Highlights**
+- **Origin Realms Pets Update, Winter Content & New Dialog Fonts**:
+  - Extended `DialogOverlay` to decode **`minecraft:dialogs/pets`** (18 plain/shadow PUA text strips) and **`minecraft:dialogs/kit`** (`label.png`), covering pet lists, details, and Peanut's Pets with `NameGuard.isOnlyName` protection;
+  - Fixed horizontal alignment drift in the pet adoption dialog (`Price → 价格` vs `You have → 你有`): left-align non-shadow form labels on non-header/non-button `dialogs/pets` rows flush with the ruby boxes below while keeping titles, buttons, and pet cards centered;
+  - Added 50+ curated Origin Realms entries & prompt updates (`Krampus`, `Santa Arthur`, `DJ Duncan`, `Peanut's Pets`, `Winter Warden`, `Frozen Pegasus`, `Jingle Bell`, `Scoria Caves`, `Toy Trains`, pet beds & species).
+- **Music Sheet Composer Updates & Tooltip Fixes**:
+  - Added dynamic matching for **`Vol <n>` → `音量 <n>`** and **`Fade <n>` → `淡出 <n>`** (incl. `s`/`b`/`%`), plus **`Fade`**, **`Fade Off` / `No Fade`**, **`Fade In`**, **`Cancel Fade`**, **`Pick End`**, and **`Jingle Bell` → 圣诞铃铛**; standalone `Medium` now defaults to **`中`** (unless under `Tempo`);
+  - Added and deduplicated composer tooltip/help lines (`1 note, muted`, `Double-click to mute`, Fade instructions).
+- **Fixed `70 / 400 LEFT → 70 / 400左手` Across Split Style Runs**:
+  - Added `matchSplitStockLeft` / `emitMergedStockLeft` inside `TextTranslator`'s cross-sibling merge pipeline so split `<num> / <num> LEFT` and `<num> LEFT` render naturally as **`剩余 70 / 400`** with original per-span colors intact (without matching `left side` / `left-click`), plus `# / # left`, `#/# left`, and `# left` glossary templates;
+  - Added 12 ambiguous vanilla option words to `Glossary.COMPOSE_SKIP_WORDS` and removed vanilla-only `options.mainHand.left` (`Left → 左手`) and `options.mainHand.right` (`Right → 右手`) from `data/vanilla-zh.tsv`.
+- **Companion UI Pack Generator (`tools/build_ui_pack.py`) Sync**:
+  - Synced Wardrobe's split `Redeem / Withdraw` buttons and Public Realms' shifted `?` button; added automatic mirroring for all **26 `raised_fonts` Anvil variants** (preserving transparent input cutouts);
+  - Added `pets/detail.png`, `preview_disc/background.png`, `boss_bar/krampus_title.png`, and Origin Realms biome/subtitle `zh_cn.json` entries (218 total 2× textures).
+
+---
+
 ## v0.0.5-beta — 公开测试版 (Public Beta)
 
 ### 中文

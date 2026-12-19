@@ -2686,16 +2686,24 @@ public final class TextTranslator {
             java.util.regex.Pattern.compile("^ ?[+-]?\\d+(?:[.,]\\d+)?$");
     private static final java.util.regex.Pattern PURE_PERCENT_PART =
             java.util.regex.Pattern.compile("^ ?[+-]?\\d+(?:[.,]\\d+)?% ?$");
+    private static final java.util.regex.Pattern STOCK_LEFT_HINT =
+            java.util.regex.Pattern.compile("(?i)\\b\\d[\\d,]*(?:\\s*/\\s*\\d[\\d,]*)?\\s+left\\b");
+    private static final java.util.regex.Pattern STOCK_LEFT_GROUP =
+            java.util.regex.Pattern.compile("(?i)^(\\s*)(\\d[\\d,]*(?:\\s*/\\s*\\d[\\d,]*)?)(\\s+)(left)(\\s*)$");
 
     private record InlinePart(String text, net.minecraft.network.chat.Style style, boolean newline,
                               boolean ascii, Component opaque, net.minecraft.network.chat.Style inherited) {
     }
 
     private static boolean shouldTryPercentMerge(Component input, String fullStr) {
-        if (input == null || fullStr == null || fullStr.indexOf('%') < 0) {
+        if (input == null || fullStr == null) {
             return false;
         }
-        return !input.getSiblings().isEmpty() || fullStr.indexOf('\u00a7') >= 0;
+        boolean hasSplit = !input.getSiblings().isEmpty() || fullStr.indexOf('\u00a7') >= 0;
+        if (!hasSplit) {
+            return false;
+        }
+        return fullStr.indexOf('%') >= 0 || STOCK_LEFT_HINT.matcher(fullStr).find();
     }
 
     /**
@@ -2729,6 +2737,12 @@ public final class TextTranslator {
             if (end > i + 1) {
                 emitMergedPercentGroup(out, parts, i, end, changed, translator);
                 i = end;
+                continue;
+            }
+            int leftEnd = matchSplitStockLeft(parts, i, protect);
+            if (leftEnd > i + 1) {
+                emitMergedStockLeft(out, parts, i, leftEnd, changed);
+                i = leftEnd;
                 continue;
             }
             if (p.ascii()) {
@@ -2856,6 +2870,123 @@ public final class TextTranslator {
             }
         }
         return true;
+    }
+
+    /**
+     * 匹配被样式/子节点拆开的库存余量文本（如白字 "70 / 400" + 灰字 " LEFT"，或 "70" + " / " + "400" + " LEFT"），
+     * 避免孤立的 "LEFT" 单独走词表误译为“左手”，并保持原色输出为“剩余 70 / 400”。
+     */
+    private static int matchSplitStockLeft(
+            java.util.List<InlinePart> parts,
+            int i,
+            java.util.Set<String> protect) {
+        int n = parts.size();
+        if (i + 1 >= n) {
+            return -1;
+        }
+        InlinePart p0 = parts.get(i);
+        if (!isMergeableAsciiPart(p0, protect)) {
+            return -1;
+        }
+        String t0 = p0.text();
+        boolean hasLeadDigit = false;
+        for (int k = 0; k < t0.length(); k++) {
+            char c = t0.charAt(k);
+            if (c == ' ') {
+                continue;
+            }
+            hasLeadDigit = c >= '0' && c <= '9';
+            break;
+        }
+        if (!hasLeadDigit) {
+            return -1;
+        }
+        StringBuilder sb = new StringBuilder();
+        int maxEnd = Math.min(n, i + 6);
+        for (int j = i; j < maxEnd; j++) {
+            InlinePart pj = parts.get(j);
+            if (!isMergeableAsciiPart(pj, protect)) {
+                break;
+            }
+            sb.append(pj.text());
+            if (j == i) {
+                continue;
+            }
+            java.util.regex.Matcher m = STOCK_LEFT_GROUP.matcher(sb);
+            if (m.matches()) {
+                // 避免吞掉 "70 / 400 left-click" 或 "12 left side" 这类后续有词的短语
+                if (j + 1 < n && isMergeableAsciiPart(parts.get(j + 1), protect)) {
+                    String next = parts.get(j + 1).text();
+                    if (!next.isEmpty()) {
+                        char nc = next.charAt(0);
+                        if (Character.isLetter(nc) || nc == '-') {
+                            return -1;
+                        }
+                        if (nc == ' ' && m.group(5).isEmpty()) {
+                            String nt = next.trim();
+                            if (!nt.isEmpty() && Character.isLetter(nt.charAt(0))) {
+                                return -1;
+                            }
+                        }
+                    }
+                }
+                return j + 1;
+            }
+            if (sb.length() > 40) {
+                break;
+            }
+        }
+        return -1;
+    }
+
+    private static void emitMergedStockLeft(
+            MutableComponent out,
+            java.util.List<InlinePart> parts,
+            int start,
+            int end,
+            boolean[] changed) {
+        StringBuilder sb = new StringBuilder();
+        net.minecraft.network.chat.Style leftStyle = parts.get(end - 1).style();
+        for (int k = start; k < end; k++) {
+            String t = parts.get(k).text();
+            sb.append(t);
+            if (t.toLowerCase(java.util.Locale.ROOT).contains("left")) {
+                leftStyle = parts.get(k).style();
+            }
+        }
+        java.util.regex.Matcher m = STOCK_LEFT_GROUP.matcher(sb);
+        if (!m.matches()) {
+            for (int k = start; k < end; k++) {
+                InlinePart p = parts.get(k);
+                out.append(Component.literal(p.text()).setStyle(p.style()));
+            }
+            return;
+        }
+        changed[0] = true;
+        String lead = m.group(1);
+        int numStart = m.start(2);
+        int numEnd = m.end(2);
+        String tail = m.group(5);
+        if (!lead.isEmpty()) {
+            out.append(Component.literal(lead).setStyle(parts.get(start).style()));
+        }
+        out.append(Component.literal("剩余 ").setStyle(cjkStyle(leftStyle)));
+        int pos = 0;
+        for (int k = start; k < end; k++) {
+            InlinePart p = parts.get(k);
+            String t = p.text();
+            int partStart = pos;
+            int partEnd = pos + t.length();
+            pos = partEnd;
+            int s = Math.max(partStart, numStart);
+            int e = Math.min(partEnd, numEnd);
+            if (s < e) {
+                out.append(Component.literal(t.substring(s - partStart, e - partStart)).setStyle(p.style()));
+            }
+        }
+        if (!tail.isEmpty()) {
+            out.append(Component.literal(tail).setStyle(parts.get(end - 1).style()));
+        }
     }
 
     private static int matchSplitPercent(

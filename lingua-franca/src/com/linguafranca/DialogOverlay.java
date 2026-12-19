@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.Font;
@@ -25,15 +27,16 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
 
 /**
- * 翻译 MC 26.4 服务端 {@link DialogScreen}（如 Origin Realms 乐谱作曲台 {@code minecraft:dialogs/composer}）：
+ * 翻译 MC 26.4 服务端 {@link DialogScreen}（如 Origin Realms 乐谱作曲台 {@code minecraft:dialogs/composer}、
+ * 宠物界面/花生宠物店 {@code minecraft:dialogs/pets} 以及通用弹窗组件 {@code minecraft:dialogs/kit}）：
  * <ul>
- *   <li>解码 {@code dialogs/composer} 中 5 段 PUA 映射的 ASCII 文本条（{@code text_pack} / {@code text} /
- *       {@code text_title} / {@code text_button} / {@code text_pager}），通过 {@link WynnDialogueInlineMaskStyle}
- *       零偏移掩码并用 {@code minecraft:default} 按原 {@code ascent} 与中心点重绘中文，保留全部点击热区（{@code hit_*.png}）、
+ *   <li>解码各弹窗字体中的 PUA 映射 ASCII 文本条，通过 {@link WynnDialogueInlineMaskStyle}
+ *       零偏移掩码并用 {@code minecraft:default} 按原 {@code ascent} 与中心点重绘中文，保留全部点击热区、
  *       按钮底图、音高标签（{@code C#5..C4}）与节拍页码（{@code 1-32}）；</li>
  *   <li>{@code dialogs/composer} 内仅按严格白名单 {@code DIALOG_TERMS} 翻译已确认的乐器标题与控件按钮，
  *       绝不把架子鼓组件行标签（{@code Splash / Crash / Hi-Hat / F. Tom / R. Tom / Snare / Kick}）、
  *       采样/音效名称或玩家曲目名丢给通用缓存或机器翻译，避免错译与撑爆窄列；</li>
+ *   <li>{@code dialogs/pets} 与 {@code dialogs/kit} 优先命中专用白名单，并支持本地词库与 HUD 异步补翻（同时保护玩家 ID）；</li>
  *   <li>在 {@link DialogScreen} 中同步翻译底部按钮（如 {@code Sign → 署名}、{@code Done → 完成}）与纯文本说明行；</li>
  *   <li>上下文专用词表隔离 {@code Sign → 署名}、{@code Fast → 快速}，不覆盖原版 {@code Sign → 告示牌} 与 {@code Fast → 流畅}。</li>
  * </ul>
@@ -42,14 +45,25 @@ public final class DialogOverlay {
     private static final FontDescription DEFAULT_FONT =
             new FontDescription.Resource(Identifier.withDefaultNamespace("default"));
     private static final String COMPOSER_FONT_PATH = "dialogs/composer";
+    private static final String PETS_FONT_PATH = "dialogs/pets";
+    private static final String KIT_FONT_PATH = "dialogs/kit";
     private static final int VANILLA_ASCENT = 7;
     private static final int STRIP_LEN = 94; // ASCII 0x21 ('!') .. 0x7E ('~')
+    private static final int PETS_STRIP_STRIDE = 0x60;
+    private static final int PETS_STRIP_COUNT = 9;
+    private static final TextStrip[] PETS_PLAIN_STRIPS = buildPetsStrips(0xE200, 6, false);
+    private static final TextStrip[] PETS_SHADOW_STRIPS = buildPetsStrips(0xE600, 7, true);
+    private static final TextStrip KIT_LABEL_STRIP = new TextStrip(DialogFont.KIT, 0xE021, 6, false);
 
     private static final float MIN_KERNING_GAP_PX = -2.5f;
     private static final float SPACE_INSERT_GAP_PX = 2.0f;
     private static final float MAX_WORD_GAP_PX = 6.5f;
     private static final float MAX_GLYPH_ADVANCE = 11.0f;
     private static final int MAX_PARSE_CACHE = 32;
+    private static final Pattern COMPOSER_VOL_PATTERN =
+            Pattern.compile("^vol(?:ume)?\\s+(\\d+%?)$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern COMPOSER_FADE_PATTERN =
+            Pattern.compile("^fade\\s+([+-]?\\d+(?:\\.\\d+)?)(%|s|b)?$", Pattern.CASE_INSENSITIVE);
 
     /** 仅作用于 DialogScreen / 作曲台语境的专用译名，避免污染原版物品/画质术语。 */
     private static final Map<String, String> DIALOG_TERMS = Map.ofEntries(
@@ -71,6 +85,8 @@ public final class DialogOverlay {
             Map.entry("flute", "长笛"),
             Map.entry("trumpet", "小号"),
             Map.entry("microphone", "麦克风"),
+            Map.entry("jingle bell", "圣诞铃铛"),
+            Map.entry("jingle bells", "圣诞铃铛"),
             Map.entry("otamatone", "电音蝌蚪"),
             Map.entry("otomatone", "电音蝌蚪"),
             Map.entry("dj booth", "打碟台"),
@@ -131,6 +147,17 @@ public final class DialogOverlay {
             Map.entry("export", "导出"),
             Map.entry("import", "导入"),
             Map.entry("volume", "音量"),
+            Map.entry("fade", "淡出"),
+            Map.entry("fade out", "淡出"),
+            Map.entry("fade in", "淡入"),
+            Map.entry("no fade", "无淡出"),
+            Map.entry("fade off", "无淡出"),
+            Map.entry("fade on", "开启淡出"),
+            Map.entry("cancel fade", "取消淡出"),
+            Map.entry("clear fade", "清除淡出"),
+            Map.entry("pick end", "点选终点"),
+            Map.entry("select end", "点选终点"),
+            Map.entry("click end", "点选终点"),
             Map.entry("tracks", "音轨"),
             Map.entry("track", "音轨"),
             Map.entry("pages", "页数"),
@@ -207,7 +234,76 @@ public final class DialogOverlay {
             Map.entry("duplicate", "复制"),
             Map.entry("title", "标题"),
             Map.entry("author", "作者"),
-            Map.entry("help", "帮助")
+            Map.entry("help", "帮助"),
+            // 宠物系统（dialogs/pets）与花生宠物店（Peanut's Pet Shop）常用按钮与状态
+            Map.entry("pets", "宠物"),
+            Map.entry("my pets", "我的宠物"),
+            Map.entry("your pets", "你的宠物"),
+            Map.entry("back to your pets", "返回你的宠物"),
+            Map.entry("pet shop", "宠物商店"),
+            Map.entry("peanut", "花生"),
+            Map.entry("peanut's", "花生宠物店"),
+            Map.entry("peanut's pets", "花生宠物店"),
+            Map.entry("peanut's pet shop", "花生宠物店"),
+            Map.entry("price", "价格"),
+            Map.entry("cost", "花费"),
+            Map.entry("you have", "你有"),
+            Map.entry("balance", "余额"),
+            Map.entry("heal all", "全部治疗"),
+            Map.entry("all healthy", "全部健康"),
+            Map.entry("healthy", "健康"),
+            Map.entry("summon", "召唤"),
+            Map.entry("dismiss", "收起"),
+            Map.entry("put away", "收起"),
+            Map.entry("follow", "跟随"),
+            Map.entry("following", "跟随中"),
+            Map.entry("stay", "待命"),
+            Map.entry("staying", "待命中"),
+            Map.entry("away", "已收起"),
+            Map.entry("fainted", "已昏迷"),
+            Map.entry("dead", "已阵亡"),
+            Map.entry("revive", "复活"),
+            Map.entry("heal", "治疗"),
+            Map.entry("to bed", "回窝"),
+            Map.entry("send to bed", "送回窝"),
+            Map.entry("set bed", "设窝"),
+            Map.entry("pet bed", "宠物窝"),
+            Map.entry("release", "放生"),
+            Map.entry("skin", "皮肤"),
+            Map.entry("skins", "皮肤"),
+            Map.entry("finish", "炫彩"),
+            Map.entry("finishes", "炫彩"),
+            Map.entry("equip", "装备"),
+            Map.entry("equipped", "已装备"),
+            Map.entry("unequip", "卸下"),
+            Map.entry("adopt", "领养"),
+            Map.entry("buy", "购买"),
+            Map.entry("purchase", "购买"),
+            Map.entry("sell", "出售"),
+            Map.entry("unlock", "解锁"),
+            Map.entry("locked", "未解锁"),
+            Map.entry("unlocked", "已解锁"),
+            Map.entry("upgrade", "升级"),
+            Map.entry("level", "等级"),
+            Map.entry("health", "生命值"),
+            Map.entry("mood", "心情"),
+            Map.entry("status", "状态"),
+            Map.entry("actions", "操作"),
+            Map.entry("details", "详情"),
+            Map.entry("manage", "管理"),
+            Map.entry("tokens", "代币"),
+            Map.entry("pet tokens", "宠物代币"),
+            Map.entry("pet token", "宠物代币"),
+            Map.entry("pet slots", "宠物槽位"),
+            Map.entry("pet slot", "宠物槽位"),
+            Map.entry("owned", "已拥有"),
+            Map.entry("not owned", "未拥有"),
+            Map.entry("insufficient rubies", "红宝石不足"),
+            Map.entry("not enough rubies", "红宝石不足"),
+            Map.entry("refresh", "刷新"),
+            Map.entry("reroll", "重抽"),
+            Map.entry("empty", "空"),
+            Map.entry("none", "无")
     );
 
     /** 打击乐/音序器行标签：即便以纯文本独立出现在 DialogScreen 中也保持原英文，绝不机翻成“水花/崩溃/陷阱/踢出”。 */
@@ -259,8 +355,8 @@ public final class DialogOverlay {
         }
         try {
             Font font = mc.font;
-            if (containsComposerFont(seq)) {
-                return renderComposerLine(collector, font, align, x, y, params, seq, cfg.useDefaultFontForChinese);
+            if (containsDialogPuaFont(seq)) {
+                return renderDialogPuaLine(collector, font, align, x, y, params, seq, cfg.useDefaultFontForChinese);
             }
             return renderPlainDialogLine(collector, font, align, x, y, params, seq, cfg.useDefaultFontForChinese);
         } catch (Throwable ignored) {
@@ -268,7 +364,7 @@ public final class DialogOverlay {
         }
     }
 
-    private static boolean renderComposerLine(
+    private static boolean renderDialogPuaLine(
             ActiveTextCollector collector,
             Font font,
             TextAlignment align,
@@ -288,9 +384,14 @@ public final class DialogOverlay {
         for (ComposerSpan span : parsed.spans) {
             int drawY = y + (VANILLA_ASCENT - span.strip.ascent);
             float spanCenterX = left + (span.minX + span.maxX) * 0.5f;
-            updateSectionFrame(drawY);
-            recordSectionHeader(span.text, spanCenterX, drawY);
-            String zh = translateComposerLabel(span.text, sectionContext(spanCenterX, drawY));
+            String zh;
+            if (span.strip.font == DialogFont.COMPOSER) {
+                updateSectionFrame(drawY);
+                recordSectionHeader(span.text, spanCenterX, drawY);
+                zh = translateComposerLabel(span.text, sectionContext(spanCenterX, drawY));
+            } else {
+                zh = translateDialogLabel(span.text);
+            }
             if (zh == null || zh.isBlank() || zh.equalsIgnoreCase(span.text)) {
                 continue;
             }
@@ -313,7 +414,10 @@ public final class DialogOverlay {
             for (int slot : span.slots) {
                 maskedSlots.set(slot);
             }
-            int drawX = Math.round(left + span.minX + (visualWidth - zhWidth) * 0.5f);
+            boolean centerAlign = shouldCenterSpan(span, parsed.petsCenteredRow);
+            int drawX = centerAlign
+                    ? Math.round(left + span.minX + (visualWidth - zhWidth) * 0.5f)
+                    : Math.round(left + span.minX);
             draws.add(new OverlayDraw(zhComp.getVisualOrderText(), drawX, drawY));
         }
         if (draws == null || draws.isEmpty()) {
@@ -460,13 +564,21 @@ public final class DialogOverlay {
         }
         String lower = trimmed.toLowerCase(Locale.ROOT);
         if ("medium".equals(lower)) {
-            if ("note length".equals(section)) {
-                return "中";
-            }
             if ("tempo".equals(section)) {
                 return "中速";
             }
-            return "中等";
+            // 新版作曲台节奏改用 BPM 数值并隐藏了 Note Length 标题，单独出现的 Medium 即音符长度“中”
+            return "中";
+        }
+        Matcher vol = COMPOSER_VOL_PATTERN.matcher(trimmed);
+        if (vol.matches()) {
+            return "音量 " + vol.group(1);
+        }
+        Matcher fade = COMPOSER_FADE_PATTERN.matcher(trimmed);
+        if (fade.matches()) {
+            String unit = fade.group(2);
+            String zhUnit = unit == null ? "" : ("s".equalsIgnoreCase(unit) ? "秒" : ("b".equalsIgnoreCase(unit) ? "拍" : unit));
+            return "淡出 " + fade.group(1) + zhUnit;
         }
         return lookupDialogTerm(lower);
     }
@@ -503,7 +615,7 @@ public final class DialogOverlay {
             return null;
         }
         String lower = trimmed.toLowerCase(Locale.ROOT);
-        if (COMPOSER_PROTECTED_LABELS.contains(lower)) {
+        if (COMPOSER_PROTECTED_LABELS.contains(lower) || NameGuard.isOnlyName(trimmed)) {
             return null;
         }
         String direct = lookupDialogTerm(lower);
@@ -533,18 +645,35 @@ public final class DialogOverlay {
         return parsed;
     }
 
-    static boolean isComposerFont(FontDescription font) {
+    static DialogFont dialogFontOf(FontDescription font) {
         if (!(font instanceof FontDescription.Resource res)) {
-            return false;
+            return null;
         }
         Identifier id = res.id();
-        return id != null && "minecraft".equals(id.getNamespace()) && COMPOSER_FONT_PATH.equals(id.getPath());
+        if (id == null || !"minecraft".equals(id.getNamespace())) {
+            return null;
+        }
+        String path = id.getPath();
+        if (COMPOSER_FONT_PATH.equals(path)) {
+            return DialogFont.COMPOSER;
+        }
+        if (PETS_FONT_PATH.equals(path)) {
+            return DialogFont.PETS;
+        }
+        if (KIT_FONT_PATH.equals(path)) {
+            return DialogFont.KIT;
+        }
+        return null;
     }
 
-    private static boolean containsComposerFont(FormattedCharSequence seq) {
+    static boolean isComposerFont(FontDescription font) {
+        return dialogFontOf(font) == DialogFont.COMPOSER;
+    }
+
+    private static boolean containsDialogPuaFont(FormattedCharSequence seq) {
         boolean[] found = {false};
         seq.accept((index, style, cp) -> {
-            if (isComposerFont(style == null ? null : style.getFont())) {
+            if (dialogFontOf(style == null ? null : style.getFont()) != null) {
                 found[0] = true;
                 return false;
             }
@@ -553,20 +682,49 @@ public final class DialogOverlay {
         return found[0];
     }
 
-    private static boolean isComposerSpace(int cp) {
-        return cp == ' '
-                || cp == 0x200C
-                || cp == 0x200B
-                || cp == 0xE020
+    private static boolean isDialogSpace(DialogFont kind, int cp) {
+        if (cp == ' ' || cp == 0x200C || cp == 0x200B || (cp >= 0xF800 && cp <= 0xF83F)) {
+            return true;
+        }
+        if (kind == DialogFont.KIT) {
+            return cp == 0xE020 || cp == 0xE100;
+        }
+        return cp == 0xE020
                 || (cp >= 0xE030 && cp <= 0xE038)
                 || (cp >= 0xE040 && cp <= 0xE048);
     }
 
     static TextStrip stripOf(int cp) {
-        for (TextStrip strip : TextStrip.VALUES) {
-            if (cp >= strip.base && cp < strip.base + STRIP_LEN) {
-                return strip;
+        return stripOf(DialogFont.COMPOSER, cp);
+    }
+
+    static TextStrip stripOf(DialogFont kind, int cp) {
+        if (kind == null) {
+            return null;
+        }
+        if (kind == DialogFont.COMPOSER) {
+            for (TextStrip strip : COMPOSER_STRIPS) {
+                if (cp >= strip.base && cp < strip.base + STRIP_LEN) {
+                    return strip;
+                }
             }
+            return null;
+        }
+        if (kind == DialogFont.PETS) {
+            if (cp >= 0xE200 && cp < 0xE200 + PETS_STRIP_COUNT * PETS_STRIP_STRIDE) {
+                int idx = (cp - 0xE200) / PETS_STRIP_STRIDE;
+                int off = (cp - 0xE200) % PETS_STRIP_STRIDE;
+                return off < STRIP_LEN ? PETS_PLAIN_STRIPS[idx] : null;
+            }
+            if (cp >= 0xE600 && cp < 0xE600 + PETS_STRIP_COUNT * PETS_STRIP_STRIDE) {
+                int idx = (cp - 0xE600) / PETS_STRIP_STRIDE;
+                int off = (cp - 0xE600) % PETS_STRIP_STRIDE;
+                return off < STRIP_LEN ? PETS_SHADOW_STRIPS[idx] : null;
+            }
+            return null;
+        }
+        if (kind == DialogFont.KIT) {
+            return cp >= KIT_LABEL_STRIP.base && cp < KIT_LABEL_STRIP.base + STRIP_LEN ? KIT_LABEL_STRIP : null;
         }
         return null;
     }
@@ -575,11 +733,46 @@ public final class DialogOverlay {
         return (char) (0x21 + (cp - strip.base));
     }
 
+    /**
+     * 判断 PUA 文本条应居中还是左对齐：
+     * - 作曲台与带阴影文字（标题/启用按钮）始终居中；
+     * - {@code dialogs/pets} 中无阴影的表单标签（如 Price / You have / 状态栏）在非按钮/标题行时左对齐，
+     *   与下方深色信息框或左侧状态图标精准齐边；禁用按钮行仍保持居中。
+     */
+    static boolean shouldCenterSpan(ComposerSpan span, boolean petsCenteredRow) {
+        if (span.strip.font != DialogFont.PETS) {
+            return true;
+        }
+        return span.strip.hasShadow || petsCenteredRow;
+    }
+
+    /** {@code dialogs/pets} 中属于顶栏标题、按钮或宠物卡片的行条 PUA 码点（行内文字居中）。 */
+    private static boolean isPetsCenteredRowGlyph(int cp) {
+        return (cp >= 0xEA00 && cp <= 0xEA01)      // page topbar
+                || (cp >= 0xEA0A && cp <= 0xEA10)  // page buttons (green/grey/red)
+                || (cp >= 0xEA20 && cp <= 0xEA21)  // page_dead topbar
+                || (cp >= 0xEA2C && cp <= 0xEA30)  // page_dead disabled grey + red buttons
+                || (cp >= 0xEB00 && cp <= 0xEB01)  // list topbar
+                || (cp >= 0xEB0E && cp <= 0xEB10)  // list pagination bar
+                || (cp >= 0xEB80 && cp <= 0xEB81)  // shop topbar
+                || (cp >= 0xEB8C && cp <= 0xEB8E)  // shop Cancel / Adopt buttons
+                || (cp >= 0xEBA0 && cp <= 0xEBA1)  // shop_poor topbar
+                || (cp >= 0xEBAC && cp <= 0xEBAE)  // shop_poor Cancel / disabled Adopt buttons
+                || (cp >= 0xEC00 && cp <= 0xEC3F)  // pet list cards
+                || (cp >= 0xED00 && cp <= 0xED01)  // peanut shop topbar
+                || (cp >= 0xED0C && cp <= 0xED0D)  // peanut shop bottom buttons
+                || (cp >= 0xED80 && cp <= 0xED81)  // peanut_heal topbar
+                || (cp >= 0xED87 && cp <= 0xED88)  // peanut_heal button
+                || (cp >= 0xEDA0 && cp <= 0xEDA1)  // peanut_heal_done topbar
+                || (cp >= 0xEDA7 && cp <= 0xEDA8); // peanut_heal_done disabled button
+    }
+
     static ParsedComposer parseComposer(FormattedCharSequence seq, AdvanceLookup advances) {
         List<ComposerSpan> spans = new ArrayList<>();
         float[] cursorX = {0.0f};
         int[] slotIdx = {0};
         SpanBuilder[] holder = {null};
+        boolean[] petsCenteredRow = {false};
 
         seq.accept((index, style, cp) -> {
             int slot = slotIdx[0]++;
@@ -590,19 +783,23 @@ public final class DialogOverlay {
             float gx = cursorX[0];
             cursorX[0] = gx + adv;
 
-            if (!isComposerFont(font)) {
+            DialogFont kind = dialogFontOf(font);
+            if (kind == null) {
                 if (holder[0] != null) {
                     finishSpan(holder[0], spans);
                     holder[0] = null;
                 }
                 return true;
             }
+            if (kind == DialogFont.PETS && isPetsCenteredRowGlyph(cp)) {
+                petsCenteredRow[0] = true;
+            }
 
-            if (isComposerSpace(cp) || (adv <= 0.0f && adv >= -2.0f && cp > 0x7E)) {
+            if (isDialogSpace(kind, cp) || (adv <= 0.0f && adv >= -2.0f && cp > 0x7E)) {
                 return true;
             }
 
-            TextStrip strip = stripOf(cp);
+            TextStrip strip = stripOf(kind, cp);
             if (strip == null || adv <= 0.0f || adv > MAX_GLYPH_ADVANCE) {
                 if (holder[0] != null) {
                     finishSpan(holder[0], spans);
@@ -642,7 +839,7 @@ public final class DialogOverlay {
         if (holder[0] != null) {
             finishSpan(holder[0], spans);
         }
-        return new ParsedComposer(seq, spans);
+        return new ParsedComposer(seq, spans, petsCenteredRow[0]);
     }
 
     private static void finishSpan(SpanBuilder b, List<ComposerSpan> out) {
@@ -697,19 +894,36 @@ public final class DialogOverlay {
         return (cp >= 0xE000 && cp <= 0xF8FF) || cp >= 0xF0000;
     }
 
-    enum TextStrip {
-        PACK(0xE1A0, 14, true),
-        BODY(0xE200, 7, false),
-        TITLE(0xE280, 9, true),
-        BUTTON(0xE300, 11, true),
-        PAGER(0xE380, 10, true);
+    enum DialogFont {
+        COMPOSER,
+        PETS,
+        KIT
+    }
 
-        static final TextStrip[] VALUES = values();
+    private static final TextStrip[] COMPOSER_STRIPS = {
+            new TextStrip(DialogFont.COMPOSER, 0xE1A0, 14, true),
+            new TextStrip(DialogFont.COMPOSER, 0xE200, 7, false),
+            new TextStrip(DialogFont.COMPOSER, 0xE280, 9, true),
+            new TextStrip(DialogFont.COMPOSER, 0xE300, 11, true),
+            new TextStrip(DialogFont.COMPOSER, 0xE380, 10, true)
+    };
+
+    private static TextStrip[] buildPetsStrips(int firstBase, int firstAscent, boolean hasShadow) {
+        TextStrip[] arr = new TextStrip[PETS_STRIP_COUNT];
+        for (int i = 0; i < PETS_STRIP_COUNT; i++) {
+            arr[i] = new TextStrip(DialogFont.PETS, firstBase + i * PETS_STRIP_STRIDE, firstAscent + i, hasShadow);
+        }
+        return arr;
+    }
+
+    static final class TextStrip {
+        final DialogFont font;
         final int base;
         final int ascent;
         final boolean hasShadow;
 
-        TextStrip(int base, int ascent, boolean hasShadow) {
+        TextStrip(DialogFont font, int base, int ascent, boolean hasShadow) {
+            this.font = font;
             this.base = base;
             this.ascent = ascent;
             this.hasShadow = hasShadow;
@@ -762,7 +976,7 @@ public final class DialogOverlay {
         }
     }
 
-    record ParsedComposer(FormattedCharSequence seq, List<ComposerSpan> spans) {
+    record ParsedComposer(FormattedCharSequence seq, List<ComposerSpan> spans, boolean petsCenteredRow) {
     }
 
     private record OverlayDraw(FormattedCharSequence seq, int x, int y) {

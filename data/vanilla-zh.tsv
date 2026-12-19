@@ -3302,8 +3302,6 @@ Language...	语言…	options.language
 Language translations may not be 100%% accurate.	语言翻译不一定100%%准确。	options.languageWarning
 Menu/Dock Visibility	菜单/程序坞可见性	options.macFullscreenMenuVisibility
 Main Hand	主手	options.mainHand
-Left	左手	options.mainHand.left
-Right	右手	options.mainHand.right
 Anisotropic Filtering	各向异性过滤	options.maxAnisotropy
 Mipmap Levels	Mipmap级别	options.mipmapLevels
 Cape	披风	options.modelPart.cape

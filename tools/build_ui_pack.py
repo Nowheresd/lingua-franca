@@ -38,7 +38,7 @@ DEFAULT_ICON_SRC = Path(__file__).resolve().parent.parent / "docs" / "brand" / "
 
 PACK_MCMETA = {
     "pack": {
-        "description": "§aLingua Franca §7· 起源领域 UI 汉化\n§82x 高清界面贴图 (v0.0.5-beta)",
+        "description": "§aLingua Franca §7· 起源领域 UI 汉化\n§82x 高清界面贴图 (v0.0.6-beta)",
         "min_format": [75, 0],
         "max_format": [199, 99],
     }
@@ -95,10 +95,42 @@ ZH_CN_LANG: Dict[str, str] = {
     "advancements.toast.challenge": "§e徽章已完成！",
     "advancements.toast.goal": "§e徽章进度！",
     "gui.advancements": "个人资料",
+    "key.advancements": "个人资料菜单",
+    "biome.originrealms.aether": "天境",
+    "biome.originrealms.aether_meadows": "天境草甸",
+    "biome.originrealms.aether_overgrowth": "天境密林",
+    "biome.originrealms.aether_springs": "天境泉谷",
+    "biome.originrealms.autumn_forest": "秋日森林",
+    "biome.originrealms.badlands_oasis": "恶地绿洲",
+    "biome.originrealms.badlands_river": "恶地河流",
+    "biome.originrealms.bandit_dungeon": "幽灵尖塔",
+    "biome.originrealms.blighted_badlands": "枯疫恶地",
+    "biome.originrealms.cold_autumn_forest": "寒带秋林",
+    "biome.originrealms.cold_birch_forest": "寒带桦木林",
+    "biome.originrealms.cold_maple_forest": "寒带枫树林",
+    "biome.originrealms.depths": "深渊",
+    "biome.originrealms.desert_river": "沙漠河流",
+    "biome.originrealms.foothills": "山麓丘陵",
+    "biome.originrealms.frosted_taiga": "霜雪针叶林",
+    "biome.originrealms.glen": "幽谷",
+    "biome.originrealms.ice_caves": "冰洞",
+    "biome.originrealms.jungle_island": "丛林岛",
+    "biome.originrealms.jungle_oasis": "丛林绿洲",
+    "biome.originrealms.maple_forest": "枫树林",
+    "biome.originrealms.mountain_valley": "山谷",
+    "biome.originrealms.oasis": "绿洲",
+    "biome.originrealms.old_growth_forest": "原始森林",
+    "biome.originrealms.scoria_caves": "熔渣洞穴",
+    "biome.originrealms.spawn_cemetery": "掘墓人墓地",
+    "biome.originrealms.spawn_forest": "老獾森林",
+    "biome.originrealms.spawn_indoors": "起源群岛",
+    "biome.originrealms.spawn_outdoors": "起源群岛",
+    "biome.originrealms.underground": "盆地",
     "subtitles.originrealms.boss_music.bandit_intro": " ",
     "subtitles.originrealms.boss_music.music_1": " ",
     "subtitles.originrealms.boss_music.music_2": " ",
     "subtitles.originrealms.boss_music.music_transition": " ",
+    "subtitles.originrealms.entity.santa_arthur.laugh": "圣诞老人亚瑟：笑声",
 }
 
 # Common Origin Realms UI palette colors
@@ -718,7 +750,7 @@ PATCHES: Tuple[TexturePatch, ...] = (
     ),
     menu_patch(
         "navigator/public_realms/background.png",
-        topbar("公开领域"),
+        topbar("公开领域", has_coin=True),
         left_label("精选领域", (8, 46, 92, 54), bg=BG_MID_166),
         left_label("公开领域", (7, 85, 76, 93), bg=BG_LIGHT),
     ),
@@ -1045,7 +1077,8 @@ PATCHES: Tuple[TexturePatch, ...] = (
             inpaint_exclude=(BLACK, (255, 198, 86, 255)),
             align="center",
         ),
-        button((9, 146, 167, 161), "代币", spacing=4),
+        button((9, 146, 77, 161), "兑换", spacing=4),
+        button((99, 146, 167, 161), "提取", spacing=4),
     ),
     menu_patch(
         "wardrobe/cosmetics/background_hats.png",
@@ -1267,6 +1300,11 @@ PATCHES: Tuple[TexturePatch, ...] = (
         "realms/home/settings/reset_confirm.png",
         modal_title("重置维度", 59, 70),
         preview_crop_1x=(16, 48, 160, 128),
+    ),
+    menu_patch(
+        "preview_disc/background.png",
+        topbar("乐器", spacing=4),
+        preview_crop_1x=(0, 12, 176, 120),
     ),
     # ======================== 13. Badges & Enchanting Sidebar (4) ========================
     custom_ui_patch(
@@ -2376,11 +2414,43 @@ PATCHES: Tuple[TexturePatch, ...] = (
         ),
         preview_crop_1x=(0, 9, 176, 108),
     ),
-    # ======================== 19. HUD Prompts & Realm Creation / Reset (15) ========================
+    custom_ui_patch(
+        "pets/detail.png",
+        button((62, 24, 113, 39), "召唤", fill=BG_LIGHT, fg=TEXT_GRAY_139, spacing=4),
+        button((116, 24, 167, 39), "收起", fill=BG_LIGHT, fg=TEXT_GRAY_139, spacing=4),
+        button((62, 42, 113, 57), "待命", fill=BG_LIGHT, fg=TEXT_GRAY_139, spacing=4),
+        button((116, 42, 167, 57), "回窝", fill=BG_LIGHT, fg=TEXT_GRAY_139, spacing=4),
+        button((62, 60, 113, 75), "设窝", fill=BG_LIGHT, fg=TEXT_GRAY_139, spacing=4),
+        button((116, 60, 167, 75), "重命名", fill=BG_LIGHT, fg=TEXT_GRAY_139, spacing=2),
+        button((8, 78, 59, 93), "返回", fill=BG_LIGHT, fg=TEXT_GRAY_139, spacing=4),
+        button((62, 78, 113, 93), "皮肤", fill=BG_LIGHT, fg=TEXT_GRAY_139, spacing=4),
+        button((116, 78, 167, 93), "炫彩", fill=BG_LIGHT, fg=TEXT_GRAY_139, spacing=4),
+        preview_crop_1x=(0, 6, 176, 108),
+    ),
+    custom_ui_patch(
+        "boss_bar/krampus_title.png",
+        (
+            [EraseRule(box=(0, 0, 64, 13), colors=(WHITE, (29, 29, 29, 255)), fill=(0, 0, 0, 0))],
+            [
+                LabelRule(
+                    text="坎卜斯",
+                    box_1x=(0, 1, 64, 12),
+                    color=WHITE,
+                    shadow_color=(29, 29, 29, 255),
+                    shadow_offset_2x=(2, 2),
+                    bold_2x=True,
+                    letter_spacing_2x=6,
+                )
+            ],
+        ),
+        preview_crop_1x=(0, 0, 65, 14),
+        preserve_bbox_anchors=True,
+    ),
+    # ======================== 19. HUD Prompts & Realm Creation / Reset (16) ========================
     # Intentionally NOT patched (keep native pixel-art English badges crisp & proportional):
     # - custom_ui/rank_*.png (VIP/PRO/MVP/ELITE/ULTRA/MYTHIC/PLAYER)
     # - custom_ui/chat_tags/*.png & generated:block_tooltip copies (COMMON/RARE/EPIC/LEGENDARY/...)
-    # - custom_ui/lore_*.png & generated:block_tooltip copies (PAINTABLE/CROP/FRAGMENT/RELIC/NOT OWNED)
+    # - custom_ui/lore_*.png & generated:block_tooltip copies (PAINTABLE/PLACEABLE/CROP/FRAGMENT/RELIC/NOT OWNED)
     # - custom_ui/tooltip_tags/*.png (+12%..+50% BONUS, MOST POPULAR, TOP VALUE)
     # - custom_ui/role_*.png (OWNER/RESIDENT/TRUSTED/VISITOR)
     # - custom_ui/tag_*.png, title_chatroom.png, type_discord.png (AFK/PARTY/CHATROOM/STAFF)
@@ -3240,6 +3310,44 @@ def apply_patch(
     return out, orig_bbox, new_bbox or expected_bbox
 
 
+def mirror_raised_variant(
+    orig_base_raw: bytes,
+    orig_raised_raw: bytes,
+    patched_img: Image.Image,
+    scale: int,
+    check_bbox: bool,
+    raised_path: str,
+) -> Image.Image:
+    """Mirror a patched 2x base menu onto its generated raised_fonts Anvil variant,
+    preserving any transparent Anvil input cutout pixels verbatim."""
+    base_im = Image.open(io.BytesIO(orig_base_raw)).convert("RGBA")
+    raised_im = Image.open(io.BytesIO(orig_raised_raw)).convert("RGBA")
+    if base_im.size != raised_im.size:
+        raise ValueError(f"Size mismatch for raised variant {raised_path}: {base_im.size} vs {raised_im.size}")
+    w, h = base_im.size
+    bp = base_im.load()
+    rp = raised_im.load()
+    out = patched_img.copy()
+    op = out.load()
+    for y in range(h):
+        for x in range(w):
+            c = rp[x, y]
+            if c != bp[x, y]:
+                oy0, ox0 = y * scale, x * scale
+                for dy in range(scale):
+                    for dx in range(scale):
+                        op[ox0 + dx, oy0 + dy] = c
+    orig_bbox = raised_im.getbbox()
+    if check_bbox and orig_bbox is not None:
+        expected = tuple(v * scale for v in orig_bbox)
+        actual = out.getbbox()
+        if actual != expected:
+            raise RuntimeError(
+                f"Raised-font bbox drift on {raised_path}: expected {expected}, got {actual}"
+            )
+    return out
+
+
 def collect_all_chars(patches: Sequence[TexturePatch]) -> str:
     parts: List[str] = []
     for p in patches:
@@ -3379,6 +3487,17 @@ def main() -> int:
         lang_bytes = json.dumps(ZH_CN_LANG, ensure_ascii=False, indent=2).encode("utf-8")
         out_zip.writestr("assets/minecraft/lang/zh_cn.json", lang_bytes)
 
+        # Index generated raised_fonts Anvil variants mirroring assets/minecraft/textures/...
+        raised_by_base: Dict[str, List[str]] = {}
+        for member in sorted(rp_reader._infos):
+            if member.startswith("assets/generated/textures/raised_fonts/") and member.endswith(".png"):
+                parts = member.split("/", 6)
+                if len(parts) == 7 and parts[5] == "minecraft":
+                    base_key = f"assets/minecraft/textures/{parts[6]}"
+                    raised_by_base.setdefault(base_key, []).append(member)
+
+        written_pngs = 0
+        mirrored_raised = 0
         for patch in patches:
             raw = rp_reader.read(patch.source)
             img, orig_bbox, new_bbox = apply_patch(raw, patch, renderer)
@@ -3386,7 +3505,19 @@ def main() -> int:
             img.save(buf, format="PNG", optimize=True)
             png_bytes = buf.getvalue()
             out_zip.writestr(patch.source, png_bytes)
+            written_pngs += 1
             rendered_items.append((patch, img))
+
+            for raised_path in raised_by_base.get(patch.source, ()):
+                raised_raw = rp_reader.read(raised_path)
+                raised_img = mirror_raised_variant(
+                    raw, raised_raw, img, patch.scale, patch.check_bbox, raised_path
+                )
+                rbuf = io.BytesIO()
+                raised_img.save(rbuf, format="PNG", optimize=True)
+                out_zip.writestr(raised_path, rbuf.getvalue())
+                written_pngs += 1
+                mirrored_raised += 1
 
             if args.preview_dir is not None:
                 cx0, cy0, cx1, cy1 = patch.preview_crop_1x
@@ -3401,7 +3532,10 @@ def main() -> int:
     if args.preview_sheets is not None:
         save_preview_sheets(rendered_items, args.preview_sheets)
 
-    print(f"Pack written: {args.out} ({args.out.stat().st_size} bytes, {len(patches)} PNGs, all 2x bbox checks passed)")
+    print(
+        f"Pack written: {args.out} ({args.out.stat().st_size} bytes, "
+        f"{written_pngs} PNGs [{len(patches)} base + {mirrored_raised} raised_fonts], all 2x bbox checks passed)"
+    )
     return 0
 
 
