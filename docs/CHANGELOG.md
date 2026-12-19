@@ -13,7 +13,8 @@
 - **高歧义短词防护与词库全面脱敏刷新**：
   - `TextTranslator.lookup()` 新增 `ISOLATED_SKIP_WORDS` 与非 Wynncraft 独立全大写等级词拦截，防止本机旧缓存里残留的 `left → 左`、`in → 输入`、`and → 和`、`from → 来自` 在样式拆分时复活；
   - 清理 `data/vanilla-zh.tsv` 中语境锁死词条（移除 `Light/Thing/Flow/Fancy/Fast/Current/AFK/Full`，修正 `Combat/Normal/Never/Visibility/Limited`），扩充 `Glossary.COMPOSE_SKIP_WORDS`；
-  - 起源领域社区词库升级为 **`originrealms-zh-dict-0.0.7-beta.tsv`（6,208 条唯一词条）**，剔除出站私聊、玩家对话、动态倒计时、语气词、等级词与过时误译，合入最新宠物/冬季/乐谱/`WASD 平移`/`# of # left/sold` 模板。
+  - 起源领域社区词库升级为 **`originrealms-zh-dict-0.0.7-beta.tsv`（6,116 条唯一词条）**，剔除出站私聊、玩家对话、动态倒计时、语气词、等级词、半英半中残词与过时误译，合入最新宠物/冬季/乐谱/`WASD 平移`/`# of # left/sold`/附魔书/灵魂模板；
+  - 加固 `Glossary.compose()`（禁止保留未匹配英文介词/词与属格 `'s`）及 `TranslationEngine` 缓存残词拦截（自动跳过历史 `书 of 护腿`、`灵魂 of 洞穴蜘蛛`、`左键点击 to 查看资料` 等旧脏条目）。
 - **本地 UI 汉化包生成脚本版本号同步**：
   - `tools/build_ui_pack.py` 的 `pack.mcmeta` 版本号同步更新为 **`v0.0.7-beta`**（218 张 2× 贴图，对应 Origin Realms 资源包 `5cc9070e`）。
 
@@ -27,7 +28,8 @@
   - Generalized status suffixes beyond `left`/`remaining` to cover `sold`, `used`, `claimed`, `collected`, `completed`, `unlocked`, `owned`, `found`, `purchased`/`bought`, `earned`, `crafted`, `placed`, `caught`, `mined`, `harvested`, `available`, and standalone `X of Y → X / Y` (`36 of 400 left → 剩余 36 / 400`, `367 of 400 sold → 已售出 367 / 400`), preserving per-span colors without swallowing `left-click` or `367 of 400 players`.
 - **Short-Word Poison Guards & Refreshed Community Dictionary**:
   - Added `ISOLATED_SKIP_WORDS` and non-Wynncraft standalone uppercase rank guards in `TextTranslator.lookup()`; cleaned context-locked entries from `data/vanilla-zh.tsv` and expanded `Glossary.COMPOSE_SKIP_WORDS`;
-  - Updated the Origin Realms community dictionary to **`originrealms-zh-dict-0.0.7-beta.tsv` (6,208 unique entries)** — merged latest Pets/Winter/Composer/`WASD 平移`/`# of # left/sold` templates while stripping outbound DMs, player chat, fillers, rank words, and outdated mistranslations.
+  - Updated the Origin Realms community dictionary to **`originrealms-zh-dict-0.0.7-beta.tsv` (6,116 unique entries)** — merged latest Pets/Winter/Composer/`WASD 平移`/`# of # left/sold`/Enchanting Books/Mob Souls templates while stripping outbound DMs, player chat, fillers, rank words, half-translated compose artifacts, and outdated mistranslations;
+  - Hardened `Glossary.compose()` (rejects unmatched English words and possessive `'s`) and added a stale half-translated artifact guard in `TranslationEngine`.
 - **Companion UI Pack Generator**:
   - Bumped `tools/build_ui_pack.py`'s `pack.mcmeta` label to **`v0.0.7-beta`** (218 2× textures synced to Origin Realms pack `5cc9070e`).
 

@@ -21,6 +21,13 @@ public final class Glossary {
             "light", "thing", "flow", "current", "never", "limited", "visibility", "combat", "normal",
             "use", "run", "pan", "tab", "fine", "mm"
     );
+    /** compose() 中允许原样保留的未匹配英文专名/缩写/键位（其余未匹配英文词一律放弃拼词，交回词表或大模型整句翻译）。 */
+    private static final Set<String> ALLOWED_COMPOSE_UNMATCHED = Set.of(
+            "or", "vip", "pro", "mvp", "elite", "ultra", "mythic", "bpm", "vol",
+            "xp", "hp", "mp", "afk", "wasd", "shift", "ctrl", "alt", "tab", "esc",
+            "npc", "pvp", "pve", "id", "ui", "hud", "fps", "tps", "cosmo", "discord", "rotm",
+            "ii", "iii", "iv", "vi", "vii", "viii", "ix", "xi", "xii", "xv", "xx"
+    );
     public record Composition(String text, double coverage) {
     }
 
@@ -135,11 +142,47 @@ public final class Glossary {
                 matched += Normalizer.letterCount(s.substring(i, i + bestLen));
                 i += bestLen;
             } else {
+                // 拦截所有未匹配的英文词与属格 's（防止 "Book of Leggings" → "书 of 护腿"、"Soul of Cave Spider" → "灵魂 of 洞穴蜘蛛"、"Peanut's Pets" → "花生's 宠物"）
+                if ((start == '\'' || start == '\u2019')
+                        && i + 1 < lenTotal && (lower.charAt(i + 1) == 's')
+                        && (i + 2 >= lenTotal || !Character.isLetterOrDigit(s.charAt(i + 2)))) {
+                    return new Composition(s, 0.0);
+                }
+                if (isAsciiLetter(start)) {
+                    int end = i + 1;
+                    while (end < lenTotal && isAsciiLetter(s.charAt(end))) {
+                        end++;
+                    }
+                    int wordLen = end - i;
+                    if (!isAllowedUnmatched(s, lower, i, end, wordLen)) {
+                        return new Composition(s, 0.0);
+                    }
+                    out.append(s, i, end);
+                    i = end;
+                    continue;
+                }
                 out.append(start);
                 i++;
             }
         }
         return new Composition(tighten(out.toString()), (double) matched / total);
+    }
+
+    private static boolean isAsciiLetter(char c) {
+        return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+    }
+
+    private static boolean isAllowedUnmatched(String orig, String lower, int start, int end, int wordLen) {
+        if (wordLen == 1) {
+            char c = orig.charAt(start);
+            // 数字紧跟的单字母单位/倍数字母（如 3x、5s、10m、2h、4d、1k）放行
+            if (start > 0 && Character.isDigit(orig.charAt(start - 1))) {
+                return true;
+            }
+            // 独立罗马数字 I / V / X 放行；a / A / i 等虚词或单字母一律拒绝拼词
+            return c == 'I' || c == 'V' || c == 'X';
+        }
+        return ALLOWED_COMPOSE_UNMATCHED.contains(lower.substring(start, end));
     }
 
     private static String tighten(String s) {

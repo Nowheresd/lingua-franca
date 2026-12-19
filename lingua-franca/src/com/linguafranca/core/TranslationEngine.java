@@ -22,6 +22,13 @@ import java.util.concurrent.atomic.AtomicLong;
  */
 public final class TranslationEngine implements Closeable {
     public enum Source { CACHE, GLOSSARY, MACHINE, NONE }
+    /** 拦截历史 compose() 污染写入本地缓存或旧社区词库的半英半中残词（如 "书 of 护腿"、"灵魂 of 洞穴蜘蛛"、"左键点击 to 查看资料"）。 */
+    private static final java.util.regex.Pattern HALF_TRANSLATED_ARTIFACT = java.util.regex.Pattern.compile(
+            "(?i)(?:[\\u4e00-\\u9fff]\\s+(?:of|to|the|and|in|for|with|on|at|by|from|into|onto|as|is|are)\\s+[\\u4e00-\\u9fff]|[\\u4e00-\\u9fff]['\\u2019]s\\s+[\\u4e00-\\u9fff])");
+
+    private static boolean isHalfTranslatedArtifact(String zh) {
+        return zh != null && HALF_TRANSLATED_ARTIFACT.matcher(zh).find();
+    }
 
     /** pending=true 表示"这次没有，后台已经在翻了"。 */
     public record Result(String original, String text, Source source, long millis, boolean pending) {
@@ -174,8 +181,8 @@ public final class TranslationEngine implements Closeable {
             return new Result(clean, composed.text(), Source.GLOSSARY, millis(t0), false);
         }
 
-        // 3. 本地持久缓存（含历史机翻与导入的社区词库），命中即零 token
-        if (hit != null) {
+        // 3. 本地持久缓存（含历史机翻与导入的社区词库），命中即零 token；跳过旧版 compose() 残留的半英半中脏条目
+        if (hit != null && !isHalfTranslatedArtifact(hit.text())) {
             cacheHits.incrementAndGet();
             return new Result(clean, TermFix.apply(hit.text()), Source.CACHE, millis(t0), false);
         }
