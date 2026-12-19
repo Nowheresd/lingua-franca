@@ -446,3 +446,15 @@ Click, then click where the fade should end	点击后，再点击淡出应结束
 # hours left	剩余 # 小时	服务器
 # minutes left	剩余 # 分钟	服务器
 # seconds left	剩余 # 秒	服务器
+# of # sold	已售出 # / #	服务器
+# out of # sold	已售出 # / #	服务器
+# / # sold	已售出 # / #	服务器
+#/# sold	已售出 #/#	服务器
+# sold	已售出 #	服务器
+# of # collected	已收集 # / #	服务器
+# of # completed	已完成 # / #	服务器
+# of # unlocked	已解锁 # / #	服务器
+# of # claimed	已领取 # / #	服务器
+# of # owned	已拥有 # / #	服务器
+# of # found	已发现 # / #	服务器
+# of # used	已使用 # / #	服务器

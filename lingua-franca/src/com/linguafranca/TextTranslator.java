@@ -2785,9 +2785,9 @@ public final class TextTranslator {
     private static final java.util.regex.Pattern PURE_PERCENT_PART =
             java.util.regex.Pattern.compile("^ ?[+-]?\\d+(?:[.,]\\d+)?% ?$");
     private static final java.util.regex.Pattern STOCK_LEFT_HINT =
-            java.util.regex.Pattern.compile("(?i)\\b\\d[\\d,]*(?:\\s*(?:/|out\\s+of|of)\\s*\\d[\\d,]*|\\s+(?:uses?|charges?|slots?|items?|days?|hours?|minutes?|seconds?))?\\s+(?:left|remaining)\\b");
+            java.util.regex.Pattern.compile("(?i)\\b\\d[\\d,]*(?:\\s*(?:/|out\\s+of|of)\\s*\\d[\\d,]*(?:\\s+(?:left|remaining|sold|used|claimed|collected|completed|unlocked|owned|found|purchased|bought|earned|crafted|placed|caught|mined|harvested|available))?|(?:\\s+(?:uses?|charges?|slots?|items?|days?|hours?|minutes?|seconds?))?\\s+(?:left|remaining|sold|used|claimed|collected|completed|unlocked|owned|found|purchased|bought|earned|crafted|placed|caught|mined|harvested|available))\\b");
     private static final java.util.regex.Pattern STOCK_LEFT_GROUP =
-            java.util.regex.Pattern.compile("(?i)^(\\s*)(\\d[\\d,]*)(?:(\\s*(?:/|out\\s+of|of)\\s*)(\\d[\\d,]*)|(\\s+)(uses?|charges?|slots?|items?|days?|hours?|minutes?|seconds?))?(\\s+)(left|remaining)(\\s*)$");
+            java.util.regex.Pattern.compile("(?i)^(\\s*)(\\d[\\d,]*)(?:(\\s*(?:/|out\\s+of|of)\\s*)(\\d[\\d,]*)|(\\s+)(uses?|charges?|slots?|items?|days?|hours?|minutes?|seconds?))?(?:(\\s+)(left|remaining|sold|used|claimed|collected|completed|unlocked|owned|found|purchased|bought|earned|crafted|placed|caught|mined|harvested|available))?(\\s*)$");
     /**
      * 严禁作为孤立片段送译或命中本机旧缓存的纯英语虚词/高歧义词
      * （避免样式拆分后 "65 of 400" + " left" → "65 of 400 左"、"X " + "in" + " Y" → "输入"、"A " + "and" + " B" → "和"）。
@@ -3023,7 +3023,28 @@ public final class TextTranslator {
             }
             java.util.regex.Matcher m = STOCK_LEFT_GROUP.matcher(sb);
             if (m.matches()) {
-                // 避免吞掉 "70 / 400 left-click" 或 "12 left side" 这类后续有词的短语
+                boolean hasOf = m.group(3) != null && m.group(3).indexOf('/') < 0;
+                boolean hasStatus = m.group(8) != null;
+                if (!hasStatus && !hasOf) {
+                    // 纯 "36 / 400" 或 "5 uses" 暂不输出，继续向后看是否紧跟 left/sold/remaining 等状态词
+                    continue;
+                }
+                if (!hasStatus) {
+                    if (j + 1 < n && isMergeableAsciiPart(parts.get(j + 1), protect)) {
+                        String next = parts.get(j + 1).text();
+                        if (!next.isEmpty()) {
+                            char nc = next.charAt(0);
+                            if (nc == '-') {
+                                return -1;
+                            }
+                            if (Character.isLetter(nc) || Character.isWhitespace(nc)) {
+                                continue;
+                            }
+                        }
+                    }
+                    return j + 1;
+                }
+                // 避免吞掉 "70 / 400 left-click"、"12 left side" 这类后续有词的短语
                 if (j + 1 < n && isMergeableAsciiPart(parts.get(j + 1), protect)) {
                     String next = parts.get(j + 1).text();
                     if (!next.isEmpty()) {
@@ -3111,6 +3132,32 @@ public final class TextTranslator {
         emitMergedStockLeft((s, st) -> out.append(Component.literal(s).setStyle(st)), parts, start, end, changed);
     }
 
+    private static String translateStockStatus(String status) {
+        if (status == null) {
+            return null;
+        }
+        return switch (status.toLowerCase(java.util.Locale.ROOT)) {
+            case "left", "remaining" -> "剩余 ";
+            case "sold" -> "已售出 ";
+            case "used" -> "已使用 ";
+            case "claimed" -> "已领取 ";
+            case "collected" -> "已收集 ";
+            case "completed" -> "已完成 ";
+            case "unlocked" -> "已解锁 ";
+            case "owned" -> "已拥有 ";
+            case "found" -> "已发现 ";
+            case "purchased", "bought" -> "已购买 ";
+            case "earned" -> "已获得 ";
+            case "crafted" -> "已制作 ";
+            case "placed" -> "已放置 ";
+            case "caught" -> "已捕获 ";
+            case "mined" -> "已挖掘 ";
+            case "harvested" -> "已收获 ";
+            case "available" -> "可用 ";
+            default -> null;
+        };
+    }
+
     private static void emitMergedStockLeft(
             java.util.function.BiConsumer<String, net.minecraft.network.chat.Style> sink,
             java.util.List<InlinePart> parts,
@@ -3129,15 +3176,27 @@ public final class TextTranslator {
             }
             return;
         }
+        String statusPrefix = translateStockStatus(m.group(8));
+        boolean hasOf = m.group(3) != null && m.group(3).indexOf('/') < 0;
+        if (statusPrefix == null && !hasOf) {
+            for (int k = start; k < end; k++) {
+                InlinePart p = parts.get(k);
+                sink.accept(p.text(), p.style());
+            }
+            return;
+        }
         changed[0] = true;
         String lead = m.group(1);
         String tail = m.group(9);
-        net.minecraft.network.chat.Style leftStyle = styleAtChar(
-                parts, start, end, m.start(8), parts.get(end - 1).style());
+        net.minecraft.network.chat.Style statusStyle = m.group(8) != null
+                ? styleAtChar(parts, start, end, m.start(8), parts.get(end - 1).style())
+                : parts.get(end - 1).style();
         if (!lead.isEmpty()) {
             sink.accept(lead, parts.get(start).style());
         }
-        sink.accept("剩余 ", cjkStyle(leftStyle));
+        if (statusPrefix != null) {
+            sink.accept(statusPrefix, cjkStyle(statusStyle));
+        }
         emitSlice(sink, parts, start, end, m.start(2), m.end(2));
         if (m.group(3) != null) {
             String sep = m.group(3);
@@ -3148,12 +3207,12 @@ public final class TextTranslator {
                 while (sepWordIdx < m.end(3) && Character.isWhitespace(sb.charAt(sepWordIdx))) {
                     sepWordIdx++;
                 }
-                net.minecraft.network.chat.Style sepStyle = styleAtChar(parts, start, end, sepWordIdx, leftStyle);
+                net.minecraft.network.chat.Style sepStyle = styleAtChar(parts, start, end, sepWordIdx, statusStyle);
                 sink.accept(" / ", sepStyle);
             }
             emitSlice(sink, parts, start, end, m.start(4), m.end(4));
         } else if (m.group(6) != null) {
-            net.minecraft.network.chat.Style unitStyle = styleAtChar(parts, start, end, m.start(6), leftStyle);
+            net.minecraft.network.chat.Style unitStyle = styleAtChar(parts, start, end, m.start(6), statusStyle);
             sink.accept(" " + translateStockUnit(m.group(6)), cjkStyle(unitStyle));
         }
         if (!tail.isEmpty()) {

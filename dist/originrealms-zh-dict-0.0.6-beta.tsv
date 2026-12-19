@@ -1,10 +1,11 @@
 # Lingua Franca - Origin Realms 社区汉化词库 (v0.0.6-beta)
-# 适用服务器：play.originrealms.com | 唯一词条：6196 条 | 格式：英文<Tab>中文<Tab>来源
+# 适用服务器：play.originrealms.com | 唯一词条：6208 条 | 格式：英文<Tab>中文<Tab>来源
 # 导入方式：进游戏按 J 打开设置，直接把本文件拖进游戏窗口即可（无需 API Key 也能立即生效）
 # 说明：合并最新内置起源领域术语表并严格脱敏，已剔除出站私聊、玩家对话、动态倒计时与过时误译。
 # & below	# 及以下	community
 # / # left	剩余 # / #	community
 # / # remaining	剩余 # / #	community
+# / # sold	已售出 # / #	community
 # above	#个以上	community
 # aether herald exclusive	# 天境先驱独家	community
 # auctions	# 个拍卖	community
@@ -58,10 +59,19 @@
 # note, muted	# 个音符，已静音	community
 # notes	# 个音符	community
 # notes, muted	# 个音符，已静音	community
+# of # claimed	已领取 # / #	community
+# of # collected	已收集 # / #	community
+# of # completed	已完成 # / #	community
+# of # found	已发现 # / #	community
 # of # left	剩余 # / #	community
+# of # owned	已拥有 # / #	community
 # of # remaining	剩余 # / #	community
+# of # sold	已售出 # / #	community
+# of # unlocked	已解锁 # / #	community
+# of # used	已使用 # / #	community
 # out of # left	剩余 # / #	community
 # out of # remaining	剩余 # / #	community
+# out of # sold	已售出 # / #	community
 # outfits	# 套服装	community
 # per stack	每堆#	community
 # remaining	剩余 #	community
@@ -75,6 +85,7 @@
 # sheep per box	每箱#只羊	community
 # slots left	剩余 # 个栏位	community
 # small circle	#个小圆圈	community
+# sold	已售出 #	community
 # spawners.	# 个刷怪笼。	community
 # spring exclusive	# 春季限定	community
 # st patricks exclusive	# 圣帕特里克节限定	community
@@ -135,6 +146,7 @@
 #. workstations	#. 工作站	community
 #/# left	剩余 #/#	community
 #/# remaining	剩余 #/#	community
+#/# sold	已售出 #/#	community
 #badger # mayor	#老獾 # 号市长	community
 #badger 4 mayor	#老獾 4 号市长	community
 #k complete	#万完成	community
